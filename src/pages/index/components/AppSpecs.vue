@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import IconDevelopment from '~icons/carbon/development'
 import pkg from '@root/package.json'
+import { useTheme } from '@/composables/useTheme'
+import { computed } from 'vue'
+
+const { name: themeName, isDark } = useTheme()
 
 const paletteColors = [
   'bg-primary-softer',
@@ -22,7 +26,7 @@ const paletteColors = [
   'bg-neutral-strongest',
 ]
 
-const specs = [
+const specs = computed(() => [
   {
     label: 'STACK',
     description: 'Vue / TS / WebGL',
@@ -37,22 +41,25 @@ const specs = [
   },
   {
     label: 'THEME',
-    description: 'ACID',
+    description: `${themeName.value}${isDark.value ? ' (DARK)' : ''}`,
+    style: 'text-primary-stronger! uppercase',
   },
-]
+])
 </script>
 
 <template>
-  <div class="flex flex-col border border-primary-softer p-4 gap-4 text-sm">
+  <div class="flex flex-col border border-primary-strong p-4 gap-4 text-sm">
     <h3 class="font-mono">
       03 //
-      <span class="text-white">SPEC [SEANFREE.DEV]</span>
+      <span class="text-contrast">SPEC [SEANFREE.DEV]</span>
     </h3>
 
-    <div class="flex items-center justify-center stripes-primary-stronger p-4">
+    <div
+      class="flex items-center justify-center hazard-tape-primary-strong p-4"
+    >
       <span
         class="inline-flex gap-2 p-2 items-center justify-center bg-app
-          text-primary-stronger"
+          font-mono text-primary-strong"
       >
         <IconDevelopment />
         WORK IN PROGRESS
@@ -61,13 +68,15 @@ const specs = [
 
     <dl class="font-mono">
       <div
-        v-for="{ label, description } in specs"
+        v-for="{ label, description, style } in specs"
         :key="label"
-        class="flex items-center border-b border-dashed border-primary-softer
+        class="flex items-center border-b border-dashed border-primary-strong
           justify-between py-2"
       >
         <dt>{{ label }}</dt>
-        <dd class="text-white">{{ description }}</dd>
+        <dd class="text-contrast" :class="style">
+          {{ description }}
+        </dd>
       </div>
     </dl>
 
@@ -81,7 +90,7 @@ const specs = [
         />
       </div>
 
-      <p class="font-barcode text-4xl tracking-wider text-white">
+      <p class="font-wildcard text-4xl tracking-wider text-contrast">
         DS_CATALYST-ALPHA
       </p>
     </div>
