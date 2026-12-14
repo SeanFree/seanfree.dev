@@ -17,10 +17,12 @@ const float lineWidth = 2.0f; // px
 
 void main() {
   vec2 p = gl_FragCoord.xy / cellSize;
-  Cell cell = cellnoise(p, uTime / 512.0f);
+  float t = uTime / 512.0f;
+  Cell cell = cellnoise(p, t);
 
-  float border = cell.d2 - cell.d1;
-  float line = 1.0f - step(lineWidth / cellSize, border);
+  // exact border distance: constant line width, no flaring when points get close
+  float border = cellEdge(p, t);
+  float line = 1.0f - step(0.5f * lineWidth / cellSize, border);
 
   float threshold = dither(ivec2(gl_FragCoord.xy), 4);
   float shade = step(threshold, clamp(cell.d1 * 0.6f, 0.0f, 1.0f));
