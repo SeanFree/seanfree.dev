@@ -5,31 +5,37 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      component: () => import('@/pages/HomePage.vue'),
+      component: () => import('@/pages/index/IndexPage.vue'),
       meta: {
-        title: 'Home',
+        title: 'INDEX',
       },
     },
     {
       path: '/resume',
-      component: () => import('@/pages/ResumePage.vue'),
+      component: () => import('@/pages/resume/ResumePage.vue'),
       meta: {
-        title: 'Resume',
+        title: 'RESUME',
       },
     },
     {
       path: '/projects',
-      component: () => import('@/pages/ProjectsPage.vue'),
+      component: () => import('@/pages/projects/ProjectsPage.vue'),
       meta: {
-        title: 'Projects',
+        title: 'PROJECTS',
+      },
+    },
+    {
+      path: '/design',
+      component: () => import('@/pages/design/DesignPage.vue'),
+      meta: {
+        title: 'DESIGN',
       },
     },
   ],
 })
 
 router.beforeEach((to) => {
-  document.title =
-    to.path === '/' ? 'Sean Free' : `Sean Free | ${to.meta.title}`
+  document.title = `SEANFREE.DEV // ${to.meta.title}`
 })
 
 router.beforeEach((to, from) => {
