@@ -13,22 +13,22 @@ uniform vec3 uColorSecondary;
 out vec4 fragColor;
 
 void main() {
-  vec2 pos = gl_FragCoord.xy / 2048.0;
-  float a = uTime * 0.0002;
-  float n = 0.0;
+  vec2 pos = gl_FragCoord.xy / 2048.0f;
+  float a = uTime * 0.0002f;
+  float n = 0.0f;
   vec3 g;
-  vec3 gsum = vec3(0.0);
+  vec3 gsum = vec3(0.0f);
 
-  for (float i = 1.0; i <= 4.0; i++) {
-    vec3 p = vec3(pos * i * 2.0, i * 7.0) + gsum * 0.15;
-    n += psrdnoise(p, vec3(0.0), a * i, g) / i;
+  for (float i = 1.0f; i <= 4.0f; i++) {
+    vec3 p = vec3(pos * i * 2.0f, i * 7.0f) + gsum * 0.15f;
+    n += psrdnoise(p, vec3(0.0f), a * i, g) / i;
     gsum += g / i;
   }
 
-  float b = mod(floor(n * 6.0), 2.0);
+  float b = mod(floor(n * 6.0f), 2.0f);
   float d = dither(ivec2(gl_FragCoord.xy), 4);
-  float s = step(d, 1.0 - abs(sin(1.0 - n * 2.0)));
+  float s = step(d, 1.0f - abs(sin(1.0f - n * 2.0f)));
   vec3 color = mix(uColorSecondary, uColorPrimary, b) * s;
 
-  fragColor = vec4(color, 1.0);
+  fragColor = vec4(color, 1.0f);
 }
