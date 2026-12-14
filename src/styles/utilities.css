@@ -6,60 +6,12 @@
   @apply active:scale-[0.96];
 }
 
-@utility focusable {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-primary-strong;
-  }
+@utility focus-ring {
+  @apply focus-visible:outline-info-strong focus-visible:outline-3;
 }
 
-@utility focusable-secondary {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-secondary-strong;
-  }
-}
-
-@utility focusable-error {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-error-strong;
-  }
-}
-
-@utility focusable-warning {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-warning-strong;
-  }
-}
-
-@utility focusable-success {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-success-strong;
-  }
-}
-
-@utility focusable {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-primary-strong;
-  }
-}
-
-@utility focusable-secondary {
-  @apply outline-2 outline-transparent;
-
-  &:focus {
-    @apply outline-secondary-strong;
-  }
+@utility peer-focus-ring {
+  @apply peer-focus-visible:outline-info-strong peer-focus-visible:outline-3;
 }
 
 @utility scrollable {
@@ -79,34 +31,20 @@
   @apply scrollable overflow-y-auto;
 }
 
-@utility content {
-  & > [class^='heading'] {
-    @apply py-4;
-  }
+@utility hazard-tape {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--stripes-bg, var(--theme-color-app-bg)) 0 8px,
+    var(--stripes-color, var(--color-primary)) 8px 16px
+  );
+}
 
-  .heading-2xl .heading-xl {
-    @apply mb-4;
-  }
+@utility hazard-tape-* {
+  --stripes-color: --value(--color-*, [color]);
 
-  .heading-lg,
-  .heading-md {
-    @apply mb-3;
-  }
-
-  .heading-sm,
-  .heading-xs {
-    @apply mb-2;
-  }
-
-  .heading-2xs {
-    @apply mb-1;
-  }
-
-  & ul {
-    @apply list-disc pl-6;
-  }
-
-  & ol {
-    @apply list-decimal pl-6;
-  }
+  background: repeating-linear-gradient(
+    45deg,
+    var(--stripes-bg, var(--theme-color-app-bg)) 0 8px,
+    var(--stripes-color) 8px 16px
+  );
 }
