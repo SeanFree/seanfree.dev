@@ -12,14 +12,20 @@ uniform vec3 uColorSecondary;
 
 out vec4 fragColor;
 
-const float cellSize = 128.0;
+const float cellSize = 128.0f;
+const float lineWidth = 2.0f; // px
 
 void main() {
   vec2 p = gl_FragCoord.xy / cellSize;
-  Cell cell = cellnoise(p, uTime / 512.0);
-  float edge = dither(ivec2(gl_FragCoord.xy), 4);
-  float x = clamp(cell.d1 / 0.75, 0.0, 1.0);
-  float s = step(edge, x);
+  Cell cell = cellnoise(p, uTime / 512.0f);
 
-  fragColor = vec4(mix(uColorPrimary, uColorSecondary, s), 1.0);
+  float border = cell.d2 - cell.d1;
+  float line = 1.0f - step(lineWidth / cellSize, border);
+
+  float threshold = dither(ivec2(gl_FragCoord.xy), 4);
+  float shade = step(threshold, clamp(cell.d1 * 0.6f, 0.0f, 1.0f));
+
+  float lit = max(line, shade);
+
+  fragColor = vec4(mix(uColorSecondary, uColorPrimary, lit), 1.0f);
 }
