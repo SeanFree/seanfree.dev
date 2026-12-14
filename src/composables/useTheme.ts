@@ -6,8 +6,8 @@ export type ThemeValue = ThemeName | `${ThemeName}-dark`
 
 export const themes: ThemeName[] = ['acid', 'voltage', 'thermite'] as const
 
-const THEME_KEY = 'seanfree.dev:theme'
-const defaultTheme = 'acid-dark'
+const THEME_KEY = 'seanfree.dev:theme' as const
+const defaultTheme: ThemeValue = 'acid-dark'
 
 const isThemeValue = (value: unknown): value is ThemeValue =>
   typeof value === 'string' &&
