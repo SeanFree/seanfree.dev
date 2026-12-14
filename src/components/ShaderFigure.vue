@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import IconAsterisk from '~icons/carbon/asterisk'
+import IconBeacon from '~icons/carbon/beacon'
 import { computed, type Slot } from 'vue'
 
 const { index, title } = defineProps<{
@@ -15,16 +15,16 @@ const indexLabel = computed(() => `FIG.${String(index).padStart(2, '0')}`)
 </script>
 
 <template>
-  <figure class="relative flex h-full flex-col border border-primary-softer">
+  <figure class="relative flex h-full flex-col border border-primary-strong">
     <slot />
     <figcaption
       class="flex items-center font-mono p-2 gap-2 border-t
-        border-t-primary-softer"
+        border-t-primary-strong"
     >
-      <IconAsterisk class="block size-6 text-secondary" />
+      <IconBeacon class="block size-5 text-secondary" />
       <span class="font-mono text-sm">
         {{ indexLabel }} //
-        <span class="text-white">{{ title }}</span>
+        <span class="text-contrast">{{ title }}</span>
       </span>
     </figcaption>
   </figure>
