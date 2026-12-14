@@ -9,6 +9,9 @@ import tailwindcss from '@tailwindcss/vite'
 import icons from 'unplugin-icons/vite'
 
 export default defineConfig({
+  define: {
+    __BUILD_DATE__: JSON.stringify(new Date().toLocaleDateString()),
+  },
   plugins: [
     vue(),
     glsl(),
@@ -20,6 +23,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+      '@root': fileURLToPath(new URL('./', import.meta.url)),
     },
   },
 })
