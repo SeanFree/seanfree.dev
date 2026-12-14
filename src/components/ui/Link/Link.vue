@@ -15,7 +15,7 @@ const {
   variant?: LinkVariantProps['variant']
 }>()
 
-const styles = useLinkStyles({ color, variant })
+const styles = useLinkStyles(() => ({ color, variant }))
 </script>
 
 <template>
