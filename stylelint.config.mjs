@@ -5,5 +5,7 @@ export default {
     'import-notation': null,
     'custom-property-pattern': null,
     'nesting-selector-no-missing-scoping-root': null,
+    'lightness-notation': null,
+    'hue-degree-notation': null,
   },
 }

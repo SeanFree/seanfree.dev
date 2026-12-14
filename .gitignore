@@ -16,8 +16,7 @@ coverage
 *.local
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+.vscode/vue.code-snippets
 .idea
 *.suo
 *.ntvs*

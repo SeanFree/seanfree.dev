@@ -3,10 +3,12 @@
   "plugins": [
     "prettier-plugin-tailwindcss",
     "prettier-plugin-organize-imports",
-    "prettier-plugin-classnames"
+    "prettier-plugin-classnames",
+    "prettier-plugin-glsl"
   ],
   "semi": false,
   "singleQuote": true,
   "bracketSameLine": false,
-  "printWidth": 80
+  "printWidth": 80,
+  "htmlWhitespaceSensitivity": "ignore"
 }
