@@ -47,11 +47,11 @@ useMutationObserver(document.documentElement, updateColors, {
     :uniforms="{
       uColorPrimary: {
         type: '3fv',
-        value: [...colorPrimary!],
+        value: colorPrimary!,
       },
       uColorSecondary: {
         type: '3fv',
-        value: [...colorSecondary!],
+        value: colorSecondary!,
       },
     }"
   />
