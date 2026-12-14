@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type Slot } from 'vue'
 
 interface CardTheme {
   header?: string
@@ -15,9 +15,9 @@ const props = defineProps<{
 const paddingClass = computed(() => (props.compact ? 'p-2' : 'p-4'))
 
 defineSlots<{
-  default: []
-  header: []
-  footer: []
+  default: Slot
+  header: Slot
+  footer: Slot
 }>()
 </script>
 

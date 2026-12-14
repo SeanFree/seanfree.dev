@@ -2,21 +2,22 @@
 import { useLocalStorage } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 
-type ThemeName = 'ocean' | 'mint' | 'sienna'
+type ThemeName = 'acid' | 'ocean' | 'sienna'
 type ThemeKey = ThemeName | `${ThemeName}-dark`
 
 const LOCAL_STORAGE_THEME_KEY = 'seanfree-dev-theme'
 const defaultTheme = 'sienna'
 
-const themes: ThemeName[] = ['mint', 'ocean', 'sienna']
+const themes: ThemeName[] = ['acid', 'ocean', 'sienna']
 
 const theme = useLocalStorage<ThemeKey>(LOCAL_STORAGE_THEME_KEY, defaultTheme)
 
 const themePreviewClasses = {
-  mint: 'bg-teal-300 hover:bg-teal-400 dark:bg-teal-600',
-  ocean: 'bg-blue-300 hover:bg-blue-400 dark:bg-blue-600',
+  acid: 'bg-acid-green-300 hover:bg-acid-green-400 dark:bg-acid-green-600',
+  ocean:
+    'bg-electric-blue-300 hover:bg-electric-blue-400 dark:bg-electric-blue-600',
   sienna:
-    'bg-orange-300 hover:bg-orange-400 dark:bg-orange-700 dark:hover:bg-orange-500',
+    'bg-amber-300 hover:bg-amber-400 dark:bg-amber-700 dark:hover:bg-amber-500',
 }
 
 const themeName = computed({
