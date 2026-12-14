@@ -84,15 +84,6 @@ const rootClasses: Record<ButtonVariant, Record<UiColor, string>> = <const>{
   },
 }
 
-const focusableClasses: Record<UiColor, string> = <const>{
-  primary: 'focusable',
-  secondary: 'focusable-secondary',
-  neutral: 'focusable',
-  error: 'focusable-error',
-  warning: 'focusable-warning',
-  success: 'focusable-success',
-}
-
 const sizeClasses = computed<Record<ButtonSize, string>>(() => ({
   sm: `text-sm ${rounded || iconOnly.value ? 'p-1.5' : 'px-3 py-1.5'} gap-1 leading-3.5`,
   md: `text-md ${rounded || iconOnly.value ? 'p-2' : 'px-3.5 py-2'} gap-2 leading-4`,
@@ -104,7 +95,7 @@ const buttonClasses = computed(() => [
     'rounded-full': rounded,
     'rounded-md': !rounded,
   },
-  focusableClasses[color],
+  'focus-ring',
   rootClasses[variant][color],
   sizeClasses.value[size],
 ])
