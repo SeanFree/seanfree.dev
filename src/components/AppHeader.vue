@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 import Logo from '@/assets/logo-basic.svg'
 import Link from './ui/Link/Link.vue'
+import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 
 const route = useRoute()
 
@@ -29,17 +30,16 @@ const navLinks = [
   <header class="w-full">
     <div
       class="container p-2 md:p-4 flex items-center justify-between border-b
-        border-b-primary-stronger"
+        border-b-primary-strong"
     >
       <h1 class="flex items-center gap-2 font-mono">
-        <Logo class="fill-primary-stronger size-12 mr-2" aria-hidden="true" />
-        SEANFREE.DEV
-        <span class="font-mono text-black dark:text-white">
-          // {{ route.meta.title }}
-        </span>
+        <Logo class="fill-primary-strong size-12 mr-2" aria-hidden="true" />
+        <ConsoleLabel as="span" index="SEANFREE.DEV" variant="comment">
+          {{ route.meta.title }}
+        </ConsoleLabel>
       </h1>
       <nav>
-        <ul class="flex items-center">
+        <ul class="flex items-center gap-2">
           <li v-for="{ to, label } in navLinks" :key="to">
             <Link
               as="RouterLink"

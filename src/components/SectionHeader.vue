@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, type Slot } from 'vue'
 import IconChevronRight from '~icons/carbon/chevron-right'
+import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 
 const {
   as = 'h6',
@@ -25,21 +26,15 @@ const indexLabel = computed(() => `${String(index).padStart(2, '0')}`)
 </script>
 
 <template>
-  <component
-    :is="as"
-    class="w-full flex items-center font-mono mb-2 col-span-full"
-  >
-    <span class="text-sm whitespace-nowrap mr-2">
-      {{ indexLabel }} //
-      <span class="text-black dark:text-white">
-        <slot>{{ text }}</slot>
-      </span>
-    </span>
+  <component :is="as" class="w-full flex items-center font-mono mb-2 broken">
+    <ConsoleLabel variant="comment" :index="indexLabel">
+      {{ text }}
+    </ConsoleLabel>
     <span aria-hidden="true" class="h-0.5 block w-full bg-neutral" />
     <slot name="icon">
-      <div class="flex items-center">
+      <div class="flex items-center" aria-hidden="true">
         <div v-for="n in 3" :key="n" class="not-first:-ml-3">
-          <IconChevronRight class="size-5 text-primary-stronger" />
+          <IconChevronRight class="size-5 text-primary-strong" />
         </div>
       </div>
     </slot>
