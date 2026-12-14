@@ -21,5 +21,6 @@
   "tailwindCSS.classFunctions": ["tv"],
   "[glsl]": {
     "editor.defaultFormatter": "raczzalan.webgl-glsl-editor"
-  }
+  },
+  "webgl-glsl-editor.diagnostics": false
 }
