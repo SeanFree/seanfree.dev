@@ -2,8 +2,11 @@
 import IconLinkedin from '~icons/carbon/logo-linkedin'
 import IconGitHub from '~icons/carbon/logo-github'
 import IconCodepen from '@/assets/codepen-logo.svg'
+import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 
 import pkg from '../../package.json'
+
+const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
 const socialLinks = [
   {
@@ -15,11 +18,13 @@ const socialLinks = [
     name: 'GitHub',
     to: 'https://github.com/seanfree',
     icon: IconGitHub,
+    style: 'rounded-full',
   },
   {
     name: 'CodePen',
     to: 'https://codepen.io/seanfree',
     icon: IconCodepen,
+    style: 'rounded-full',
   },
 ]
 </script>
@@ -28,17 +33,44 @@ const socialLinks = [
   <footer class="w-full">
     <div
       class="border-t-2 border-t-primary-strong container grid
-        grid-cols-[auto_1fr_auto] items-center p-2 md:p-4"
+        grid-cols-[1fr_auto_1fr] items-center p-2 md:p-4"
     >
-      <p class="font-mono text-sm">// SYS-V{{ pkg.version }}</p>
+      <span class="flex items-center gap-4">
+        <ConsoleLabel as="p" class="text-sm" index="sys" variant="prompt">
+          V{{ pkg.version }}
+        </ConsoleLabel>
+        <p
+          class="flex items-center gap-2"
+          :class="{
+            'text-primary-strong': status === 'LIVE',
+            'text-secondary-strong': status === 'DEV',
+          }"
+        >
+          <span class="animate-pulse size-2 bg-current" aria-hidden="true" />
+          {{ status }}
+        </p>
+      </span>
+
       <ul class="flex items-center justify-center gap-4">
-        <li v-for="{ name, to, icon } in socialLinks" :key="name">
-          <a :href="to" rel="noopener noreferrer" target="_blank">
-            <component :is="icon" class="size-8 text-primary-stronger" />
+        <li
+          v-for="{ name, to, icon, style } in socialLinks"
+          :key="name"
+          class="flex"
+        >
+          <a
+            :href="to"
+            :aria-label="name"
+            rel="noopener noreferrer"
+            target="_blank"
+            :class="style"
+            class="focus-ring"
+          >
+            <component :is="icon" class="size-8 text-primary-strong" />
           </a>
         </li>
       </ul>
-      <p class="font-barcode text-white text-3xl">
+
+      <p class="font-wildcard text-contrast text-3xl text-right">
         SXF-{{ new Date().getFullYear() }}
       </p>
     </div>
