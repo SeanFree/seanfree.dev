@@ -7,6 +7,7 @@ import glsl from 'vite-plugin-glsl'
 import svg from 'vite-svg-loader'
 import tailwindcss from '@tailwindcss/vite'
 import icons from 'unplugin-icons/vite'
+import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 
 export default defineConfig({
   define: {
@@ -18,6 +19,7 @@ export default defineConfig({
     svg(),
     icons({ compiler: 'vue3' }),
     tailwindcss(),
+    vanillaExtractPlugin(),
     vueDevTools(),
   ],
   resolve: {
