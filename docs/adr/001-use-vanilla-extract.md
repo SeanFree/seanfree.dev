@@ -17,9 +17,9 @@ Styles currently use Tailwind v4 and `tailwind-variants`. The styles will move t
 
 Use [Vanilla Extract](https://vanilla-extract.style) for tokens, themes, global styles and component variants.
 
-- **Tokens are plain TS data** (`src/styles/tokens/`), with no Vanilla Extract imports. They're the single source of truth.
+- **Tokens are plain TS data** (e.g. `src/styles/ramps.ts`), with no Vanilla Extract imports, so Node scripts can load them. They're the single source of truth.
 - **Generators read the TS data** to write every other format: DTCG JSON for Figma, and later anything else. No more CSS parsing.
-- **`createThemeContract`** defines the role variables (`vars`). Each theme and mode is a `createGlobalTheme` keyed to `[data-theme=…]`, so the contract type checks that every theme covers every role.
+- **`createGlobalThemeContract`** defines the role variables (`contract`) with fixed, unhashed names (`--color-primary-strong`), so consumers can write their own themes. Each theme and mode is a `createGlobalTheme` keyed to `[data-theme=…]`, so the contract type checks that every theme covers every role.
 - **`recipe()`** from `@vanilla-extract/recipes` replaces `tv()`. Component state (including Reka UI's `data-state`/`data-*` attributes) is written as plain `selectors`.
 - **File layout:** only files that call Vanilla Extract APIs use `.css.ts`. Component styles sit next to the component (`Link/link.css.ts`). Shared styles live in `src/styles/` (`contract.css.ts`, `themes.css.ts`, `global.css.ts`, `utilities.css.ts`).
 - **No-build for consumers:** the future package is built ahead of time to plain CSS plus JS class name exports, so apps that import it need no Vanilla Extract plugin.
@@ -34,6 +34,6 @@ Use [Vanilla Extract](https://vanilla-extract.style) for tokens, themes, global 
 - Styles are type-checked end to end: a missing theme role or a wrong token name is a compile error.
 - Adding an output format (CSS, DTCG, Figma variables) is a new generator over the same TS data.
 - Nothing about the styles is tied to Vue or Reka UI.
-- Styles move out of templates into `.css.ts` files. Small layout tweaks need a named style, which is more verbose than a utility class. Layout utilities via `@vanilla-extract/sprinkles` are covered in [ADR-002](002-use-sprinkles-for-layout-utilities.md).
+- Component styles move out of templates into `.css.ts` files. Utility classes via `@vanilla-extract/sprinkles` are covered in [ADR-002](002-use-sprinkles-for-utilities.md).
 - The migration can be incremental: Vanilla Extract and Tailwind can run side by side in Vite until every component is ported, then Tailwind, `tailwind-variants` and their Prettier/Stylelint plugins are removed.
 - Publishing the package needs a build step (Vite library mode or the Vanilla Extract esbuild plugin) to compile `.css.ts` ahead of time.
