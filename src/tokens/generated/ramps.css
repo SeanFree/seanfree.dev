@@ -1,10 +1,13 @@
 /**
  * DO NOT EDIT.
  *
- * Generated from src/tokens/ramps.raw.css by scripts/generate-ramps.ts.
+ * Generated from src/tokens/ramps.raw.css by scripts/generate-colors.ts.
  */
 
 @theme {
+  --color-\*: initial;
+  --color-white: #fff;
+  --color-black: #000;
   --color-flare-red-50: oklch(97% .018 32);
   --color-flare-red-100: oklch(93% .045 31);
   --color-flare-red-200: oklch(87% .088 30);

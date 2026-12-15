@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "run-s generate:ramps dev:all",
-    "dev:all": "run-p watch:ramps dev:vite",
+    "dev": "run-s generate:colors dev:all",
+    "dev:all": "run-p watch:colors dev:vite",
     "dev:vite": "vite",
-    "build": "run-s generate:ramps \"build:all {@}\" --",
+    "build": "run-s generate:colors \"build:all {@}\" --",
     "build:all": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
@@ -16,8 +16,8 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
-    "generate:ramps": "node scripts/generate-ramps.ts",
-    "watch:ramps": "node --watch-path=src/tokens/ramps.raw.css --watch-path=scripts/generate-ramps.ts scripts/generate-ramps.ts"
+    "generate:colors": "node scripts/generate-colors.ts",
+    "watch:colors": "node --watch-path=src/tokens/ramps.raw.css --watch-path=scripts/generate-colors.ts scripts/generate-colors.ts"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
@@ -26,6 +26,7 @@
     "@fontsource/libre-barcode-128-text": "^5.3.1",
     "@vueuse/core": "^14.4.0",
     "color-convert": "^3.1.3",
+    "colorjs.io": "^0.7.1",
     "pinia": "^3.0.4",
     "reka-ui": "^2.12.0",
     "simplex-noise": "^4.0.3",
