@@ -11,7 +11,7 @@ const {
 </script>
 
 <template>
-  <component :is="as" class="font-mono whitespace-nowrap mr-2">
+  <component :is="as" class="font-mono whitespace-nowrap">
     <span class="text-neutral-strong">
       {{ `${index}${variant === 'comment' ? ' // ' : '> '}` }}
     </span>
