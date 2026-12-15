@@ -49,7 +49,7 @@ const isP3 = ([l, c, h]: number[]) => {
         backgroundColor: `oklch(${$value.components.join(' ')})`,
       }"
     >
-      <span class="sr-only">{{ `--color-${ramp}-${level}` }}</span>
+      <span class="sr-only">{{ `--color-${name}-${level}` }}</span>
       <span v-if="isP3($value.components)" class="text-xs">P3</span>
     </td>
   </tr>
