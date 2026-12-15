@@ -13,7 +13,7 @@ const route = useRoute()
   >
     <AppHeader />
 
-    <main class="container h-full scroll-y relative px-4">
+    <main class="container h-full scroll-y overflow-x-hidden relative px-4">
       <RouterView v-slot="{ Component }">
         <component :is="Component" :key="route.name" />
       </RouterView>
