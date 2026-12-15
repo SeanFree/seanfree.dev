@@ -1,4 +1,11 @@
 import { createGlobalThemeContract } from '@vanilla-extract/css'
+import { ramps } from './color/ramps'
+
+type ContractRamp = (typeof ramps)[number]
+
+type ContractRamps = {
+  [R in ContractRamp as R['name']]: { [S in keyof R['steps']]: null }
+}
 
 const shades = {
   softest: null,
@@ -9,6 +16,13 @@ const shades = {
   stronger: null,
   strongest: null,
 }
+
+export const contractRamps = Object.fromEntries(
+  ramps.map(({ name, steps }) => [
+    name,
+    Object.fromEntries(Object.keys(steps).map((step) => [step, null])),
+  ]),
+) as ContractRamps
 
 export const contract = createGlobalThemeContract(
   {
@@ -22,6 +36,7 @@ export const contract = createGlobalThemeContract(
       danger: shades,
       warning: shades,
       success: shades,
+      ...contractRamps,
     },
     font: {
       display: null,
