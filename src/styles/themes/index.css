@@ -47,90 +47,114 @@
 /* Default Theme Tokens */
 @theme inline {
   /* Error */
+  --color-error-softest: var(--theme-color-error-softest);
   --color-error-softer: var(--theme-color-error-softer);
   --color-error-soft: var(--theme-color-error-soft);
   --color-error: var(--theme-color-error);
   --color-error-strong: var(--theme-color-error-strong);
   --color-error-stronger: var(--theme-color-error-stronger);
+  --color-error-strongest: var(--theme-color-error-strongest);
 
   /* Warning */
+  --color-warning-softest: var(--theme-color-warning-softest);
   --color-warning-softer: var(--theme-color-warning-softer);
   --color-warning-soft: var(--theme-color-warning-soft);
   --color-warning: var(--theme-color-warning);
   --color-warning-strong: var(--theme-color-warning-strong);
   --color-warning-stronger: var(--theme-color-warning-stronger);
+  --color-warning-strongest: var(--theme-color-warning-strongest);
 
   /* Success */
+  --color-success-softest: var(--theme-color-success-softest);
   --color-success-softer: var(--theme-color-success-softer);
   --color-success-soft: var(--theme-color-success-soft);
   --color-success: var(--theme-color-success);
   --color-success-strong: var(--theme-color-success-strong);
   --color-success-stronger: var(--theme-color-success-stronger);
+  --color-success-strongest: var(--theme-color-success-strongest);
 
   /* Info */
+  --color-info-softest: var(--theme-color-info-softest);
   --color-info-softer: var(--theme-color-info-softer);
   --color-info-soft: var(--theme-color-info-soft);
   --color-info: var(--theme-color-info);
   --color-info-strong: var(--theme-color-info-strong);
   --color-info-stronger: var(--theme-color-info-stronger);
+  --color-info-strongest: var(--theme-color-info-strongest);
 }
 
 [data-theme]:not([data-theme$='dark']) {
   /* Error */
+  --theme-color-error-softest: var(--color-flare-red-50);
   --theme-color-error-softer: var(--color-flare-red-100);
   --theme-color-error-soft: var(--color-flare-red-200);
   --theme-color-error: var(--color-flare-red-400);
-  --theme-color-error-strong: var(--color-flare-red-600);
-  --theme-color-error-stronger: var(--color-flare-red-800);
+  --theme-color-error-strong: var(--color-flare-red-500);
+  --theme-color-error-stronger: var(--color-flare-red-600);
+  --theme-color-error-strongest: var(--color-flare-red-700);
 
   /* Warning */
+  --theme-color-warning-softest: var(--color-voltage-yellow-50);
   --theme-color-warning-softer: var(--color-voltage-yellow-100);
   --theme-color-warning-soft: var(--color-voltage-yellow-200);
   --theme-color-warning: var(--color-voltage-yellow-400);
-  --theme-color-warning-strong: var(--color-voltage-yellow-600);
-  --theme-color-warning-stronger: var(--color-voltage-yellow-800);
+  --theme-color-warning-strong: var(--color-voltage-yellow-500);
+  --theme-color-warning-stronger: var(--color-voltage-yellow-600);
+  --theme-color-warning-strongest: var(--color-voltage-yellow-700);
 
   /* Success */
+  --theme-color-success-softest: var(--color-isotope-green-50);
   --theme-color-success-softer: var(--color-isotope-green-100);
   --theme-color-success-soft: var(--color-isotope-green-200);
   --theme-color-success: var(--color-isotope-green-400);
-  --theme-color-success-strong: var(--color-isotope-green-600);
-  --theme-color-success-stronger: var(--color-isotope-green-800);
+  --theme-color-success-strong: var(--color-isotope-green-500);
+  --theme-color-success-stronger: var(--color-isotope-green-600);
+  --theme-color-success-strongest: var(--color-isotope-green-700);
 
   /* info */
+  --theme-color-info-softest: var(--color-coolant-cyan-50);
   --theme-color-info-softer: var(--color-coolant-cyan-100);
   --theme-color-info-soft: var(--color-coolant-cyan-200);
   --theme-color-info: var(--color-coolant-cyan-400);
-  --theme-color-info-strong: var(--color-coolant-cyan-600);
-  --theme-color-info-stronger: var(--color-coolant-cyan-800);
+  --theme-color-info-strong: var(--color-coolant-cyan-500);
+  --theme-color-info-stronger: var(--color-coolant-cyan-600);
+  --theme-color-info-strongest: var(--color-coolant-cyan-700);
 }
 
 [data-theme$='dark'] {
   /* Error */
+  --theme-color-error-softest: var(--color-flare-red-950);
   --theme-color-error-softer: var(--color-flare-red-900);
   --theme-color-error-soft: var(--color-flare-red-800);
   --theme-color-error: var(--color-flare-red-600);
-  --theme-color-error-strong: var(--color-flare-red-400);
-  --theme-color-error-stronger: var(--color-flare-red-200);
+  --theme-color-error-strong: var(--color-flare-red-500);
+  --theme-color-error-stronger: var(--color-flare-red-400);
+  --theme-color-error-strongest: var(--color-flare-red-300);
 
   /* Warning */
+  --theme-color-warning-softest: var(--color-voltage-yellow-950);
   --theme-color-warning-softer: var(--color-voltage-yellow-900);
   --theme-color-warning-soft: var(--color-voltage-yellow-800);
   --theme-color-warning: var(--color-voltage-yellow-600);
-  --theme-color-warning-strong: var(--color-voltage-yellow-400);
-  --theme-color-warning-stronger: var(--color-voltage-yellow-200);
+  --theme-color-warning-strong: var(--color-voltage-yellow-500);
+  --theme-color-warning-stronger: var(--color-voltage-yellow-400);
+  --theme-color-warning-strongest: var(--color-voltage-yellow-300);
 
   /* Success */
+  --theme-color-success-softest: var(--color-isotope-green-950);
   --theme-color-success-softer: var(--color-isotope-green-900);
   --theme-color-success-soft: var(--color-isotope-green-800);
   --theme-color-success: var(--color-isotope-green-600);
-  --theme-color-success-strong: var(--color-isotope-green-400);
-  --theme-color-success-stronger: var(--color-isotope-green-200);
+  --theme-color-success-strong: var(--color-isotope-green-500);
+  --theme-color-success-stronger: var(--color-isotope-green-400);
+  --theme-color-success-strongest: var(--color-isotope-green-300);
 
   /* Info */
+  --theme-color-info-softest: var(--color-coolant-cyan-950);
   --theme-color-info-softer: var(--color-coolant-cyan-900);
   --theme-color-info-soft: var(--color-coolant-cyan-800);
   --theme-color-info: var(--color-coolant-cyan-600);
-  --theme-color-info-strong: var(--color-coolant-cyan-400);
-  --theme-color-info-stronger: var(--color-coolant-cyan-200);
+  --theme-color-info-strong: var(--color-coolant-cyan-500);
+  --theme-color-info-stronger: var(--color-coolant-cyan-400);
+  --theme-color-info-strongest: var(--color-coolant-cyan-300);
 }
