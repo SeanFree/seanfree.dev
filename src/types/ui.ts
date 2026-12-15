@@ -1,4 +1,6 @@
-export type UiColor =
+import tokens from '@/tokens/generated/tokens.json'
+
+export type UiColorRole =
   | 'primary'
   | 'secondary'
   | 'neutral'
@@ -6,6 +8,8 @@ export type UiColor =
   | 'success'
   | 'warning'
   | 'info'
+
+export type UiRampName = keyof (typeof tokens)['color']
 
 export interface UiSelectOption<T = string> {
   label: string
