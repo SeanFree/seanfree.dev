@@ -54,17 +54,17 @@
   --voltage-yellow-950: oklch(31% 0.072 84);
 
   /* Acid Green */
-  --acid-green-50: oklch(97.51% 0.0479 118.7);
-  --acid-green-100: oklch(93.57% 0.1275 122.76);
-  --acid-green-200: oklch(88.88% 0.2098 126.63);
-  --acid-green-300: oklch(80.6% 0.1866 126.28);
-  --acid-green-400: oklch(70.31% 0.1587 125.91);
-  --acid-green-500: oklch(63.52% 0.1403 125.73);
-  --acid-green-600: oklch(57.7% 0.1247 126.01);
-  --acid-green-700: oklch(50.86% 0.1064 125.59);
-  --acid-green-800: oklch(44.42% 0.0886 125.43);
-  --acid-green-900: oklch(39.09% 0.0742 125.15);
-  --acid-green-950: oklch(28.62% 0.0434 123.66);
+  --acid-green-50: oklch(97.51% 0.099 114);
+  --acid-green-100: oklch(93.57% 0.238 114.7);
+  --acid-green-200: oklch(88.88% 0.228 115.4);
+  --acid-green-300: oklch(80.6% 0.208 116.1);
+  --acid-green-400: oklch(70.31% 0.182 116.8);
+  --acid-green-500: oklch(63.52% 0.166 117.5);
+  --acid-green-600: oklch(57.7% 0.152 118.2);
+  --acid-green-700: oklch(50.86% 0.134 118.9);
+  --acid-green-800: oklch(44.42% 0.118 119.6);
+  --acid-green-900: oklch(39.09% 0.105 120.3);
+  --acid-green-950: oklch(28.62% 0.077 121);
 
   /* Isotope Green */
   --isotope-green-50: oklch(97% 0.051 152);
