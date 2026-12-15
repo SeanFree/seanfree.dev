@@ -1,10 +1,8 @@
 import { createGlobalThemeContract } from '@vanilla-extract/css'
-import { ramps } from './color/ramps'
-
-type ContractRamp = (typeof ramps)[number]
+import { ramps, type ColorRamp } from './color/ramps'
 
 type ContractRamps = {
-  [R in ContractRamp as R['name']]: { [S in keyof R['steps']]: null }
+  [R in ColorRamp as R['name']]: { [S in keyof R['steps']]: null }
 }
 
 const shades = {
