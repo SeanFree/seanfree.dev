@@ -1,15 +1,9 @@
 <script setup lang="ts">
 import { computed, useAttrs, type ButtonHTMLAttributes } from 'vue'
+import type { UiColorRole } from '@/types'
 
 type ButtonVariant = 'solid' | 'outline' | 'ghost'
 type ButtonSize = 'sm' | 'md' | 'lg'
-type UiColor =
-  | 'primary'
-  | 'secondary'
-  | 'neutral'
-  | 'error'
-  | 'success'
-  | 'warning'
 interface ButtonTheme {
   root?: string
   startIcon?: string
@@ -18,7 +12,7 @@ interface ButtonTheme {
 }
 interface ButtonProps {
   variant?: ButtonVariant
-  color?: UiColor
+  color?: UiColorRole
   text?: string
   rounded?: boolean
   startIcon?: string
@@ -50,7 +44,7 @@ const iconOnly = computed(
   () => !text && !slots.default && (endIcon || startIcon),
 )
 
-const rootClasses: Record<ButtonVariant, Record<UiColor, string>> = <const>{
+const rootClasses: Record<ButtonVariant, Record<UiColorRole, string>> = <const>{
   solid: {
     primary: 'bg-primary active:bg-primary-soft',
     secondary: 'bg-secondary-soft active:bg-secondary-softer',
