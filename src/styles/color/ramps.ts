@@ -1,27 +1,16 @@
 import type { ColorValueNormalized } from '@terrazzo/token-types'
+import type { RampLevel, RampName } from './utils'
 
 export type ColorValue = Pick<
   ColorValueNormalized,
-  'colorSpace' | 'components'
+  'colorSpace' | 'components' | 'hex'
 > & {
   alpha?: number
 }
-export type ColorLevel =
-  | 50
-  | 100
-  | 200
-  | 300
-  | 400
-  | 500
-  | 600
-  | 700
-  | 800
-  | 900
-  | 950
 
 export interface ColorRamp {
-  name: string
-  steps: Record<ColorLevel, ColorValue>
+  name: RampName
+  steps: Record<RampLevel, ColorValue>
 }
 
 export const flareRed = {
@@ -638,3 +627,15 @@ export const ramps = [
   stone,
   cinder,
 ] as const
+
+export const black = {
+  colorSpace: 'srgb',
+  components: [0, 0, 0],
+  hex: '#000000',
+} as const satisfies ColorValue
+
+export const white = {
+  colorSpace: 'srgb',
+  components: [1, 1, 1],
+  hex: '#ffffff',
+} as const satisfies ColorValue
