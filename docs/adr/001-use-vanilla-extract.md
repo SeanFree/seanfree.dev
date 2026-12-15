@@ -34,6 +34,6 @@ Use [Vanilla Extract](https://vanilla-extract.style) for tokens, themes, global 
 - Styles are type-checked end to end: a missing theme role or a wrong token name is a compile error.
 - Adding an output format (CSS, DTCG, Figma variables) is a new generator over the same TS data.
 - Nothing about the styles is tied to Vue or Reka UI.
-- Styles move out of templates into `.css.ts` files. Small layout tweaks need a named style, which is more verbose than a utility class. Whether to add `@vanilla-extract/sprinkles` for spacing and layout is left to a later decision.
+- Styles move out of templates into `.css.ts` files. Small layout tweaks need a named style, which is more verbose than a utility class. Layout utilities via `@vanilla-extract/sprinkles` are covered in [ADR-002](002-use-sprinkles-for-layout-utilities.md).
 - The migration can be incremental: Vanilla Extract and Tailwind can run side by side in Vite until every component is ported, then Tailwind, `tailwind-variants` and their Prettier/Stylelint plugins are removed.
 - Publishing the package needs a build step (Vite library mode or the Vanilla Extract esbuild plugin) to compile `.css.ts` ahead of time.
