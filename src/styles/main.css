@@ -1,15 +1,19 @@
 @import 'tailwindcss';
-@import './themes/index.css';
+@import './generated/index.css';
 @import './typography.css';
 @import './utilities.css';
 
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
 
+@utility text-contrast {
+  @apply text-black dark:text-white;
+}
+
 @layer base {
   html,
   body {
-    @apply bg-app text-neutral-strong overflow-hidden font-sans;
+    @apply bg-ground text-neutral-strong overflow-hidden font-sans;
   }
 
   body {

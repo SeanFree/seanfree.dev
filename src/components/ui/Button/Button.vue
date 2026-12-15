@@ -49,7 +49,7 @@ const rootClasses: Record<ButtonVariant, Record<UiColorRole, string>> = <const>{
     primary: 'bg-primary active:bg-primary-soft',
     secondary: 'bg-secondary-soft active:bg-secondary-softer',
     neutral: 'bg-neutral-softer active:bg-neutral-softest',
-    error: 'bg-error-soft active:bg-error-softer',
+    danger: 'bg-danger-soft active:bg-danger-softer',
     success: 'bg-success active:bg-success-soft',
     warning: 'bg-warning active:bg-warning-soft',
   },
@@ -60,8 +60,8 @@ const rootClasses: Record<ButtonVariant, Record<UiColorRole, string>> = <const>{
       'border-2 border-secondary bg-transparent hover:bg-secondary-softer active:bg-secondary-soft',
     neutral:
       'border-2 border-neutral bg-transparent hover:bg-neutral-softest active:bg-neutral-softer',
-    error:
-      'border-2 border-error bg-transparent hover:bg-error-softer active:bg-error-soft',
+    danger:
+      'border-2 border-danger bg-transparent hover:bg-danger-softer active:bg-danger-soft',
     warning:
       'border-2 border-warning bg-transparent hover:bg-warning-softer active:bg-warning-soft',
     success:
@@ -72,7 +72,7 @@ const rootClasses: Record<ButtonVariant, Record<UiColorRole, string>> = <const>{
     secondary:
       'bg-transparent hover:bg-secondary-softer active:bg-secondary-soft',
     neutral: 'bg-transparent hover:bg-neutral-softest active:bg-neutral-softer',
-    error: 'bg-transparent hover:bg-error-softer active:bg-error-soft',
+    danger: 'bg-transparent hover:bg-danger-softer active:bg-danger-soft',
     warning: 'bg-transparent hover:bg-warning-softer active:bg-warning-soft',
     success: 'bg-transparent hover:bg-success-softer active:bg-success-soft',
   },

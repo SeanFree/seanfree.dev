@@ -29,8 +29,8 @@ const colorPrimary = ref<Uniform3fv>()
 const colorSecondary = ref<Uniform3fv>()
 
 const updateColors = () => {
-  colorPrimary.value = readThemeColor('--theme-color-primary-soft')
-  colorSecondary.value = readThemeColor('--theme-color-secondary-soft')
+  colorPrimary.value = readThemeColor('--color-primary-soft')
+  colorSecondary.value = readThemeColor('--color-secondary-soft')
 }
 
 updateColors()

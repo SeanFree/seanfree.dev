@@ -12,8 +12,8 @@ const worker = useWebWorker(new ParticlesWorker())
 
 const getColors = () => {
   const style = getComputedStyle(document.body)
-  const primaryHex = style.getPropertyValue('--theme-color-primary')
-  const secondaryHex = style.getPropertyValue('--theme-color-secondary')
+  const primaryHex = style.getPropertyValue('--color-primary')
+  const secondaryHex = style.getPropertyValue('--color-secondary')
   return {
     primary: convert.hex.hsl(primaryHex.slice(1)),
     secondary: convert.hex.hsl(secondaryHex.slice(1)),

@@ -1,10 +1,10 @@
-import tokens from '@/tokens/generated/tokens.json'
+import tokens from '@/styles/generated/tokens.json'
 
 export type UiColorRole =
   | 'primary'
   | 'secondary'
   | 'neutral'
-  | 'error'
+  | 'danger'
   | 'success'
   | 'warning'
   | 'info'

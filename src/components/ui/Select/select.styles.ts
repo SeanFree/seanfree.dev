@@ -33,13 +33,13 @@ export const selectStyles = tv({
   },
   variants: {
     color: {
-      primary: '[--select-accent:var(--theme-color-primary-strong)]',
-      secondary: '[--select-accent:var(--theme-color-secondary-strong)]',
-      neutral: '[--select-accent:var(--theme-color-neutral-strong)]',
-      error: '[--select-accent:var(--theme-color-error-strong)]',
-      success: '[--select-accent:var(--theme-color-success-strong)]',
-      warning: '[--select-accent:var(--theme-color-warning-strong)]',
-      info: '[--select-accent:var(--theme-color-info-strong)]',
+      primary: '[--select-accent:var(--color-primary-strong)]',
+      secondary: '[--select-accent:var(--color-secondary-strong)]',
+      neutral: '[--select-accent:var(--color-neutral-strong)]',
+      danger: '[--select-accent:var(--color-danger-strong)]',
+      success: '[--select-accent:var(--color-success-strong)]',
+      warning: '[--select-accent:var(--color-warning-strong)]',
+      info: '[--select-accent:var(--color-info-strong)]',
     },
     size: {
       sm: '',

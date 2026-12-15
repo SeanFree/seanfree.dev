@@ -58,7 +58,7 @@ const specs = computed(() => [
       class="flex items-center justify-center hazard-tape-primary-strong p-4"
     >
       <span
-        class="inline-flex gap-2 p-2 items-center justify-center bg-app
+        class="inline-flex gap-2 p-2 items-center justify-center bg-ground
           font-mono text-primary-strong"
       >
         <IconDevelopment />

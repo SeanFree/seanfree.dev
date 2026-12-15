@@ -1,0 +1,61 @@
+[data-theme='acid'] {
+  --color-ground: var(--color-stone-50);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-stone-50);
+  --color-neutral-softer: var(--color-stone-100);
+  --color-neutral-soft: var(--color-stone-200);
+  --color-neutral: var(--color-stone-400);
+  --color-neutral-strong: var(--color-stone-600);
+  --color-neutral-stronger: var(--color-stone-800);
+  --color-neutral-strongest: var(--color-stone-950);
+
+  /* Primary */
+  --color-primary-softest: var(--color-acid-green-50);
+  --color-primary-softer: var(--color-acid-green-100);
+  --color-primary-soft: var(--color-acid-green-200);
+  --color-primary: var(--color-acid-green-300);
+  --color-primary-strong: var(--color-acid-green-400);
+  --color-primary-stronger: var(--color-acid-green-500);
+  --color-primary-strongest: var(--color-acid-green-600);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-ultra-violet-50);
+  --color-secondary-softer: var(--color-ultra-violet-100);
+  --color-secondary-soft: var(--color-ultra-violet-200);
+  --color-secondary: var(--color-ultra-violet-300);
+  --color-secondary-strong: var(--color-ultra-violet-400);
+  --color-secondary-stronger: var(--color-ultra-violet-500);
+  --color-secondary-strongest: var(--color-ultra-violet-600);
+}
+
+[data-theme='acid-dark'] {
+  --color-ground: var(--color-stone-950);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-stone-950);
+  --color-neutral-softer: var(--color-stone-900);
+  --color-neutral-soft: var(--color-stone-800);
+  --color-neutral: var(--color-stone-600);
+  --color-neutral-strong: var(--color-stone-400);
+  --color-neutral-stronger: var(--color-stone-200);
+  --color-neutral-strongest: var(--color-stone-50);
+
+  /* Primary */
+  --color-primary-softest: var(--color-acid-green-700);
+  --color-primary-softer: var(--color-acid-green-600);
+  --color-primary-soft: var(--color-acid-green-500);
+  --color-primary: var(--color-acid-green-400);
+  --color-primary-strong: var(--color-acid-green-300);
+  --color-primary-stronger: var(--color-acid-green-200);
+  --color-primary-strongest: var(--color-acid-green-100);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-ultra-violet-700);
+  --color-secondary-softer: var(--color-ultra-violet-600);
+  --color-secondary-soft: var(--color-ultra-violet-500);
+  --color-secondary: var(--color-ultra-violet-400);
+  --color-secondary-strong: var(--color-ultra-violet-300);
+  --color-secondary-stronger: var(--color-ultra-violet-200);
+  --color-secondary-strongest: var(--color-ultra-violet-100);
+}

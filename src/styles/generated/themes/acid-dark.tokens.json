@@ -1,0 +1,220 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "$description": "Color roles for the acid-dark theme. Values are aliases to the ramps in tokens.json.",
+  "color": {
+    "ground": {
+      "$type": "color",
+      "$value": "{color.stone.950}"
+    },
+    "neutral": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.stone.950}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.stone.900}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.stone.800}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.stone.600}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.stone.400}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.stone.200}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.stone.50}"
+      }
+    },
+    "primary": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.acid-green.700}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.acid-green.600}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.acid-green.500}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.acid-green.400}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.acid-green.300}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.acid-green.200}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.acid-green.100}"
+      }
+    },
+    "secondary": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.700}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.600}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.500}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.400}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.300}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.200}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.ultra-violet.100}"
+      }
+    },
+    "danger": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.flare-red.950}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.flare-red.900}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.flare-red.800}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.flare-red.600}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.flare-red.500}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.flare-red.400}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.flare-red.300}"
+      }
+    },
+    "warning": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.950}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.900}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.800}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.600}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.500}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.400}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.voltage-yellow.300}"
+      }
+    },
+    "success": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.isotope-green.950}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.isotope-green.900}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.isotope-green.800}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.isotope-green.600}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.isotope-green.500}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.isotope-green.400}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.isotope-green.300}"
+      }
+    },
+    "info": {
+      "softest": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.950}"
+      },
+      "softer": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.900}"
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.800}"
+      },
+      "$root": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.600}"
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.500}"
+      },
+      "stronger": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.400}"
+      },
+      "strongest": {
+        "$type": "color",
+        "$value": "{color.coolant-cyan.300}"
+      }
+    }
+  }
+}
