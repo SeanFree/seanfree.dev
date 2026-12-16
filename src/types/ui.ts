@@ -1,5 +1,3 @@
-import tokens from '@/styles/generated/tokens.json'
-
 export type UiColorRole =
   | 'primary'
   | 'secondary'
@@ -9,7 +7,19 @@ export type UiColorRole =
   | 'warning'
   | 'info'
 
-export type UiRampName = keyof (typeof tokens)['color']
+export type UiRampName =
+  | 'slate'
+  | 'stone'
+  | 'cinder'
+  | 'flare-red'
+  | 'thermite-orange'
+  | 'voltage-yellow'
+  | 'acid-green'
+  | 'isotope-green'
+  | 'coolant-cyan'
+  | 'electric-blue'
+  | 'ion-indigo'
+  | 'ultra-violet'
 
 export interface UiSelectOption<T = string> {
   label: string

@@ -4,7 +4,6 @@ import SideNav from '@/components/ui/SideNav/SideNav.vue'
 import IconDevelopment from '~icons/carbon/development'
 import IconFigma from '~icons/carbon/logo-figma'
 import IconNpm from '~icons/carbon/logo-npm'
-
 import FoundationsColor from './docs/foundations/Color.vue'
 
 import type { UiSideNavGroup } from '@/types'

@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import ColorRow from './ColorRow.vue'
-import tokens from '@/styles/generated/tokens.json'
-import type { UiRampName } from '@/types/ui.ts'
 import SectionHeader from '@/components/SectionHeader.vue'
+import { rampLevels } from '../docs/utils.ts'
+
+import type { UiRampName } from '@/types/ui.ts'
 
 const chromaticRamps: UiRampName[] = [
   'flare-red',
@@ -19,9 +20,7 @@ const chromaticRamps: UiRampName[] = [
 
 const neutralRamps: UiRampName[] = ['slate', 'stone', 'cinder']
 
-const levels = computed(() => Object.keys(tokens.color['acid-green']))
-
-const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...levels.value])
+const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...rampLevels])
 </script>
 
 <template>
@@ -50,7 +49,11 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...levels.value])
           </tr>
         </thead>
         <tbody>
-          <ColorRow v-for="name in chromaticRamps" :key="name" :name />
+          <ColorRow
+            v-for="name in chromaticRamps"
+            :key="name"
+            :ramp-name="name"
+          />
         </tbody>
       </table>
     </div>
@@ -73,7 +76,11 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...levels.value])
           </tr>
         </thead>
         <tbody>
-          <ColorRow v-for="name in neutralRamps" :key="name" :name />
+          <ColorRow
+            v-for="name in neutralRamps"
+            :key="name"
+            :ramp-name="name"
+          />
         </tbody>
       </table>
     </div>

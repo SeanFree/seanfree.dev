@@ -5,7 +5,6 @@ import ShaderFigure from '@/components/ShaderFigure.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
-import Button from '@/components/ui/Button/Button.vue'
 </script>
 
 <template>
@@ -70,8 +69,6 @@ import Button from '@/components/ui/Button/Button.vue'
     </section>
     <section class="flex gap-4">
       <SectionHeader index="4" text="dev::FEATURED" as="h2" />
-
-      <Button>BUTTON</Button>
     </section>
   </div>
 </template>

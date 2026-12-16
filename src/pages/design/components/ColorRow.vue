@@ -1,31 +1,36 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import Color from 'colorjs.io'
-import tokens from '@/styles/generated/tokens.json'
 import type { UiRampName } from '@/types'
+import { rampVars } from '../docs/utils'
 
-const { name } = defineProps<{
-  name: UiRampName
+const reOklch = /^oklch\(([\d\\.]+%)\s([\d\\.]+)\s([\d\\.]+)\)$/g
+
+const toComponents = (value: string) =>
+  [...value.matchAll(reOklch)][0]!.slice(1, 4)
+
+const { rampName } = defineProps<{
+  rampName: UiRampName
 }>()
 
-const ramp = computed(() => tokens.color[name])
+const vars = computed(
+  () => rampVars.filter(({ name }) => name?.includes(rampName))!,
+)
 
 const hueRange = computed(() => {
-  const hues = Object.values(ramp.value).map(
-    ({ $value }) => $value.components[2]!,
+  const hues = vars.value.map(({ value }) =>
+    Number(toComponents(value)!.at(-1)),
   ) as Array<number>
 
   return `${hues.at(0)}° - ${hues.at(-1)}°`
 })
 
 const peakContrast = computed(() =>
-  Math.max(
-    ...Object.values(ramp.value).map(({ $value }) => $value.components[1]!),
-  ),
+  Math.max(...vars.value.map(({ value }) => Number(toComponents(value)[1]))),
 )
 
-const isP3 = ([l, c, h]: number[]) => {
-  const color = new Color('oklch', [l!, c!, h!])
+const isP3 = (value: string) => {
+  const color = new Color(value)
 
   return !color.inGamut('srgb') && color.inGamut('p3')
 }
@@ -34,23 +39,23 @@ const isP3 = ([l, c, h]: number[]) => {
 <template>
   <tr class="font-mono text-sm border-b-2 border-b-neutral-soft">
     <td class="uppercase text-contrast pr-4 py-3 min-w-36">
-      {{ name.replace('-', ' ') }}
+      {{ rampName.replace('-', ' ') }}
     </td>
     <td class="uppercase text-contrast px-4 py-3 min-w-40">{{ hueRange }}</td>
     <td class="uppercase text-contrast px-4 py-3 min-w-20">
       {{ peakContrast }}
     </td>
     <td
-      v-for="({ $value }, level) in ramp"
-      :key="level"
+      v-for="{ name, value } in vars"
+      :key="name"
       class="p-2 text-right"
-      :class="$value.components[0]! < 0.65 ? 'text-white' : 'text-black'"
+      :class="toComponents(value)[0]! < 0.65 ? 'text-white' : 'text-black'"
       :style="{
-        backgroundColor: `oklch(${$value.components.join(' ')})`,
+        backgroundColor: value,
       }"
     >
-      <span class="sr-only">{{ `--color-${name}-${level}` }}</span>
-      <span v-if="isP3($value.components)" class="text-xs">P3</span>
+      <span class="sr-only">{{ name }}</span>
+      <span v-if="isP3(value)" class="text-xs">P3</span>
     </td>
   </tr>
 </template>
