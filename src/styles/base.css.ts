@@ -3,11 +3,11 @@ import { base } from './layers.css'
 import { themeContract } from './color/contract.css'
 import { typographyContract } from './typography/contract.css'
 import { minWidth } from './media'
-import { withLayer } from './utils'
+import { inLayer } from './utils'
 
 globalStyle(
   'body',
-  withLayer(base, {
+  inLayer(base, {
     backgroundColor: themeContract.ground,
     color: themeContract.neutral.strong,
     fontFamily: typographyContract.font.sans,
@@ -22,7 +22,7 @@ globalStyle(
 
 globalStyle(
   '::selection',
-  withLayer(base, {
+  inLayer(base, {
     backgroundColor: themeContract.secondary.softer,
   }),
 )

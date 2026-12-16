@@ -1,33 +1,33 @@
 import { globalStyle, type StyleRule } from '@vanilla-extract/css'
-import { withLayer } from './utils'
+import { inLayer } from './utils'
 import { utilities } from './layers.css'
 import { typographyContract } from './typography/contract.css'
 import { minWidth } from './media'
 
 globalStyle(
   '.font-display',
-  withLayer(utilities, {
+  inLayer(utilities, {
     fontFamily: typographyContract.font.display,
   }),
 )
 
 globalStyle(
   '.font-sans',
-  withLayer(utilities, {
+  inLayer(utilities, {
     fontFamily: typographyContract.font.sans,
   }),
 )
 
 globalStyle(
   '.font-mono',
-  withLayer(utilities, {
+  inLayer(utilities, {
     fontFamily: typographyContract.font.mono,
   }),
 )
 
 globalStyle(
   '.font-wildcard',
-  withLayer(utilities, {
+  inLayer(utilities, {
     fontFamily: typographyContract.font.wildcard,
   }),
 )
@@ -39,7 +39,7 @@ const headingBase: StyleRule = {
 
 globalStyle(
   '.heading-display-lg',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['4xl'],
     '@media': {
@@ -52,7 +52,7 @@ globalStyle(
 
 globalStyle(
   '.heading-display',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['3xl'],
     '@media': {
@@ -65,7 +65,7 @@ globalStyle(
 
 globalStyle(
   '.heading-xl',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['2xl'],
     '@media': {
@@ -78,7 +78,7 @@ globalStyle(
 
 globalStyle(
   '.heading-lg',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['xl'],
     '@media': {
@@ -91,7 +91,7 @@ globalStyle(
 
 globalStyle(
   '.heading-md',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['lg'],
     '@media': {
@@ -104,7 +104,7 @@ globalStyle(
 
 globalStyle(
   '.heading-sm',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['md'],
     '@media': {
@@ -117,7 +117,7 @@ globalStyle(
 
 globalStyle(
   '.heading-xs',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['sm'],
     '@media': {
@@ -130,7 +130,7 @@ globalStyle(
 
 globalStyle(
   '.heading-2xs',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...headingBase,
     fontSize: typographyContract.font.size['xs'],
     '@media': {

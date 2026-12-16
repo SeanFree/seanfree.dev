@@ -1,11 +1,11 @@
 import { globalStyle, styleVariants } from '@vanilla-extract/css'
 import { statusContract, themeContract } from './color/contract.css'
-import { palette, withLayer } from './utils'
+import { palette, inLayer } from './utils'
 import { utilities } from './layers.css'
 
 globalStyle(
   '.container',
-  withLayer(utilities, {
+  inLayer(utilities, {
     marginInline: 'auto',
     maxWidth: '90rem',
   }),
@@ -13,7 +13,7 @@ globalStyle(
 
 globalStyle(
   '.focus-ring:focus-visible',
-  withLayer(utilities, {
+  inLayer(utilities, {
     outline: `3px solid ${statusContract.info.strong}`,
   }),
 )
@@ -25,7 +25,7 @@ const scrollbar = {
 
 globalStyle(
   '.scroll-x',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...scrollbar,
     overflowX: 'auto',
   }),
@@ -33,7 +33,7 @@ globalStyle(
 
 globalStyle(
   '.scroll-y',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...scrollbar,
     overflowY: 'auto',
   }),
@@ -41,14 +41,14 @@ globalStyle(
 
 globalStyle(
   '.scroll-xy',
-  withLayer(utilities, {
+  inLayer(utilities, {
     ...scrollbar,
     overflow: 'auto',
   }),
 )
 
 export const hazardTape = styleVariants(palette, (color) =>
-  withLayer(utilities, {
+  inLayer(utilities, {
     background: `repeating-linear-gradient(
     45deg,
     ${themeContract.ground} 0 8px,
@@ -58,7 +58,7 @@ export const hazardTape = styleVariants(palette, (color) =>
 )
 
 export const textColor = styleVariants(palette, (color) =>
-  withLayer(utilities, {
+  inLayer(utilities, {
     color,
   }),
 )

@@ -23,16 +23,15 @@ export const palette = Object.fromEntries(
 
 export const toRem = (px: number, root: number = 16) => `${px / root}rem`
 
-export const withLayer = (name: string, rule: StyleRule): StyleRule => ({
+export const inLayer = (name: string, rule: StyleRule): StyleRule => ({
   '@layer': {
     [name]: rule,
   },
 })
 
-export const baseStyle = (rule: StyleRule) => style(withLayer(base, rule))
+export const baseStyle = (rule: StyleRule) => style(inLayer(base, rule))
 
 export const componentStyle = (rule: StyleRule) =>
-  style(withLayer(components, rule))
+  style(inLayer(components, rule))
 
-export const utilityStyle = (rule: StyleRule) =>
-  style(withLayer(utilities, rule))
+export const utilityStyle = (rule: StyleRule) => style(inLayer(utilities, rule))
