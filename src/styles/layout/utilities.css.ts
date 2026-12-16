@@ -1,10 +1,7 @@
-import { globalStyle } from '@vanilla-extract/css'
-import { inLayer } from '../utils'
-import { utilities } from '../layers.css'
+import { globalUtility } from '../utils'
 
 const displayTypes = [
   'block',
-  'contents',
   'flex',
   'grid',
   'inline',
@@ -14,45 +11,34 @@ const displayTypes = [
 ] as const
 
 for (const displayType of displayTypes) {
-  globalStyle(
-    `.${displayType}`,
-    inLayer(utilities, {
-      display: displayType,
-    }),
-  )
+  globalUtility(`.${displayType}`, {
+    display: displayType,
+  })
 }
 
-globalStyle(
-  '.hidden',
-  inLayer(utilities, {
-    display: 'none',
-  }),
-)
+globalUtility('.hidden', {
+  display: 'none',
+})
 
-globalStyle(
-  '.flex-col',
-  inLayer(utilities, {
-    flexDirection: 'column',
-  }),
-)
+globalUtility('.flex-col', {
+  flexDirection: 'column',
+})
+globalUtility('.flex-col-reverse', {
+  flexDirection: 'column-reverse',
+})
+globalUtility('.flex-row', {
+  flexDirection: 'row',
+})
+globalUtility('.flex-row-reverse', {
+  flexDirection: 'row-reverse',
+})
 
-globalStyle(
-  '.flex-col-reverse',
-  inLayer(utilities, {
-    flexDirection: 'column-reverse',
-  }),
-)
-
-globalStyle(
-  '.flex-row',
-  inLayer(utilities, {
-    flexDirection: 'row',
-  }),
-)
-
-globalStyle(
-  '.flex-row-reverse',
-  inLayer(utilities, {
-    flexDirection: 'row-reverse',
-  }),
-)
+globalUtility('.items-center', {
+  alignItems: 'center',
+})
+globalUtility('.items-end', {
+  alignItems: 'flex-end',
+})
+globalUtility('.items-start', {
+  alignItems: 'flex-start',
+})
