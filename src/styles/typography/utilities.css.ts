@@ -1,142 +1,113 @@
-import { globalStyle, type StyleRule } from '@vanilla-extract/css'
-import { inLayer } from '../utils'
-import { utilities } from '../layers.css'
+import { type GlobalStyleRule } from '@vanilla-extract/css'
+import { globalUtility } from '../utils'
 import { typographyContract } from './contract.css'
 import { minWidth } from '../media'
 
-globalStyle(
-  '.font-display',
-  inLayer(utilities, {
-    fontFamily: typographyContract.font.display,
-  }),
-)
+globalUtility('.font-display', {
+  fontFamily: typographyContract.font.display,
+})
 
-globalStyle(
-  '.font-sans',
-  inLayer(utilities, {
-    fontFamily: typographyContract.font.sans,
-  }),
-)
+globalUtility('.font-sans', {
+  fontFamily: typographyContract.font.sans,
+})
 
-globalStyle(
-  '.font-mono',
-  inLayer(utilities, {
-    fontFamily: typographyContract.font.mono,
-  }),
-)
+globalUtility('.font-mono', {
+  fontFamily: typographyContract.font.mono,
+})
 
-globalStyle(
-  '.font-wildcard',
-  inLayer(utilities, {
-    fontFamily: typographyContract.font.wildcard,
-  }),
-)
+globalUtility('.font-wildcard', {
+  fontFamily: typographyContract.font.wildcard,
+})
 
-const headingBase: StyleRule = {
+const headingBase: GlobalStyleRule = {
   fontFamily: typographyContract.font.display,
   fontWeight: 600,
-} as const
+}
 
-globalStyle(
-  '.heading-display-lg',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['4xl'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['5xl'],
-      },
+globalUtility('.heading-display-lg', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['4xl'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['5xl'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-display',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['3xl'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['4xl'],
-      },
+globalUtility('.heading-display', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['3xl'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['4xl'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-xl',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['2xl'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['3xl'],
-      },
+globalUtility('.heading-xl', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['2xl'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['3xl'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-lg',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['xl'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['2xl'],
-      },
+globalUtility('.heading-lg', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['xl'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['2xl'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-md',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['lg'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['xl'],
-      },
+globalUtility('.heading-md', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['lg'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['xl'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-sm',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['md'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['lg'],
-      },
+globalUtility('.heading-sm', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['md'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['lg'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-xs',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['sm'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['md'],
-      },
+globalUtility('.heading-xs', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['sm'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['md'],
     },
-  }),
-)
+  },
+})
 
-globalStyle(
-  '.heading-2xs',
-  inLayer(utilities, {
-    ...headingBase,
-    fontSize: typographyContract.font.size['xs'],
-    '@media': {
-      [minWidth.md]: {
-        fontSize: typographyContract.font.size['sm'],
-      },
+globalUtility('.heading-2xs', {
+  ...headingBase,
+  fontSize: typographyContract.font.size['xs'],
+  '@media': {
+    [minWidth.md]: {
+      fontSize: typographyContract.font.size['sm'],
     },
-  }),
-)
+  },
+})
+
+const whitespaceTypes = ['normal', 'nowrap', 'pre-wrap'] as const
+
+for (const whitespaceType of whitespaceTypes) {
+  globalUtility(`.whitespace-${whitespaceType}`, {
+    whiteSpace: whitespaceType,
+  })
+}

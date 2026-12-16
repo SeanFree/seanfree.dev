@@ -14,7 +14,7 @@ const {
 
 <template>
   <component :is="as" class="font-mono whitespace-nowrap">
-    <span class="text-neutral-strong">
+    <span :class="textColor['neutral-strong']">
       {{ `${index}${variant === 'comment' ? ' // ' : '> '}` }}
     </span>
     <span :class="textColor.contrast">

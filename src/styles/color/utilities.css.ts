@@ -1,5 +1,6 @@
 import { styleVariants } from '@vanilla-extract/css'
-import { inLayer, palette } from '../utils'
+import { palette } from './palette'
+import { inLayer } from '../utils'
 import { utilities } from '../layers.css'
 import { themeContract } from './contract.css'
 
