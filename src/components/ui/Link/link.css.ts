@@ -3,10 +3,8 @@ import { components } from '@/styles/layers.css'
 import { spacingContract } from '@/styles/layout/contract.css'
 import { typographyContract } from '@/styles/typography/contract.css'
 import { transparentize, inLayer } from '@/styles/utils'
-import { createVar } from '@vanilla-extract/css'
 import { recipe, type RecipeVariants } from '@vanilla-extract/recipes'
-
-const accent = createVar()
+import { accent, ghost, outline, withAccent } from '../accent.css'
 
 export const linkStyles = recipe(
   {
@@ -29,23 +27,8 @@ export const linkStyles = recipe(
     ],
     variants: {
       variant: {
-        ghost: inLayer(components, {
-          selectors: {
-            '&[data-active="true"]': {
-              backgroundColor: accent,
-              color: themeContract.ground,
-            },
-          },
-        }),
-        outline: inLayer(components, {
-          border: `2px solid ${accent}`,
-          color: accent,
-          selectors: {
-            '&:hover': {
-              backgroundColor: transparentize(accent, 25),
-            },
-          },
-        }),
+        ghost,
+        outline,
         inline: inLayer(components, {
           padding: 0,
           selectors: {
@@ -71,19 +54,15 @@ export const linkStyles = recipe(
         }),
       },
       color: {
-        primary: inLayer(components, {
-          vars: { [accent]: themeContract.primary.strong },
-        }),
-        secondary: inLayer(components, {
-          vars: { [accent]: themeContract.secondary.strong },
-        }),
-        neutral: inLayer(components, {
-          vars: { [accent]: themeContract.neutral.strongest },
-        }),
-        'neutral-inverted': inLayer(components, {
-          vars: { [accent]: themeContract.ground },
-        }),
+        primary: withAccent(themeContract.primary.strong),
+        secondary: withAccent(themeContract.secondary.strong),
+        neutral: withAccent(themeContract.neutral.strongest),
+        'neutral-inverted': withAccent(themeContract.ground),
       },
+    },
+    defaultVariants: {
+      color: 'secondary',
+      variant: 'ghost',
     },
   },
   'link',
