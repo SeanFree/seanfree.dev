@@ -16,6 +16,14 @@ for (const displayType of displayTypes) {
   })
 }
 
+const positionTypes = ['absolute', 'fixed', 'relative', 'static'] as const
+
+for (const positionType of positionTypes) {
+  globalUtility(`.${positionType}`, {
+    position: positionType,
+  })
+}
+
 globalUtility('.hidden', {
   display: 'none',
 })
@@ -31,6 +39,13 @@ globalUtility('.flex-row', {
 })
 globalUtility('.flex-row-reverse', {
   flexDirection: 'row-reverse',
+})
+
+globalUtility('.grow', {
+  flexGrow: 1,
+})
+globalUtility('.shrink', {
+  flexShrink: 1,
 })
 
 globalUtility('.items-center', {
