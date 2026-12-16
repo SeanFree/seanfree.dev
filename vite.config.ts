@@ -19,7 +19,10 @@ export default defineConfig({
     svg(),
     icons({ compiler: 'vue3' }),
     tailwindcss(),
-    vanillaExtractPlugin(),
+    vanillaExtractPlugin({
+      identifiers: ({ debugId, hash }) =>
+        `cui-${(debugId ?? hash).replace(/\./g, 'p').replace(/[^\w-]/g, '_')}`,
+    }),
     vueDevTools(),
   ],
   resolve: {
