@@ -6,6 +6,14 @@ import {
 } from '@vanilla-extract/css'
 import { base, components, utilities } from './layers.css'
 
+/**
+ * @param {number} px
+ *  The target size in pixels
+ * @param {number} root
+ *  The root size in pixels (default `16`)
+ *
+ * @returns `${number}rem`
+ */
 export const toRem = (px: number, root: number = 16) => `${px / root}rem`
 
 export const transparentize = (color: string, percent: number) =>
