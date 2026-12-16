@@ -9,7 +9,7 @@ globalStyle(
   'body',
   inLayer(base, {
     backgroundColor: themeContract.ground,
-    color: themeContract.neutral.strong,
+    color: themeContract.neutral.stronger,
     fontFamily: typographyContract.font.sans,
     fontSize: typographyContract.font.size.sm,
     '@media': {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import IconBeacon from '~icons/carbon/beacon'
 import { computed, type Slot } from 'vue'
-import { textColor } from '@/styles/utilities.css'
+import { textColor } from '@/styles/color/utilities.css'
 
 const { index, title } = defineProps<{
   index: number | `${number}`

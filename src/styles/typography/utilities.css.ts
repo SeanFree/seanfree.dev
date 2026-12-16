@@ -1,8 +1,8 @@
 import { globalStyle, type StyleRule } from '@vanilla-extract/css'
-import { inLayer } from './utils'
-import { utilities } from './layers.css'
-import { typographyContract } from './typography/contract.css'
-import { minWidth } from './media'
+import { inLayer } from '../utils'
+import { utilities } from '../layers.css'
+import { typographyContract } from './contract.css'
+import { minWidth } from '../media'
 
 globalStyle(
   '.font-display',

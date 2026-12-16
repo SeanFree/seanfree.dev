@@ -4,7 +4,7 @@ import ColorRow from './ColorRow.vue'
 import tokens from '@/styles/generated/tokens.json'
 import type { UiRampName } from '@/types/ui.ts'
 import SectionHeader from '@/components/SectionHeader.vue'
-import { textColor } from '@/styles/utilities.css.ts'
+import { textColor } from '@/styles/color/utilities.css'
 
 const chromaticRamps: UiRampName[] = [
   'flare-red',

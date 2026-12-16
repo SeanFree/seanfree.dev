@@ -4,7 +4,7 @@ import IconGitHub from '~icons/carbon/logo-github'
 import IconCodepen from '@/assets/codepen-logo.svg'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 import pkg from '../../package.json'
-import { textColor } from '@/styles/utilities.css.ts'
+import { textColor } from '@/styles/color/utilities.css.ts'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 

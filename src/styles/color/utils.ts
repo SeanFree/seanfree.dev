@@ -1,3 +1,5 @@
+import type { ColorValue } from './ramps'
+
 export const RAMP_LEVELS = [
   50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950,
 ] as const
@@ -54,4 +56,24 @@ export const toShades = (
     stronger: ramp[stronger],
     strongest: ramp[strongest],
   }
+}
+
+export const CSS_FUNCTIONS = new Set([
+  'oklch',
+  'oklab',
+  'lab',
+  'lch',
+  'hsl',
+  'hwb',
+])
+
+export const toCss = ({ colorSpace, components, alpha, hex }: ColorValue) => {
+  if (hex && colorSpace === 'srgb' && alpha === undefined) return hex
+
+  const values = components.map((v) => v ?? 'none').join(' ')
+  const withAlpha = alpha === undefined ? values : `${values} / ${alpha}`
+
+  return CSS_FUNCTIONS.has(colorSpace)
+    ? `${colorSpace}(${withAlpha})`
+    : `color(${colorSpace} ${withAlpha})`
 }

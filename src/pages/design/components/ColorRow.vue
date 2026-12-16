@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import Color from 'colorjs.io'
 import tokens from '@/styles/generated/tokens.json'
 import type { UiRampName } from '@/types'
-import { textColor } from '@/styles/utilities.css'
+import { textColor } from '@/styles/color/utilities.css'
 
 const { name } = defineProps<{
   name: UiRampName

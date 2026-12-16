@@ -1,5 +1,5 @@
 import { createGlobalTheme } from '@vanilla-extract/css'
-import { black, ramps, white, type ColorValue } from './ramps'
+import { black, ramps, white } from './ramps'
 import { status } from './status'
 import { themes } from './themes'
 import { tokens } from '../layers.css'
@@ -9,19 +9,7 @@ import {
   swatchContract,
   themeContract,
 } from './contract.css'
-
-const CSS_FUNCTIONS = new Set(['oklch', 'oklab', 'lab', 'lch', 'hsl', 'hwb'])
-
-const toCss = ({ colorSpace, components, alpha, hex }: ColorValue) => {
-  if (hex && colorSpace === 'srgb' && alpha === undefined) return hex
-
-  const values = components.map((v) => v ?? 'none').join(' ')
-  const withAlpha = alpha === undefined ? values : `${values} / ${alpha}`
-
-  return CSS_FUNCTIONS.has(colorSpace)
-    ? `${colorSpace}(${withAlpha})`
-    : `color(${colorSpace} ${withAlpha})`
-}
+import { toCss } from './utils'
 
 createGlobalTheme(':root', swatchContract, {
   '@layer': tokens,
@@ -29,6 +17,7 @@ createGlobalTheme(':root', swatchContract, {
   white: toCss(white),
 })
 
+// Base colors
 for (const { name, steps } of ramps) {
   createGlobalTheme(':root', rampsContract[name], {
     '@layer': tokens,
@@ -38,6 +27,7 @@ for (const { name, steps } of ramps) {
   })
 }
 
+// Status colors
 createGlobalTheme("[data-theme]:not([data-theme$='dark'])", statusContract, {
   '@layer': tokens,
   ...status.light,
@@ -47,6 +37,7 @@ createGlobalTheme("[data-theme$='dark']", statusContract, {
   ...status.dark,
 })
 
+// Theme colors
 for (const [name, { light, dark }] of Object.entries(themes)) {
   createGlobalTheme(`[data-theme='${name}']`, themeContract, {
     '@layer': tokens,

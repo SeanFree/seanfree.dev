@@ -3,7 +3,7 @@ import IconDevelopment from '~icons/carbon/development'
 import pkg from '@root/package.json'
 import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
-import { textColor } from '@/styles/utilities.css'
+import { hazardTape, textColor } from '@/styles/color/utilities.css'
 
 const { name: themeName, isDark } = useTheme()
 
@@ -56,7 +56,8 @@ const specs = computed(() => [
     </h3>
 
     <div
-      class="flex items-center justify-center hazard-tape-primary-strong p-4"
+      class="flex items-center justify-center p-4"
+      :class="hazardTape['primary-strong']"
     >
       <span
         class="inline-flex gap-2 p-2 items-center justify-center bg-ground

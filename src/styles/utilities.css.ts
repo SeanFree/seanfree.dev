@@ -1,6 +1,6 @@
-import { globalStyle, styleVariants } from '@vanilla-extract/css'
+import { globalStyle } from '@vanilla-extract/css'
 import { statusContract, themeContract } from './color/contract.css'
-import { palette, inLayer } from './utils'
+import { inLayer } from './utils'
 import { utilities } from './layers.css'
 
 globalStyle(
@@ -44,21 +44,5 @@ globalStyle(
   inLayer(utilities, {
     ...scrollbar,
     overflow: 'auto',
-  }),
-)
-
-export const hazardTape = styleVariants(palette, (color) =>
-  inLayer(utilities, {
-    background: `repeating-linear-gradient(
-    45deg,
-    ${themeContract.ground} 0 8px,
-    ${color} 8px 16px
-  )`,
-  }),
-)
-
-export const textColor = styleVariants(palette, (color) =>
-  inLayer(utilities, {
-    color,
   }),
 )

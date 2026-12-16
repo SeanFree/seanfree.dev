@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { textColor } from '@/styles/utilities.css'
+import { textColor } from '@/styles/color/utilities.css'
 
 const {
   index = '',

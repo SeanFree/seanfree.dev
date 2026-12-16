@@ -5,7 +5,7 @@ import IconDevelopment from '~icons/carbon/development'
 import IconFigma from '~icons/carbon/logo-figma'
 import IconNpm from '~icons/carbon/logo-npm'
 import FoundationsColor from './docs/foundations/Color.vue'
-import { hazardTape, textColor } from '@/styles/utilities.css'
+import { hazardTape, textColor } from '@/styles/color/utilities.css'
 
 import type { UiSideNavGroup } from '@/types'
 

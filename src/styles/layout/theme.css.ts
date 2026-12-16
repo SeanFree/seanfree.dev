@@ -5,7 +5,9 @@ import { toRem } from '../utils'
 
 createGlobalTheme(':root', spacingContract, {
   '@layer': tokens,
+  size: '0.25rem', // base size used to calc() scale varss
   gutter: {
+    none: '0',
     xs: toRem(2),
     sm: toRem(4),
     md: toRem(8),

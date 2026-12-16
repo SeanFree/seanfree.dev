@@ -5,7 +5,7 @@ import ShaderFigure from '@/components/ShaderFigure.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
-import { hazardTape, textColor } from '@/styles/utilities.css.ts'
+import { hazardTape, textColor } from '@/styles/color/utilities.css.ts'
 </script>
 
 <template>

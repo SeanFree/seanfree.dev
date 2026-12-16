@@ -1,9 +1,9 @@
 import { createGlobalThemeContract } from '@vanilla-extract/css'
 import {
   RAMP_LEVELS,
+  SHADE_LEVELS,
   type RampName,
   type RampLevel,
-  SHADE_LEVELS,
   type ShadeLevel,
 } from './utils'
 
