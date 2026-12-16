@@ -4,7 +4,7 @@ import { spacingContract } from '@/styles/layout/contract.css'
 import { typographyContract } from '@/styles/typography/contract.css'
 import { transparentize, inLayer } from '@/styles/utils'
 import { recipe, type RecipeVariants } from '@vanilla-extract/recipes'
-import { accent, ghost, outline, withAccent } from '../accent.css'
+import { accent, accentColors, ghost, outline } from '../accent.css'
 
 export const linkStyles = recipe(
   {
@@ -53,12 +53,7 @@ export const linkStyles = recipe(
           },
         }),
       },
-      color: {
-        primary: withAccent(themeContract.primary.strong),
-        secondary: withAccent(themeContract.secondary.strong),
-        neutral: withAccent(themeContract.neutral.strongest),
-        'neutral-inverted': withAccent(themeContract.ground),
-      },
+      color: accentColors,
     },
     defaultVariants: {
       color: 'secondary',

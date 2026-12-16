@@ -10,7 +10,7 @@ import Link from '@/components/ui/Link/Link.vue'
     <Link
       as="a"
       class="w-full justify-center"
-      color="neutral-inverted"
+      color="inverted"
       to="mailto:seanfree@seanfree.dev"
       variant="outline"
     >

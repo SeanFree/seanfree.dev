@@ -1,10 +1,10 @@
-import { statusContract, themeContract } from '@/styles/color/contract.css'
+import { themeContract } from '@/styles/color/contract.css'
 import { components } from '@/styles/layers.css'
 import { spacingContract } from '@/styles/layout/contract.css'
 import { typographyContract } from '@/styles/typography/contract.css'
 import { inLayer, toRem, transparentize } from '@/styles/utils'
 import { recipe, type RecipeVariants } from '@vanilla-extract/recipes'
-import { accent, ghost, outline, withAccent } from '../accent.css'
+import { accent, accentColors, ghost, outline } from '../accent.css'
 
 export const buttonStyles = recipe(
   {
@@ -17,7 +17,6 @@ export const buttonStyles = recipe(
         borderRadius: 0,
         color: themeContract.neutral.stronger,
         display: 'flex',
-        fontWeight: 300,
       }),
     ],
     variants: {
@@ -52,16 +51,7 @@ export const buttonStyles = recipe(
           }),
         ],
       },
-      color: {
-        primary: withAccent(themeContract.primary.strong),
-        secondary: withAccent(themeContract.secondary.strong),
-        neutral: withAccent(themeContract.neutral.strongest),
-        danger: withAccent(statusContract.danger.strong),
-        success: withAccent(statusContract.success.strong),
-        warning: withAccent(statusContract.warning.strong),
-        info: withAccent(statusContract.info.strong),
-        'neutral-inverted': withAccent(themeContract.ground),
-      },
+      color: accentColors,
       size: {
         sm: inLayer(components, {
           fontSize: typographyContract.font.size.sm,

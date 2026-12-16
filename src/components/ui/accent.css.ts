@@ -1,5 +1,5 @@
 import { createVar } from '@vanilla-extract/css'
-import { themeContract } from '@/styles/color/contract.css'
+import { statusContract, themeContract } from '@/styles/color/contract.css'
 import { components } from '@/styles/layers.css'
 import { inLayer, transparentize } from '@/styles/utils'
 
@@ -29,3 +29,14 @@ export const outline = inLayer(components, {
     },
   },
 })
+
+export const accentColors = {
+  primary: withAccent(themeContract.primary.strong),
+  secondary: withAccent(themeContract.secondary.strong),
+  neutral: withAccent(themeContract.neutral.strongest),
+  danger: withAccent(statusContract.danger.strong),
+  success: withAccent(statusContract.success.strong),
+  warning: withAccent(statusContract.warning.strong),
+  info: withAccent(statusContract.info.strong),
+  inverted: withAccent(themeContract.ground),
+}
