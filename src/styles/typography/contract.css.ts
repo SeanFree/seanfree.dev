@@ -14,6 +14,9 @@ export const typographyContract = createGlobalThemeContract({
       lg: 'font-size-lg',
       xl: 'font-size-xl',
       '2xl': 'font-size-2xl',
+      '3xl': 'font-size-3xl',
+      '4xl': 'font-size-4xl',
+      '5xl': 'font-size-5xl',
     },
   },
 })

@@ -4,6 +4,7 @@ import ColorRow from './ColorRow.vue'
 import tokens from '@/styles/generated/tokens.json'
 import type { UiRampName } from '@/types/ui.ts'
 import SectionHeader from '@/components/SectionHeader.vue'
+import { textColor } from '@/styles/utilities.css.ts'
 
 const chromaticRamps: UiRampName[] = [
   'flare-red',
@@ -36,7 +37,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...levels.value])
       <table class="mb-8 w-full whitespace-nowrap">
         <caption class="font-mono text-sm text-left">
           //
-          <span class="text-contrast">CHROMATIC</span>
+          <span :class="textColor.contrast">CHROMATIC</span>
         </caption>
         <thead>
           <tr class="border-b border-b-neutral-soft">
@@ -59,7 +60,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...levels.value])
       <table class="mb-8 w-full whitespace-nowrap">
         <caption class="font-mono text-sm text-left">
           //
-          <span class="text-contrast">NEUTRAL</span>
+          <span :class="textColor.contrast">NEUTRAL</span>
         </caption>
         <thead>
           <tr class="border-b border-b-neutral-soft">

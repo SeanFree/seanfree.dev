@@ -18,6 +18,9 @@ createGlobalTheme(':root', typographyContract, {
       lg: toRem(20),
       xl: toRem(24),
       '2xl': toRem(28),
+      '3xl': toRem(32),
+      '4xl': toRem(40),
+      '5xl': toRem(48),
     },
   },
 })

@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import Color from 'colorjs.io'
 import tokens from '@/styles/generated/tokens.json'
 import type { UiRampName } from '@/types'
+import { textColor } from '@/styles/utilities.css'
 
 const { name } = defineProps<{
   name: UiRampName
@@ -33,11 +34,13 @@ const isP3 = ([l, c, h]: number[]) => {
 
 <template>
   <tr class="font-mono text-sm border-b-2 border-b-neutral-soft">
-    <td class="uppercase text-contrast pr-4 py-3 min-w-36">
+    <td class="uppercase pr-4 py-3 min-w-36" :class="textColor.contrast">
       {{ name.replace('-', ' ') }}
     </td>
-    <td class="uppercase text-contrast px-4 py-3 min-w-40">{{ hueRange }}</td>
-    <td class="uppercase text-contrast px-4 py-3 min-w-20">
+    <td class="uppercase px-4 py-3 min-w-40" :class="textColor.contrast">
+      {{ hueRange }}
+    </td>
+    <td class="uppercase px-4 py-3 min-w-20" :class="textColor.contrast">
       {{ peakContrast }}
     </td>
     <td

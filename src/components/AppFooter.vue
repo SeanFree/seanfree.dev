@@ -3,8 +3,8 @@ import IconLinkedin from '~icons/carbon/logo-linkedin'
 import IconGitHub from '~icons/carbon/logo-github'
 import IconCodepen from '@/assets/codepen-logo.svg'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
-
 import pkg from '../../package.json'
+import { textColor } from '@/styles/utilities.css.ts'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
@@ -70,7 +70,7 @@ const socialLinks = [
         </li>
       </ul>
 
-      <p class="font-wildcard text-contrast text-3xl text-right">
+      <p class="font-wildcard text-3xl text-right" :class="textColor.contrast">
         SXF-{{ new Date().getFullYear() }}
       </p>
     </div>

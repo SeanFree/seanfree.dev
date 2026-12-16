@@ -4,8 +4,8 @@ import SideNav from '@/components/ui/SideNav/SideNav.vue'
 import IconDevelopment from '~icons/carbon/development'
 import IconFigma from '~icons/carbon/logo-figma'
 import IconNpm from '~icons/carbon/logo-npm'
-
 import FoundationsColor from './docs/foundations/Color.vue'
+import { hazardTape, textColor } from '@/styles/utilities.css'
 
 import type { UiSideNavGroup } from '@/types'
 
@@ -47,13 +47,16 @@ const sideNavItems: UiSideNavGroup[] = [
         <h3 class="text-primary-strong font-display text-7xl">
           CATALYST DESIGN SYSTEM
         </h3>
-        <p class="text-xl text-contrast">
+        <p class="text-xlt" :class="textColor.contrast">
           A modern design system inspired by Neo-Brutalism and Acid Graphics.
         </p>
       </div>
       <div class="flex flex-col col-span-1 items-end justify-end">
         <div class="flex flex-col mb-2">
-          <div class="flex justify-center hazard-tape-primary-strong p-4">
+          <div
+            class="flex justify-center p-4"
+            :class="hazardTape['primary-strong']"
+          >
             <span
               class="inline-flex gap-2 p-2 items-center justify-center bg-ground
                 font-mono text-primary-strong text-xs"
@@ -62,12 +65,17 @@ const sideNavItems: UiSideNavGroup[] = [
               WORK IN PROGRESS
             </span>
           </div>
-          <p class="col-span-1 font-wildcard text-contrast text-right text-4xl">
+          <p
+            class="col-span-1 font-wildcard text-right text-4xl"
+            :class="textColor.contrast"
+          >
             DS_CATALYST-{{ CATALYST_VERSION }}
           </p>
         </div>
         <div class="flex items-center gap-4">
-          <h4 class="font-mono text-contrast text-xs">COMING SOON:</h4>
+          <h4 class="font-mono text-xs" :class="textColor.contrast">
+            COMING SOON:
+          </h4>
           <p
             class="font-mono border border-primary-strong border-dashed p-3 py-2
               inline-flex gap-2 text-xs items-center font-bold"
@@ -85,7 +93,8 @@ const sideNavItems: UiSideNavGroup[] = [
         </div>
       </div>
       <div
-        class="h-4 hazard-tape-secondary-strong col-span-3 mt-4 col-span-full"
+        class="h-4 col-span-3 mt-4 col-span-full"
+        :class="hazardTape['secondary-strong']"
         aria-hidden="true"
       />
     </section>

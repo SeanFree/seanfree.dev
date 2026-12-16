@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { textColor } from '@/styles/utilities.css'
+
 const {
   index = '',
   as = 'span',
@@ -15,7 +17,7 @@ const {
     <span class="text-neutral-strong">
       {{ `${index}${variant === 'comment' ? ' // ' : '> '}` }}
     </span>
-    <span class="text-contrast">
+    <span :class="textColor.contrast">
       <slot />
     </span>
   </component>
