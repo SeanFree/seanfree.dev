@@ -49,7 +49,11 @@ const isP3 = (value: string) => {
       v-for="{ name, value } in vars"
       :key="name"
       class="p-2 text-right"
-      :class="toComponents(value)[0]! < 0.65 ? 'text-white' : 'text-black'"
+      :class="
+        Number(toComponents(value)[0]!.replace('%', '')) < 65
+          ? 'text-white'
+          : 'text-black'
+      "
       :style="{
         backgroundColor: value,
       }"
