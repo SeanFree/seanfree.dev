@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { linkStyles, type LinkVariants } from './link.css'
+import { useLinkStyles, type LinkVariantProps } from './link.styles'
 
 const {
   as = 'a',
@@ -11,16 +11,18 @@ const {
   as?: 'a' | 'RouterLink'
   active?: boolean
   to?: string
-  color?: LinkVariants['color']
-  variant?: LinkVariants['variant']
+  color?: LinkVariantProps['color']
+  variant?: LinkVariantProps['variant']
 }>()
+
+const styles = useLinkStyles(() => ({ color, variant }))
 </script>
 
 <template>
   <component
     :is="as"
     :data-active="active"
-    :class="linkStyles({ color, variant })"
+    :class="styles"
     v-bind="{ ...(as === 'a' ? { href: to } : { to }), ...$attrs }"
   >
     <slot />

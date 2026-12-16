@@ -1,0 +1,39 @@
+@import '@fontsource/bbh-bartle';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/victor-mono';
+@import '@fontsource/libre-barcode-128-text';
+
+@theme {
+  --font-display: 'BBH Bartle', serif;
+  --font-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'Victor Mono Variable', ui-monospace, monospace;
+  --font-wildcard: 'Libre Barcode 128 Text';
+}
+
+@utility heading-2xl {
+  @apply font-display text-4xl font-semibold md:text-5xl;
+}
+
+@utility heading-xl {
+  @apply font-display text-3xl font-semibold md:text-4xl;
+}
+
+@utility heading-lg {
+  @apply font-display text-2xl font-semibold md:text-3xl;
+}
+
+@utility heading-md {
+  @apply font-display text-xl font-semibold md:text-2xl;
+}
+
+@utility heading-sm {
+  @apply font-display text-lg font-semibold md:text-xl;
+}
+
+@utility heading-xs {
+  @apply font-display text-base font-semibold md:text-lg;
+}
+
+@utility heading-2xs {
+  @apply font-display text-sm font-semibold md:text-base;
+}

@@ -5,11 +5,11 @@ import Link from '../Link/Link.vue'
 import ConsoleLabel from '../ConsoleLabel/ConsoleLabel.vue'
 
 import type { UiSideNavItem, UiSideNavGroup } from '@/types'
-import type { LinkVariants } from '../Link/link.css'
+import type { LinkVariantProps } from '../Link/link.styles.ts'
 
 const { items, color = 'secondary' } = defineProps<{
   items: UiSideNavItem[] | UiSideNavGroup[]
-  color?: LinkVariants['color']
+  color?: LinkVariantProps['color']
 }>()
 
 const id = useId()

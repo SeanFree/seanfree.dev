@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, useAttrs, type ButtonHTMLAttributes, type Slot } from 'vue'
-import { buttonStyles, type ButtonVariants } from './button.css'
+import { buttonStyles, type ButtonVariantProps } from './button.styles'
 
 const {
   variant = 'solid',
@@ -10,12 +10,12 @@ const {
   endIcon,
   size = 'md',
 } = defineProps<{
-  variant?: ButtonVariants['variant']
-  color?: ButtonVariants['color']
+  variant?: ButtonVariantProps['variant']
+  color?: ButtonVariantProps['color']
   rounded?: boolean
   startIcon?: string
   endIcon?: string
-  size?: ButtonVariants['size']
+  size?: ButtonVariantProps['size']
 }>()
 
 const slots = defineSlots<{
@@ -29,19 +29,11 @@ const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
 
 <template>
   <button
-    :class="[
-      buttonStyles({
-        variant,
-        color,
-        size,
-        rounded,
-        iconOnly,
-      }),
-    ]"
+    :class="buttonStyles({ variant, color, size, rounded, iconOnly })"
     v-bind="attrs"
   >
-    <i v-if="startIcon" :class="[startIcon]" class="ph" />
+    <i v-if="startIcon" :class="startIcon" class="ph" />
     <slot />
-    <i v-if="endIcon" :class="[endIcon]" class="ph" />
+    <i v-if="endIcon" :class="endIcon" class="ph" />
   </button>
 </template>

@@ -1,0 +1,50 @@
+@utility container {
+  @apply mx-auto max-w-360;
+}
+
+@utility clickable {
+  @apply active:scale-[0.96];
+}
+
+@utility focus-ring {
+  @apply focus-visible:outline-info-strong focus-visible:outline-3;
+}
+
+@utility peer-focus-ring {
+  @apply peer-focus-visible:outline-info-strong peer-focus-visible:outline-3;
+}
+
+@utility scrollable {
+  scrollbar-color: var(--color-neutral-soft) transparent;
+  scrollbar-width: thin;
+}
+
+@utility scroll-x {
+  @apply scrollable overflow-x-auto;
+}
+
+@utility scroll-y {
+  @apply scrollable overflow-y-auto;
+}
+
+@utility scroll-xy {
+  @apply scrollable overflow-y-auto;
+}
+
+@utility hazard-tape {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--stripes-bg, var(--color-ground)) 0 8px,
+    var(--stripes-color, var(--color-primary)) 8px 16px
+  );
+}
+
+@utility hazard-tape-* {
+  --stripes-color: --value(--color-*, [color]);
+
+  background: repeating-linear-gradient(
+    45deg,
+    var(--stripes-bg, var(--color-ground)) 0 8px,
+    var(--stripes-color) 8px 16px
+  );
+}

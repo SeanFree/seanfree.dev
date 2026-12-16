@@ -3,7 +3,6 @@ import IconDevelopment from '~icons/carbon/development'
 import pkg from '@root/package.json'
 import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
-import { hazardTape, textColor } from '@/styles/color/utilities.css'
 
 const { name: themeName, isDark } = useTheme()
 
@@ -52,12 +51,11 @@ const specs = computed(() => [
   <div class="flex flex-col border border-primary-strong p-4 gap-4 text-sm">
     <h3 class="font-mono">
       03 //
-      <span :class="textColor.contrast">SPEC [SEANFREE.DEV]</span>
+      <span class="text-contrast">SPEC [SEANFREE.DEV]</span>
     </h3>
 
     <div
-      class="flex items-center justify-center p-4"
-      :class="hazardTape['primary-strong']"
+      class="flex items-center justify-center hazard-tape-primary-strong p-4"
     >
       <span
         class="inline-flex gap-2 p-2 items-center justify-center bg-ground
@@ -76,7 +74,7 @@ const specs = computed(() => [
           justify-between py-2"
       >
         <dt>{{ label }}</dt>
-        <dd :class="[style, textColor.contrast]">
+        <dd class="text-contrast" :class="style">
           {{ description }}
         </dd>
       </div>
@@ -92,10 +90,7 @@ const specs = computed(() => [
         />
       </div>
 
-      <p
-        class="font-wildcard text-4xl tracking-wider"
-        :class="textColor.contrast"
-      >
+      <p class="font-wildcard text-4xl tracking-wider text-contrast">
         DS_CATALYST-ALPHA
       </p>
     </div>

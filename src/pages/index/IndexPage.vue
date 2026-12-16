@@ -5,7 +5,7 @@ import ShaderFigure from '@/components/ShaderFigure.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
-import { hazardTape, textColor } from '@/styles/color/utilities.css.ts'
+import Button from '@/components/ui/Button/Button.vue'
 </script>
 
 <template>
@@ -22,7 +22,7 @@ import { hazardTape, textColor } from '@/styles/color/utilities.css.ts'
           <span class="text-7xl">SEAN</span>
           <span class="text-7xl">ALEX</span>
           <span class="text-7xl">FREE</span>
-          <span class="font-mono text-2xl" :class="textColor.contrast">
+          <span class="text-contrast font-mono text-2xl">
             [SENIOR SOFTWARE ENGINEER]
           </span>
         </h3>
@@ -36,16 +36,15 @@ import { hazardTape, textColor } from '@/styles/color/utilities.css.ts'
         <div class="flex flex-col self-end mt-auto">
           <img src="/sean-free-photo.png" class="size-24 grayscale-100" />
           <p
-            class="text-4xl text-center font-wildcard w-full text-right"
-            :class="textColor.contrast"
+            class="text-contrast text-4xl text-center font-wildcard w-full
+              text-right"
           >
             SXF-2026
           </p>
         </div>
       </div>
       <div
-        class="h-4 col-span-3 mt-4"
-        :class="hazardTape['secondary-strong']"
+        class="h-4 hazard-tape-secondary-strong col-span-3 mt-4"
         aria-hidden="true"
       />
     </section>
@@ -71,6 +70,8 @@ import { hazardTape, textColor } from '@/styles/color/utilities.css.ts'
     </section>
     <section class="flex gap-4">
       <SectionHeader index="4" text="dev::FEATURED" as="h2" />
+
+      <Button>BUTTON</Button>
     </section>
   </div>
 </template>

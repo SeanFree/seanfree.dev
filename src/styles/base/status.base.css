@@ -1,0 +1,75 @@
+[data-theme]:not([data-theme$='dark']) {
+  /* Danger */
+  --color-danger-softest: var(--color-flare-red-50);
+  --color-danger-softer: var(--color-flare-red-100);
+  --color-danger-soft: var(--color-flare-red-200);
+  --color-danger: var(--color-flare-red-400);
+  --color-danger-strong: var(--color-flare-red-500);
+  --color-danger-stronger: var(--color-flare-red-600);
+  --color-danger-strongest: var(--color-flare-red-700);
+
+  /* Warning */
+  --color-warning-softest: var(--color-voltage-yellow-50);
+  --color-warning-softer: var(--color-voltage-yellow-100);
+  --color-warning-soft: var(--color-voltage-yellow-200);
+  --color-warning: var(--color-voltage-yellow-400);
+  --color-warning-strong: var(--color-voltage-yellow-500);
+  --color-warning-stronger: var(--color-voltage-yellow-600);
+  --color-warning-strongest: var(--color-voltage-yellow-700);
+
+  /* Success */
+  --color-success-softest: var(--color-isotope-green-50);
+  --color-success-softer: var(--color-isotope-green-100);
+  --color-success-soft: var(--color-isotope-green-200);
+  --color-success: var(--color-isotope-green-400);
+  --color-success-strong: var(--color-isotope-green-500);
+  --color-success-stronger: var(--color-isotope-green-600);
+  --color-success-strongest: var(--color-isotope-green-700);
+
+  /* info */
+  --color-info-softest: var(--color-coolant-cyan-50);
+  --color-info-softer: var(--color-coolant-cyan-100);
+  --color-info-soft: var(--color-coolant-cyan-200);
+  --color-info: var(--color-coolant-cyan-400);
+  --color-info-strong: var(--color-coolant-cyan-500);
+  --color-info-stronger: var(--color-coolant-cyan-600);
+  --color-info-strongest: var(--color-coolant-cyan-700);
+}
+
+[data-theme$='dark'] {
+  /* Danger */
+  --color-danger-softest: var(--color-flare-red-950);
+  --color-danger-softer: var(--color-flare-red-900);
+  --color-danger-soft: var(--color-flare-red-800);
+  --color-danger: var(--color-flare-red-600);
+  --color-danger-strong: var(--color-flare-red-500);
+  --color-danger-stronger: var(--color-flare-red-400);
+  --color-danger-strongest: var(--color-flare-red-300);
+
+  /* Warning */
+  --color-warning-softest: var(--color-voltage-yellow-950);
+  --color-warning-softer: var(--color-voltage-yellow-900);
+  --color-warning-soft: var(--color-voltage-yellow-800);
+  --color-warning: var(--color-voltage-yellow-600);
+  --color-warning-strong: var(--color-voltage-yellow-500);
+  --color-warning-stronger: var(--color-voltage-yellow-400);
+  --color-warning-strongest: var(--color-voltage-yellow-300);
+
+  /* Success */
+  --color-success-softest: var(--color-isotope-green-950);
+  --color-success-softer: var(--color-isotope-green-900);
+  --color-success-soft: var(--color-isotope-green-800);
+  --color-success: var(--color-isotope-green-600);
+  --color-success-strong: var(--color-isotope-green-500);
+  --color-success-stronger: var(--color-isotope-green-400);
+  --color-success-strongest: var(--color-isotope-green-300);
+
+  /* Info */
+  --color-info-softest: var(--color-coolant-cyan-950);
+  --color-info-softer: var(--color-coolant-cyan-900);
+  --color-info-soft: var(--color-coolant-cyan-800);
+  --color-info: var(--color-coolant-cyan-600);
+  --color-info-strong: var(--color-coolant-cyan-500);
+  --color-info-stronger: var(--color-coolant-cyan-400);
+  --color-info-strongest: var(--color-coolant-cyan-300);
+}

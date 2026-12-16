@@ -1,5 +1,26 @@
 @import 'tailwindcss';
 @import './generated/index.css';
+@import './typography.css';
+@import './utilities.css';
 
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
+
+@utility text-contrast {
+  @apply text-black dark:text-white;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-ground text-neutral-strong overflow-hidden font-sans;
+  }
+
+  body {
+    @apply text-sm md:text-base;
+  }
+
+  *::selection {
+    @apply bg-secondary-softer;
+  }
+}
