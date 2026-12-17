@@ -71,6 +71,7 @@ import StatusCard from './components/StatusCard.vue'
           lg:row-start-2"
         index="0"
         title="SIMPLEX"
+        :tags="['webgl']"
       >
         <SimplexShader class="min-h-0 flex-1" />
       </ShaderFigure>
@@ -79,6 +80,7 @@ import StatusCard from './components/StatusCard.vue'
           lg:row-start-2"
         index="1"
         title="VORONOI"
+        :tags="['webgl']"
       >
         <VoronoiShader class="min-h-0 flex-1" />
       </ShaderFigure>
