@@ -33,7 +33,7 @@ const socialLinks = [
   <footer class="w-full">
     <div
       class="container grid grid-cols-[1fr_auto_1fr] items-center border-t-2
-        border-t-primary-strong bg-neutral-softer p-2 md:p-4"
+        border-t-primary-strong bg-neutral-softest p-2 md:p-4"
     >
       <span class="flex items-center gap-4">
         <ConsoleLabel as="p" class="mb-0 text-sm" index="sys" variant="prompt">
