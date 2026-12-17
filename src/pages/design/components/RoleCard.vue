@@ -50,37 +50,33 @@ const swatches = computed(() => {
   )
 })
 
+const getLightness = (color: string) => new Color(color).l
+
 const baseRampColor = computed(() =>
   swatches.value.base?.rawVar.replace('--color-', ''),
 )
 
-const bgClasses: Record<UiColorRole, string> = {
-  primary: 'bg-primary',
-  secondary: 'bg-secondary',
-  neutral: 'bg-neutral',
-  danger: 'bg-danger',
-  warning: 'bg-warning',
-  success: 'bg-success',
-  info: 'bg-info',
-}
-
-const getLightness = (color: string) => new Color(color).l
+const baseLightness = computed(() => getLightness(swatches.value.base!.oklch)!)
 </script>
 
 <template>
   <div class="flex flex-col items-stretch gap-1">
-    <div class="flex flex-col gap-12 p-2" :class="bgClasses[roleName]">
+    <div
+      class="flex flex-col gap-12 p-2"
+      :style="{
+        backgroundColor: swatches.base!.oklch,
+      }"
+    >
       <h4
         class="font-display text-2xl uppercase"
-        :class="
-          getLightness(swatches.base!.oklch)! < 0.65
-            ? 'text-white'
-            : 'text-black'
-        "
+        :class="baseLightness < 0.65 ? 'text-white' : 'text-black'"
       >
         {{ roleName }}
       </h4>
-      <div class="flex flex-col font-mono text-sm font-semibold text-black">
+      <div
+        class="flex flex-col font-mono text-sm font-semibold"
+        :class="baseLightness < 0.65 ? 'text-white' : 'text-black'"
+      >
         <p>--color-{{ roleName }}</p>
         <p>{{ baseRampColor }}</p>
         <p>{{ swatches.base!.oklch }}</p>
