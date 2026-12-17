@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import type { UiColorRole } from '@/types'
 import { useTheme, type ThemeName } from '@/composables/useTheme'
 import { statusVars, themeVars } from '../docs/utils'
+import Color from 'colorjs.io'
 
 const { roleName } = defineProps<{
   roleName: UiColorRole
@@ -62,18 +63,27 @@ const bgClasses: Record<UiColorRole, string> = {
   success: 'bg-success',
   info: 'bg-info',
 }
+
+const getLightness = (color: string) => new Color(color).l
 </script>
 
 <template>
   <div class="flex flex-col gap-1 items-stretch">
     <div class="flex flex-col p-2 gap-12" :class="bgClasses[roleName]">
-      <h4 class="font-display text-2xl uppercase text-black">
+      <h4
+        class="font-display text-2xl uppercase"
+        :class="
+          getLightness(swatches.base!.oklch)! < 0.65
+            ? 'text-white'
+            : 'text-black'
+        "
+      >
         {{ roleName }}
       </h4>
       <div class="flex flex-col font-mono text-black text-sm font-semibold">
         <p>--color-{{ roleName }}</p>
         <p>{{ baseRampColor }}</p>
-        <p>{{ swatches.base?.oklch }}</p>
+        <p>{{ swatches.base!.oklch }}</p>
       </div>
     </div>
     <ul class="grid grid-cols-7 gap-1 font-mono text-xs">
@@ -81,14 +91,15 @@ const bgClasses: Record<UiColorRole, string> = {
         v-for="{ rampLevel, shadeIndex, oklch } in swatches"
         :key="shadeIndex"
         class="flex flex-col p-1 gap-1"
+        :class="getLightness(oklch)! < 0.65 ? 'text-white' : 'text-black'"
         :style="{
           backgroundColor: oklch,
         }"
       >
-        <span class="text-contrast">
+        <span>
           {{ shadeIndex }}
         </span>
-        <span class="text-contrast">
+        <span>
           {{ rampLevel }}
         </span>
       </li>
