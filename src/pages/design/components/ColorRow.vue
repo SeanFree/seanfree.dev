@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import Color from 'colorjs.io'
-import type { UiRampName } from '@/types'
 import { rampVars } from '../docs/utils'
+import type { UiRampName } from '@/types'
 
 const reOklch = /^oklch\(([\d\\.]+%)\s([\d\\.]+)\s([\d\\.]+)\)$/g
 

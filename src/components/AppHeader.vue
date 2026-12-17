@@ -43,7 +43,7 @@ const navLinks = [
           <li v-for="{ to, label } in navLinks" :key="to">
             <Link
               as="RouterLink"
-              :active="route.path === to"
+              :active="route.matched.some(({ path }) => path === to)"
               :to
               color="primary"
             >

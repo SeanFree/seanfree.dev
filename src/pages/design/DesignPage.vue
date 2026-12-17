@@ -4,16 +4,16 @@ import SideNav from '@/components/ui/SideNav/SideNav.vue'
 import IconDevelopment from '~icons/carbon/development'
 import IconFigma from '~icons/carbon/logo-figma'
 import IconNpm from '~icons/carbon/logo-npm'
-import FoundationsColor from './docs/foundations/Color.vue'
-
+import { useRoute } from 'vue-router'
 import type { UiSideNavGroup } from '@/types'
 
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'
 
+const route = useRoute()
+
 const sideNavItems: UiSideNavGroup[] = [
   {
-    index: 'A',
     label: 'FOUNDATIONS',
     items: [
       {
@@ -31,7 +31,6 @@ const sideNavItems: UiSideNavGroup[] = [
     ],
   },
   {
-    index: 'B',
     label: 'COMPONENTS',
     items: [],
   },
@@ -98,9 +97,9 @@ const sideNavItems: UiSideNavGroup[] = [
         aria-hidden="true"
       />
       <SideNav class="col-span-2" :items="sideNavItems" color="primary" />
-      <div class="flex flex-col gap-4 col-span-10">
-        <FoundationsColor id="color" />
-      </div>
+      <RouterView v-slot="{ Component }">
+        <component :is="Component" :key="route.name" class="col-span-10" />
+      </RouterView>
     </section>
   </div>
 </template>

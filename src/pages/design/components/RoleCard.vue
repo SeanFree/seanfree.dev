@@ -1,9 +1,57 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import type { UiColorRole } from '@/types'
+import { useTheme, type ThemeName } from '@/composables/useTheme'
+import { statusVars, themeVars } from '../docs/utils'
 
-defineProps<{
-  name: UiColorRole
+const { roleName } = defineProps<{
+  roleName: UiColorRole
 }>()
+
+const statusRoles = ['danger', 'warning', 'success', 'info']
+
+const isStatusRole = computed(() => statusRoles.includes(roleName))
+
+const { name, isDark } = useTheme()
+
+const selectedTheme = ref<ThemeName>(name.value)
+const dark = ref(isDark.value)
+
+type Swatch = {
+  rampLevel: number
+  rawVar: string
+  shadeIndex: number
+  oklch: string
+}
+
+const swatches = computed(() => {
+  const vars = isStatusRole.value ? statusVars : themeVars[selectedTheme.value]
+  const rootStyles = getComputedStyle(document.body)
+
+  return vars[dark.value ? 'dark' : 'light'].reduce(
+    (acc, { name, value }) => {
+      if (name!.includes(roleName)) {
+        const shadeLevel = name!.slice(name!.lastIndexOf('-') + 1)
+        const rawVar = value.slice(4, -1)
+        const oklch = rootStyles.getPropertyValue(rawVar)
+
+        acc[shadeLevel === roleName ? 'base' : shadeLevel] = {
+          rampLevel: Number(value.match(/\d+/g)![0]),
+          rawVar,
+          shadeIndex: Object.keys(acc).length - 3,
+          oklch,
+        }
+      }
+
+      return acc
+    },
+    {} as Record<string, Swatch>,
+  )
+})
+
+const baseRampColor = computed(() =>
+  swatches.value.base?.rawVar.replace('--color-', ''),
+)
 
 const bgClasses: Record<UiColorRole, string> = {
   primary: 'bg-primary',
@@ -17,9 +65,33 @@ const bgClasses: Record<UiColorRole, string> = {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <h4 :class="bgClasses[name]" class="font-display uppercase text-black p-4">
-      {{ name }}
-    </h4>
+  <div class="flex flex-col gap-1 items-stretch">
+    <div class="flex flex-col p-2 gap-12" :class="bgClasses[roleName]">
+      <h4 class="font-display text-2xl uppercase text-black">
+        {{ roleName }}
+      </h4>
+      <div class="flex flex-col font-mono text-black text-sm font-semibold">
+        <p>--color-{{ roleName }}</p>
+        <p>{{ baseRampColor }}</p>
+        <p>{{ swatches.base?.oklch }}</p>
+      </div>
+    </div>
+    <ul class="grid grid-cols-7 gap-1 font-mono text-xs">
+      <li
+        v-for="{ rampLevel, shadeIndex, oklch } in swatches"
+        :key="shadeIndex"
+        class="flex flex-col p-1 gap-1"
+        :style="{
+          backgroundColor: oklch,
+        }"
+      >
+        <span class="text-contrast">
+          {{ shadeIndex }}
+        </span>
+        <span class="text-contrast">
+          {{ rampLevel }}
+        </span>
+      </li>
+    </ul>
   </div>
 </template>

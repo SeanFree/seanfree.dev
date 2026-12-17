@@ -5,6 +5,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      name: 'index',
       component: () => import('@/pages/index/IndexPage.vue'),
       meta: {
         title: 'INDEX',
@@ -12,6 +13,7 @@ const router = createRouter({
     },
     {
       path: '/resume',
+      name: 'resume',
       component: () => import('@/pages/resume/ResumePage.vue'),
       meta: {
         title: 'RESUME',
@@ -19,6 +21,7 @@ const router = createRouter({
     },
     {
       path: '/projects',
+      name: 'projects',
       component: () => import('@/pages/projects/ProjectsPage.vue'),
       meta: {
         title: 'PROJECTS',
@@ -26,10 +29,28 @@ const router = createRouter({
     },
     {
       path: '/design',
+      name: 'design',
+      redirect: { name: 'design-foundations-color' },
       component: () => import('@/pages/design/DesignPage.vue'),
       meta: {
         title: 'DESIGN',
       },
+      children: [
+        {
+          path: 'foundations',
+          redirect: { name: 'design-foundations-color' },
+          children: [
+            {
+              path: 'color',
+              name: 'design-foundations-color',
+              component: () => import('@/pages/design/foundations/Color.vue'),
+              meta: {
+                title: 'CATALYST DS // FOUNDATIONS',
+              },
+            },
+          ],
+        },
+      ],
     },
   ],
 })

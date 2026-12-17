@@ -1,3 +1,4 @@
+// oxlint-disable no-useless-escape
 import ramps from '@/styles/color/ramps.css?raw'
 
 export const rampLevels = [
@@ -6,14 +7,69 @@ export const rampLevels = [
 
 export type RampLevel = (typeof rampLevels)[number]
 
-export type Ramp = {
-  [key in RampLevel]: string
-}
+export const shadeLevels = [
+  '-softest',
+  '-softer',
+  '-soft',
+  '-',
+  '-strong',
+  '-stronger',
+  '-strongest',
+] as const
 
-export const readVars = (src: string) =>
-  [...src.matchAll(/(--[\w\d-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => ({
+export const rampVars = [...ramps.matchAll(/(--[\w\d-]+)\s*:\s*([^;]+);/g)].map(
+  ([, name, value]) => ({
     name,
     value: value!.trim(),
-  }))
+  }),
+)
 
-export const rampVars = readVars(ramps)
+export const readThemeVars = (src: string) =>
+  [...src.matchAll(/(--[\w-]+):\s(var\(--[\w\d-]+\));/g)].map(
+    ([, name, value]) => ({
+      name,
+      value: value!.trim(),
+    }),
+  )
+
+const pickStylesheet = (selector: string) => {
+  let src = null
+
+  sheets: for (const stylesheet of document.styleSheets) {
+    if (stylesheet.href) continue
+    for (const rule of stylesheet.cssRules) {
+      if (
+        'selectorText' in rule &&
+        // oxlint-disable-next-line no-useless-escape
+        rule.selectorText === selector
+      ) {
+        src = rule.cssText
+        break sheets
+      }
+    }
+  }
+
+  return src
+}
+
+export const statusVars = {
+  light: readThemeVars(
+    pickStylesheet(`[data-theme]:not([data-theme$=\"dark\"])`)!,
+  ),
+  dark: readThemeVars(pickStylesheet(`[data-theme$=\"dark\"]`)!),
+}
+
+export const themeVars = {
+  acid: {
+    dark: readThemeVars(pickStylesheet(`[data-theme=\"acid-dark\"]`)!),
+    light: readThemeVars(pickStylesheet(`[data-theme=\"acid\"]`)!),
+  },
+  thermite: {
+    dark: readThemeVars(pickStylesheet(`[data-theme=\"thermite-dark\"]`)!),
+    light: readThemeVars(pickStylesheet(`[data-theme=\"thermite\"]`)!),
+  },
+  voltage: {
+    dark: readThemeVars(pickStylesheet(`[data-theme=\"voltage-dark\"]`)!),
+    light: readThemeVars(pickStylesheet(`[data-theme=\"voltage\"]`)!),
+  },
+}

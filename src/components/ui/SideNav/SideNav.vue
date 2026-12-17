@@ -7,7 +7,12 @@ import ConsoleLabel from '../ConsoleLabel/ConsoleLabel.vue'
 import type { UiSideNavItem, UiSideNavGroup } from '@/types'
 import type { LinkVariantProps } from '../Link/link.styles.ts'
 
-const { items, color = 'secondary' } = defineProps<{
+const {
+  as = 'a',
+  items,
+  color = 'secondary',
+} = defineProps<{
+  as?: 'a' | 'RouterLink'
   items: UiSideNavItem[] | UiSideNavGroup[]
   color?: LinkVariantProps['color']
 }>()
@@ -48,7 +53,7 @@ const groups = computed<UiSideNavGroup[]>(() =>
       >
         <li v-for="(item, j) in group.items" :key="`${i}-${j}`" class="w-full">
           <Link
-            as="a"
+            :as="as"
             class="w-full"
             :color
             :to="item.to"

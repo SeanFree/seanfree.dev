@@ -20,6 +20,10 @@
     @apply text-sm md:text-base;
   }
 
+  p {
+    @apply mb-2;
+  }
+
   *::selection {
     @apply bg-secondary-softer;
   }
