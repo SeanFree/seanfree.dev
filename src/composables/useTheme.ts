@@ -23,8 +23,8 @@ export const useTheme = createSharedComposable(() => {
     get: () => (isThemeValue(stored.value) ? stored.value : defaultTheme),
     set: (value) => (stored.value = value),
   })
-  const setTheme = (name: ThemeName, dark = true) => {
-    theme.value = `${name}${dark ? '-dark' : ''}`
+  const setTheme = (themeName: ThemeName, dark = true) => {
+    theme.value = `${themeName}${dark ? '-dark' : ''}`
   }
   const isDark = computed(() => stored.value.endsWith('dark'))
   const toggleDark = () => setTheme(name.value, !isDark.value)
