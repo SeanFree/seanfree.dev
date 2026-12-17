@@ -15,7 +15,7 @@ const { setTheme, name, isDark, toggleDark } = useTheme()
         :options="themes"
         size="sm"
         :model-value="name"
-        @update:model-value="setTheme($event!, isDark)"
+        @update:model-value="setTheme($event!)"
       />
     </label>
 
