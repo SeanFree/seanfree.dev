@@ -38,58 +38,72 @@ const sideNavItems: UiSideNavGroup[] = [
     <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" index="0" text="ds::DOCS" />
       <div class="grid w-full grid-cols-12 justify-between">
-        <h3
-          class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
-            md:row-span-2"
+        <div
+          class="col-span-full mb-2 flex flex-col sm:col-span-6 md:row-span-2"
         >
-          <span class="text-3xl md:text-5xl lg:text-7xl">DESIGN</span>
-          <span
-            class="mt-auto font-sans text-xs text-contrast md:text-base
-              lg:text-xl"
+          <h3
+            class="font-display text-5xl text-primary-strong md:text-6xl
+              lg:text-7xl"
           >
-            Inspired by Neo-Brutalism and Acid Graphics.
-          </span>
-        </h3>
-
-        <div class="col-span-6 flex flex-col items-end">
-          <div class="flex flex-col">
-            <div
-              class="flex justify-center px-1 py-4 hazard-tape-primary-strong
-                md:p-4"
-            >
-              <span
-                class="inline-flex items-center justify-center gap-1 bg-ground
-                  px-1 py-2 font-mono text-xs whitespace-nowrap
-                  text-primary-strong md:gap-2 md:p-2"
-              >
-                <IconDevelopment />
-                WORK IN PROGRESS
-              </span>
-            </div>
-            <p
-              class="text-right font-wildcard text-3xl text-contrast
-                md:text-4xl"
-            >
-              DS_CATALYST-{{ CATALYST_VERSION }}
-            </p>
+            DESIGN
+          </h3>
+          <div
+            class="mt-2 flex flex-col gap-1 font-sans text-xs text-contrast
+              md:mt-auto md:text-base lg:text-xl"
+          >
+            <p>Tokens, components and patterns behind seanfree.dev.</p>
+            <p>Inspired by Neo-Brutalism and Acid Graphics.</p>
           </div>
         </div>
 
         <div
-          class="col-span-full mb-2 flex flex-wrap items-center justify-center
-            gap-2 md:col-span-6 md:justify-end md:gap-4 md:self-end"
+          class="col-span-full mt-4 flex flex-col sm:col-span-6 sm:mt-0
+            sm:justify-self-end"
         >
-          <h4 class="font-mono text-xs text-contrast">COMING SOON:</h4>
+          <div
+            class="flex justify-center px-1 py-4 hazard-tape-primary-strong
+              md:p-4"
+          >
+            <span
+              class="inline-flex items-center justify-center gap-1 bg-ground
+                px-1 py-2 font-mono text-xs whitespace-nowrap
+                text-primary-strong md:gap-2 md:p-2"
+            >
+              <IconDevelopment />
+              WORK IN PROGRESS
+            </span>
+          </div>
+          <p
+            class="text-center font-wildcard text-3xl text-contrast
+              sm:text-right md:text-4xl"
+          >
+            DS_CATALYST-{{ CATALYST_VERSION }}
+          </p>
+        </div>
+
+        <div
+          class="col-span-full mt-4 mb-2 flex flex-wrap items-center
+            justify-center gap-2 sm:justify-end md:col-span-6 md:mt-0 md:gap-4
+            md:self-end"
+        >
+          <h4
+            class="basis-full text-center font-mono text-xs text-contrast
+              sm:basis-auto"
+          >
+            COMING SOON:
+          </h4>
           <p
             class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
-              border-secondary-strong px-3 py-2 font-mono text-xs font-bold"
+              border-secondary-strong px-3 py-2 font-mono text-xs font-bold
+              whitespace-nowrap"
           >
             <IconFigma />
             FIGMA UI KIT
           </p>
           <p
             class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
-              border-secondary-strong px-3 py-2 font-mono text-xs font-bold"
+              border-secondary-strong px-3 py-2 font-mono text-xs font-bold
+              whitespace-nowrap"
           >
             <IconNpm />
             NPM PACKAGE(S)
