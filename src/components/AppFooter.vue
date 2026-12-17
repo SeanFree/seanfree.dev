@@ -32,10 +32,10 @@ const socialLinks = [
 <template>
   <footer class="w-full">
     <div
-      class="container grid grid-cols-[1fr_auto_1fr] items-center border-t-2
+      class="container grid grid-cols-12 items-center gap-2 border-t-2
         border-t-primary-strong bg-neutral-softest p-2 md:p-4"
     >
-      <span class="flex items-center gap-4">
+      <span class="col-span-6 flex items-center gap-4 md:col-span-3">
         <ConsoleLabel as="p" class="mb-0 text-sm" index="sys" variant="prompt">
           v{{ pkg.version }}
         </ConsoleLabel>
@@ -51,7 +51,10 @@ const socialLinks = [
         </p>
       </span>
 
-      <ul class="flex items-center justify-center gap-4">
+      <ul
+        class="col-span-6 flex items-center justify-end gap-4 md:col-span-6
+          md:justify-center"
+      >
         <li
           v-for="{ name, to, icon, style } in socialLinks"
           :key="name"
@@ -70,7 +73,10 @@ const socialLinks = [
         </li>
       </ul>
 
-      <div class="flex items-center justify-end gap-4">
+      <div
+        class="col-span-12 flex items-center justify-between gap-4 md:col-span-3
+          md:justify-end"
+      >
         <ThemeSelector />
 
         <p class="mb-0 text-right font-wildcard text-3xl text-contrast">

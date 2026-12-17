@@ -27,9 +27,9 @@ export const buttonStyles = tv({
       inverted: '[--button-accent:var(--color-ground)]',
     },
     size: {
-      sm: 'gap-1 px-3 py-1.5 text-sm',
-      md: 'gap-2 px-3.5 py-2 text-base',
-      lg: 'gap-3 px-4 py-2.5 text-lg',
+      sm: 'text-xs: gap-1 px-3 py-1.5 md:text-sm',
+      md: 'gap-2 px-3.5 py-2 text-sm md:text-base',
+      lg: 'gap-3 px-4 py-2.5 text-base md:text-lg',
     },
     rounded: {
       true: 'rounded-full',
