@@ -30,7 +30,8 @@ const navLinks = [
   <header class="w-full">
     <div
       class="container p-2 md:p-4 flex flex-col md:flex-row items-center
-        justify-between border-b border-b-primary-strong gap-2 md:gap-4"
+        justify-between border-b border-b-primary-strong gap-2 md:gap-4
+        bg-neutral-softest"
     >
       <h1 class="flex items-center gap-1 font-mono">
         <Logo
