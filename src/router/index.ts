@@ -45,7 +45,16 @@ const router = createRouter({
               name: 'design-foundations-color',
               component: () => import('@/pages/design/foundations/Color.vue'),
               meta: {
-                title: 'DESIGN::FOUNDATIONS',
+                title: 'DESIGN::COLOR',
+              },
+            },
+            {
+              path: 'typography',
+              name: 'design-foundations-typography',
+              component: () =>
+                import('@/pages/design/foundations/Typography.vue'),
+              meta: {
+                title: 'DESIGN::TYPOGRAPHY',
               },
             },
           ],

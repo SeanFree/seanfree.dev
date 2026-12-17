@@ -18,15 +18,11 @@ const sideNavItems: UiSideNavGroup[] = [
     items: [
       {
         label: 'COLOR',
-        to: '#color',
+        to: { name: 'design-foundations-color' },
       },
       {
         label: 'TYPOGRAPHY',
-        to: '#typography',
-      },
-      {
-        label: 'ICONOGRAPHY',
-        to: '#iconography',
+        to: { name: 'design-foundations-typography' },
       },
     ],
   },
@@ -46,11 +42,12 @@ const sideNavItems: UiSideNavGroup[] = [
           class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
             md:row-span-2"
         >
-          <span class="text-xl md:text-5xl lg:text-7xl">CATALYST</span>
-          <span class="text-xl md:text-5xl lg:text-7xl">DESIGN</span>
-          <span class="text-xl md:text-5xl lg:text-7xl">SYSTEM</span>
-          <span class="font-sans text-xs text-contrast md:text-base lg:text-xl">
-            A modern design system inspired by Neo-Brutalism and Acid Graphics.
+          <span class="text-3xl md:text-5xl lg:text-7xl">DESIGN</span>
+          <span
+            class="mt-auto font-sans text-xs text-contrast md:text-base
+              lg:text-xl"
+          >
+            Inspired by Neo-Brutalism and Acid Graphics.
           </span>
         </h3>
 
@@ -113,7 +110,12 @@ const sideNavItems: UiSideNavGroup[] = [
         text="DOCS"
         aria-hidden="true"
       />
-      <SideNav class="col-span-2" :items="sideNavItems" color="primary" />
+      <SideNav
+        as="RouterLink"
+        class="col-span-2"
+        :items="sideNavItems"
+        color="primary"
+      />
       <RouterView v-slot="{ Component }">
         <component :is="Component" :key="route.name" class="col-span-10" />
       </RouterView>
