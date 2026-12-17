@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Slot } from 'vue'
-import { useLinkStyles, type LinkVariantProps } from './link.styles'
+import { linkStyles, type LinkVariantProps } from './link.styles'
+import type { RouterLinkProps } from 'vue-router'
 
 const {
   as = 'a',
@@ -13,7 +14,7 @@ const {
 } = defineProps<{
   as?: 'a' | 'RouterLink'
   active?: boolean
-  to?: string
+  to?: RouterLinkProps['to']
   color?: LinkVariantProps['color']
   rounded?: boolean
   size?: LinkVariantProps['size']
@@ -23,15 +24,13 @@ const {
 defineSlots<{
   default: Slot
 }>()
-
-const styles = useLinkStyles(() => ({ color, rounded, size, variant }))
 </script>
 
 <template>
   <component
     :is="as"
     :data-active="active"
-    :class="styles"
+    :class="linkStyles({ color, rounded, size, variant })"
     v-bind="{ ...(as === 'a' ? { href: to } : { to }), ...$attrs }"
   >
     <slot />

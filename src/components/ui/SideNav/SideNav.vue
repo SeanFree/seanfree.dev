@@ -19,6 +19,8 @@ const {
 
 const id = useId()
 const route = useRoute()
+const isActive = (item: UiSideNavItem) =>
+  as === 'RouterLink' ? undefined : route.fullPath.includes(item.to as string)
 
 const isGroup = (
   item: UiSideNavItem | UiSideNavGroup,
@@ -57,7 +59,7 @@ const groups = computed<UiSideNavGroup[]>(() =>
             class="w-full"
             :color
             :to="item.to"
-            :active="route.fullPath.includes(item.to)"
+            :active="isActive(item)"
             variant="marker"
           >
             {{ item.label }}
