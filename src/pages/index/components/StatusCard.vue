@@ -6,10 +6,14 @@ import Link from '@/components/ui/Link/Link.vue'
 <template>
   <div class="flex flex-col bg-primary-strong flex-1/3 p-4 gap-4">
     <h2 class="font-mono text-ground text-sm">02 // STATUS</h2>
-    <p class="font-display text-4xl text-ground">OPEN TO WORK</p>
+    <p class="flex flex-col font-display text-4xl text-ground">
+      <span>OPEN</span>
+      <span>TO</span>
+      <span>WORK</span>
+    </p>
     <Link
       as="a"
-      class="w-full justify-center"
+      class="w-full justify-center mt-auto"
       color="neutral-inverted"
       to="mailto:seanfree@seanfree.dev"
       variant="outline"

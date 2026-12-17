@@ -81,7 +81,7 @@ const specs = computed(() => [
     </dl>
 
     <div class="flex flex-col items-center gap-2">
-      <div class="flex" aria-hidden="true">
+      <div class="flex flex-wrap items-center" aria-hidden="true">
         <div
           v-for="color in paletteColors"
           :key="color"
@@ -90,7 +90,10 @@ const specs = computed(() => [
         />
       </div>
 
-      <p class="font-wildcard text-4xl tracking-wider text-contrast">
+      <p
+        class="font-wildcard text-4xl tracking-wider text-contrast
+          whitespace-nowrap"
+      >
         DS_CATALYST-ALPHA
       </p>
     </div>

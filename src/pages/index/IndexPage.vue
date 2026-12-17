@@ -58,25 +58,37 @@ import StatusCard from './components/StatusCard.vue'
         aria-hidden="true"
       />
     </section>
-    <section class="grid grid-cols-12 gap-4">
-      <div class="grid grid-cols-9 grid-rows-[auto_1fr] col-span-9 gap-4">
-        <SectionHeader
-          index="1"
-          as="h2"
-          class="col-span-full"
-          text="dev::SAMPLES"
-        />
-        <ShaderFigure class="col-span-3" index="0" title="SIMPLEX">
-          <SimplexShader class="min-h-0 flex-1" />
-        </ShaderFigure>
-        <ShaderFigure class="col-span-6" index="1" title="VORONOI">
-          <VoronoiShader class="min-h-0 flex-1" />
-        </ShaderFigure>
-      </div>
-      <div class="grid grid-rows-auto col-span-3 h-full gap-4">
-        <StatusCard />
-        <AppSpecs />
-      </div>
+    <section class="grid grid-cols-12 gap-4 lg:grid-rows-[auto_1fr_auto]">
+      <SectionHeader
+        index="1"
+        as="h2"
+        class="col-span-12 lg:col-span-9 lg:row-start-1"
+        text="dev::SAMPLES"
+      />
+      <ShaderFigure
+        class="col-span-12 md:col-span-6 lg:col-span-3 lg:row-start-2
+          lg:row-span-2 min-h-96"
+        index="0"
+        title="SIMPLEX"
+      >
+        <SimplexShader class="min-h-0 flex-1" />
+      </ShaderFigure>
+      <ShaderFigure
+        class="col-span-12 md:col-span-6 lg:col-span-6 lg:row-start-2
+          lg:row-span-2 min-h-96"
+        index="1"
+        title="VORONOI"
+      >
+        <VoronoiShader class="min-h-0 flex-1" />
+      </ShaderFigure>
+      <StatusCard
+        class="col-span-12 md:col-span-6 lg:col-span-3 lg:col-start-10
+          lg:row-start-1 lg:row-span-2"
+      />
+      <AppSpecs
+        class="col-span-12 md:col-span-6 lg:col-span-3 lg:col-start-10
+          lg:row-start-3"
+      />
     </section>
     <section class="flex gap-4">
       <SectionHeader index="4" text="dev::FEATURED" as="h2" />
