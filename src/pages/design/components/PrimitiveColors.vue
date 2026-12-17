@@ -31,65 +31,55 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
       </template>
     </SectionHeader>
 
-    <div class="scroll-x">
+    <div class="scroll-x focus-ring" role="region" aria-label="Color ramps">
       <table class="mb-8 w-full whitespace-nowrap">
-        <caption class="font-mono text-sm text-left">
-          //
-          <span class="text-contrast">CHROMATIC</span>
-        </caption>
         <thead>
           <tr class="border-b border-b-neutral-soft">
             <th
               v-for="heading in headings"
               :key="heading"
-              class="font-mono text-xs py-2 px-4 first:pl-0 text-left"
+              class="font-mono text-xs py-2 px-4 first:pl-2 text-left"
             >
               {{ heading }}
             </th>
             <th
               v-for="level in rampLevels"
               :key="level"
-              class="font-mono text-xs py-2 px-2 first:pl-0 text-right w-14"
+              class="font-mono text-xs p-2 text-right w-14"
             >
               {{ level }}
             </th>
           </tr>
         </thead>
         <tbody>
+          <tr>
+            <th
+              :colspan="headings.length + rampLevels.length"
+              scope="rowgroup"
+              class="font-mono text-xs text-contrast text-left bg-neutral-softer
+                p-2"
+            >
+              // CHROMATIC
+            </th>
+          </tr>
           <ColorRow
             v-for="name in chromaticRamps"
             :key="name"
             :ramp-name="name"
           />
         </tbody>
-      </table>
-    </div>
 
-    <div class="scroll-x">
-      <table class="mb-8 w-full whitespace-nowrap">
-        <caption class="font-mono text-sm text-left">
-          //
-          <span class="text-contrast">NEUTRAL</span>
-        </caption>
-        <thead>
-          <tr class="border-b border-b-neutral-soft">
+        <tbody>
+          <tr>
             <th
-              v-for="heading in headings"
-              :key="heading"
-              class="font-mono text-xs py-2 px-4 first:pl-0 text-left"
+              :colspan="headings.length + rampLevels.length"
+              scope="rowgroup"
+              class="font-mono text-xs text-contrast text-left bg-neutral-softer
+                p-2"
             >
-              {{ heading }}
-            </th>
-            <th
-              v-for="level in rampLevels"
-              :key="level"
-              class="font-mono text-xs py-2 px-2 first:pl-0 text-right w-14"
-            >
-              {{ level }}
+              // NEUTRAL
             </th>
           </tr>
-        </thead>
-        <tbody>
           <ColorRow
             v-for="name in neutralRamps"
             :key="name"

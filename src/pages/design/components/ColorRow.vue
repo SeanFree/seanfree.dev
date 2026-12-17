@@ -38,7 +38,7 @@ const isP3 = (value: string) => {
 
 <template>
   <tr class="font-mono text-sm border-b-2 border-b-neutral-soft">
-    <td class="uppercase text-contrast pr-4 py-3 min-w-36">
+    <td class="uppercase text-contrast pl-2 pr-4 py-3 min-w-36">
       {{ rampName.replace('-', ' ') }}
     </td>
     <td class="uppercase text-contrast px-4 py-3 min-w-40">{{ hueRange }}</td>
