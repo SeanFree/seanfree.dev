@@ -9,41 +9,52 @@ import StatusCard from './components/StatusCard.vue'
 
 <template>
   <div class="py-4 flex flex-col gap-4">
-    <section class="grid grid-cols-3 grid-rows-auto items-start">
+    <section class="flex flex-col items-start">
       <SectionHeader
         as="h2"
         class="col-span-full"
         index="0"
         text="dev::IDENT"
       />
-      <div class="inline-flex flex-col col-span-1">
-        <h3 class="font-display text-primary-strong inline-flex flex-col">
-          <span class="text-7xl">SEAN</span>
-          <span class="text-7xl">ALEX</span>
-          <span class="text-7xl">FREE</span>
-          <span class="text-contrast font-mono text-2xl">
+      <div class="grid grid-cols-12 justify-between w-full">
+        <h3
+          class="flex flex-col col-span-6 md:row-span-2 font-display
+            text-primary-strong mb-2"
+        >
+          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">SEAN</span>
+          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">ALEX</span>
+          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">FREE</span>
+          <span
+            class="text-contrast font-mono text-xs md:text-[1.35rem] lg:text-2xl
+              whitespace-nowrap"
+          >
             [SENIOR SOFTWARE ENGINEER]
           </span>
         </h3>
-      </div>
-      <div class="flex flex-col col-span-2 h-full gap-4">
-        <p class="font-sans text-xl text-right w-full">
-          Front-end focused fullstack engineer with 10 years of experience
-          building web applications.
-        </p>
 
-        <div class="flex flex-col self-end mt-auto">
-          <img src="/sean-free-photo.png" class="size-24 grayscale-100" />
+        <div class="flex flex-col items-end col-span-6">
+          <img
+            src="/sean-free-photo.png"
+            class="size-24 md:size-32 grayscale-100"
+          />
           <p
-            class="text-contrast text-4xl text-center font-wildcard w-full
-              text-right"
+            class="text-contrast text-4xl md:text-5xl text-center font-wildcard
+              w-full text-right"
           >
             SXF-2026
           </p>
         </div>
+
+        <p
+          class="col-span-full md:col-span-6 md:self-end font-sans text-sm
+            md:text-base lg:text-lg text-center md:text-right"
+        >
+          Front-end focused fullstack engineer with 10 years of experience
+          building web applications.
+        </p>
       </div>
       <div
-        class="h-4 hazard-tape-secondary-strong col-span-3 mt-4"
+        class="h-2 md:h-4 hazard-tape-secondary-strong w-full"
         aria-hidden="true"
       />
     </section>

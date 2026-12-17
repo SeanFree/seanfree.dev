@@ -29,12 +29,15 @@ const navLinks = [
 <template>
   <header class="w-full">
     <div
-      class="container p-2 md:p-4 flex items-center justify-between border-b
-        border-b-primary-strong"
+      class="container p-2 md:p-4 flex flex-col md:flex-row items-center
+        justify-between border-b border-b-primary-strong gap-2 md:gap-4"
     >
-      <h1 class="flex items-center gap-2 font-mono">
-        <Logo class="fill-primary-strong size-12 mr-2" aria-hidden="true" />
-        <ConsoleLabel as="span" index="SEANFREE.DEV" variant="comment">
+      <h1 class="flex items-center gap-1 font-mono">
+        <Logo
+          class="fill-primary-strong size-8 md:size-10 mr-2"
+          aria-hidden="true"
+        />
+        <ConsoleLabel class="text-xs md:text-sm" as="span" variant="comment">
           {{ route.meta.title }}
         </ConsoleLabel>
       </h1>
@@ -46,6 +49,7 @@ const navLinks = [
               :active="route.matched.some(({ path }) => path === to)"
               :to
               color="primary"
+              size="sm"
             >
               {{ label }}
             </Link>

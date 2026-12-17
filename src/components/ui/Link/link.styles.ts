@@ -22,6 +22,14 @@ export const linkStyles = tv({
       neutral: '[--link-fg:var(--color-neutral-strongest)]',
       'neutral-inverted': '[--link-fg:var(--color-ground)]',
     },
+    size: {
+      sm: 'gap-1 px-3 py-1.5 text-xs lg:text-sm',
+      md: 'gap-2 px-3.5 py-2 text-sm lg:text-base',
+      lg: 'gap-3 px-4 py-2.5 text-base lg:text-lg',
+    },
+    rounded: {
+      true: 'rounded-full',
+    },
   },
 })
 
