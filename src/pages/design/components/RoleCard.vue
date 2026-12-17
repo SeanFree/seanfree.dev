@@ -13,9 +13,9 @@ const statusRoles = ['danger', 'warning', 'success', 'info']
 
 const isStatusRole = computed(() => statusRoles.includes(roleName))
 
-const { name, isDark } = useTheme()
+const { name: themeName, isDark } = useTheme()
 
-const selectedTheme = ref<ThemeName>(name.value)
+const selectedTheme = ref<ThemeName>(themeName.value)
 const dark = ref(isDark.value)
 
 type Swatch = {
