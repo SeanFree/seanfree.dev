@@ -42,13 +42,13 @@
   --color-neutral-strongest: var(--color-cinder-50);
 
   /* Primary */
-  --color-primary-softest: var(--color-thermite-orange-700);
-  --color-primary-softer: var(--color-thermite-orange-600);
-  --color-primary-soft: var(--color-thermite-orange-500);
-  --color-primary: var(--color-thermite-orange-400);
-  --color-primary-strong: var(--color-thermite-orange-300);
-  --color-primary-stronger: var(--color-thermite-orange-200);
-  --color-primary-strongest: var(--color-thermite-orange-100);
+  --color-primary-softest: var(--color-thermite-orange-800);
+  --color-primary-softer: var(--color-thermite-orange-700);
+  --color-primary-soft: var(--color-thermite-orange-600);
+  --color-primary: var(--color-thermite-orange-500);
+  --color-primary-strong: var(--color-thermite-orange-400);
+  --color-primary-stronger: var(--color-thermite-orange-300);
+  --color-primary-strongest: var(--color-thermite-orange-200);
 
   /* Secondary */
   --color-secondary-softest: var(--color-ion-indigo-700);
