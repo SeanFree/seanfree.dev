@@ -1,33 +1,50 @@
-import { createSharedComposable, useLocalStorage } from '@vueuse/core'
+import {
+  createSharedComposable,
+  useLocalStorage,
+  usePreferredDark,
+} from '@vueuse/core'
 import { computed, watchEffect } from 'vue'
 
 export type ThemeName = 'acid' | 'voltage' | 'thermite'
+export type ThemeMode = 'light' | 'dark' | 'auto'
 export type ThemeValue = ThemeName | `${ThemeName}-dark`
 
 export const themes: ThemeName[] = ['acid', 'voltage', 'thermite'] as const
+export const modes: ThemeMode[] = ['light', 'dark', 'auto'] as const
 
 const THEME_KEY = 'seanfree.dev:theme' as const
-const defaultTheme: ThemeValue = 'acid-dark'
+const MODE_KEY = 'seanfree.dev:mode' as const
+const defaultTheme: ThemeName = 'acid'
+const defaultMode: ThemeMode = 'auto'
 
-const isThemeValue = (value: unknown): value is ThemeValue =>
-  typeof value === 'string' &&
-  themes.includes(value.replace('-dark', '') as ThemeName)
+const isThemeName = (value: unknown): value is ThemeName =>
+  themes.includes(value as ThemeName)
+const isThemeMode = (value: unknown): value is ThemeMode =>
+  modes.includes(value as ThemeMode)
 
 export const useTheme = createSharedComposable(() => {
-  const stored = useLocalStorage<ThemeValue>(THEME_KEY, defaultTheme)
+  const storedName = useLocalStorage<ThemeName>(THEME_KEY, defaultTheme)
+  const storedMode = useLocalStorage<ThemeMode>(MODE_KEY, defaultMode)
+  const prefersDark = usePreferredDark()
 
-  const name = computed<ThemeName>(
-    () => stored.value.replace('-dark', '') as ThemeName,
+  const name = computed<ThemeName>(() =>
+    isThemeName(storedName.value) ? storedName.value : defaultTheme,
   )
-  const theme = computed<ThemeValue>({
-    get: () => (isThemeValue(stored.value) ? stored.value : defaultTheme),
-    set: (value) => (stored.value = value),
-  })
-  const setTheme = (themeName: ThemeName, dark = true) => {
-    theme.value = `${themeName}${dark ? '-dark' : ''}`
-  }
-  const isDark = computed(() => stored.value.endsWith('dark'))
-  const toggleDark = () => setTheme(name.value, !isDark.value)
+  const mode = computed<ThemeMode>(() =>
+    isThemeMode(storedMode.value) ? storedMode.value : defaultMode,
+  )
+
+  const isDark = computed(() =>
+    mode.value === 'auto' ? prefersDark.value : mode.value === 'dark',
+  )
+  const theme = computed<ThemeValue>(
+    () => `${name.value}${isDark.value ? '-dark' : ''}`,
+  )
+
+  const setTheme = (themeName: ThemeName) => (storedName.value = themeName)
+  const setMode = (value: ThemeMode) => (storedMode.value = value)
+
+  const toggleDark = () => setMode(isDark.value ? 'light' : 'dark')
 
   watchEffect(() => {
     document.documentElement.dataset.theme = theme.value
@@ -35,9 +52,11 @@ export const useTheme = createSharedComposable(() => {
 
   return {
     name,
+    mode,
     theme,
-    setTheme,
     isDark,
+    setTheme,
+    setMode,
     toggleDark,
   }
 })
