@@ -1,3 +1,5 @@
+import type { RouterLinkProps } from 'vue-router'
+
 export type UiColorRole =
   | 'primary'
   | 'secondary'
@@ -28,7 +30,7 @@ export interface UiSelectOption<T = string> {
 
 export interface UiSideNavItem {
   label: string
-  to: string
+  to: RouterLinkProps['to']
 }
 
 export interface UiSideNavGroup {
