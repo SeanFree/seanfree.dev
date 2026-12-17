@@ -26,6 +26,7 @@ export type UiRampName =
 export interface UiSelectOption<T = string> {
   label: string
   value: T
+  className?: string
 }
 
 export interface UiSideNavItem {

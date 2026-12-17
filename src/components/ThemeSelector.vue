@@ -1,10 +1,29 @@
 <script setup lang="ts">
-import { themes, useTheme } from '@/composables/useTheme'
+import { useTheme, type ThemeName } from '@/composables/useTheme'
 import Popover from './ui/Popover/Popover.vue'
 import Select from './ui/Select/Select.vue'
 import Button from './ui/Button/Button.vue'
+import type { UiSelectOption } from '@/types/ui.ts'
 
 const { setTheme, mode, name, setMode } = useTheme()
+
+const options: UiSelectOption<ThemeName>[] = [
+  {
+    value: 'acid',
+    label: 'ACID',
+    className: 'text-acid-green-600 dark:text-acid-green-300',
+  },
+  {
+    value: 'thermite',
+    label: 'THERMITE',
+    className: 'text-thermite-orange-600 dark:text-thermite-orange-300',
+  },
+  {
+    value: 'voltage',
+    label: 'VOLTAGE',
+    className: 'text-voltage-yellow-700 dark:text-voltage-yellow-300',
+  },
+]
 </script>
 
 <template>
@@ -21,10 +40,10 @@ const { setTheme, mode, name, setMode } = useTheme()
       <label class="flex w-full flex-col gap-1">
         <span class="font-mono text-xs">THEME</span>
         <Select
-          :options="themes"
+          :options="options"
           size="sm"
           :model-value="name"
-          @update:model-value="setTheme($event!)"
+          @update:model-value="setTheme($event! as ThemeName)"
         />
       </label>
 

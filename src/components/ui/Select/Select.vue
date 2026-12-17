@@ -60,7 +60,7 @@ const items = computed(() =>
           <SelectItem
             v-for="option in items"
             :key="String(option.value)"
-            :class="styles.item()"
+            :class="[styles.item(), option.className]"
             :value="option.value"
           >
             <SelectItemText :class="styles.itemText()">
