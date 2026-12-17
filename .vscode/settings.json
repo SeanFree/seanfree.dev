@@ -12,9 +12,6 @@
   "editor.rulers": [80],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "vue.editor.reactivityVisualization": false,
-  "[svg]": {
-    "editor.defaultFormatter": "jock.svg"
-  },
   "tailwindCSS.experimental.configFile": {
     "src/styles/main.css": "src/**"
   },
