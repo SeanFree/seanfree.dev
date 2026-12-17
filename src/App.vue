@@ -8,12 +8,15 @@ const route = useRoute()
 
 <template>
   <div
-    class="grid h-dvh w-screen grid-cols-1
-      grid-rows-[auto_minmax(80dvh,1fr)_auto]"
+    class="grid h-dvh w-screen grid-cols-1 grid-rows-[auto_1fr_auto] relative
+      z-10"
   >
     <AppHeader />
 
-    <main class="container h-full scroll-y overflow-x-hidden relative px-4">
+    <main
+      class="container min-h-0 scroll-y overflow-x-hidden relative px-4
+        bg-ground"
+    >
       <RouterView v-slot="{ Component }">
         <component :is="Component" :key="route.name" />
       </RouterView>
