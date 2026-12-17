@@ -46,8 +46,8 @@ import StatusCard from './components/StatusCard.vue'
         </div>
 
         <p
-          class="col-span-full md:col-span-6 md:self-end font-sans text-sm
-            md:text-base lg:text-lg text-center md:text-right"
+          class="col-span-full md:col-span-6 md:self-end font-sans text-contrast
+            text-sm md:text-base lg:text-lg text-center md:text-right"
         >
           Front-end focused fullstack engineer with 10 years of experience
           building web applications.
