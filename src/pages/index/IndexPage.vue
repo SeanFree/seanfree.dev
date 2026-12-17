@@ -36,6 +36,7 @@ import StatusCard from './components/StatusCard.vue'
           <img
             src="/sean-free-photo.png"
             class="size-24 grayscale-100 md:size-32"
+            alt="Portrait of Sean Free"
           />
           <p
             class="w-full text-right font-wildcard text-4xl text-contrast
