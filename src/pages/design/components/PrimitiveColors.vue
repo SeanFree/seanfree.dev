@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import ColorRow from './ColorRow.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
-import { rampLevels } from '../docs/utils.ts'
+import { rampLevels } from '../utils.ts'
 
 import type { UiRampName } from '@/types/ui.ts'
 

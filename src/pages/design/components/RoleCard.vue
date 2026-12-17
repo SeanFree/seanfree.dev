@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import type { UiColorRole } from '@/types'
 import { useTheme, type ThemeName } from '@/composables/useTheme'
-import { statusVars, themeVars } from '../docs/utils'
+import { statusVars, themeVars } from '../utils'
 import Color from 'colorjs.io'
 
 const { roleName } = defineProps<{
