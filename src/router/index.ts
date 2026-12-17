@@ -45,7 +45,7 @@ const router = createRouter({
               name: 'design-foundations-color',
               component: () => import('@/pages/design/foundations/Color.vue'),
               meta: {
-                title: 'CATALYST DS // FOUNDATIONS',
+                title: 'DESIGN::FOUNDATIONS',
               },
             },
           ],
