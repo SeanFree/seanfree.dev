@@ -39,36 +39,47 @@ const sideNavItems: UiSideNavGroup[] = [
 
 <template>
   <div class="py-4 flex flex-col gap-8">
-    <section class="grid grid-cols-3">
+    <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" index="0" text="ds::DOCS" />
-      <div class="flex flex-col col-span-2">
-        <h3 class="text-primary-strong font-display text-7xl">
-          CATALYST DESIGN SYSTEM
+      <div class="grid grid-cols-12 justify-between w-full">
+        <h3
+          class="flex flex-col col-span-6 md:row-span-2 font-display
+            text-primary-strong mb-2"
+        >
+          <span class="text-xl md:text-5xl lg:text-7xl">CATALYST</span>
+          <span class="text-xl md:text-5xl lg:text-7xl">DESIGN</span>
+          <span class="text-xl md:text-5xl lg:text-7xl">SYSTEM</span>
+          <span class="text-contrast font-sans text-xs md:text-base lg:text-xl">
+            A modern design system inspired by Neo-Brutalism and Acid Graphics.
+          </span>
         </h3>
-        <p class="text-xl text-contrast">
-          A modern design system inspired by Neo-Brutalism and Acid Graphics.
-        </p>
-      </div>
-      <div class="flex flex-col col-span-1 items-end justify-end">
-        <div class="flex flex-col mb-2">
-          <div class="flex justify-center hazard-tape-primary-strong p-4">
-            <span
-              class="inline-flex gap-2 p-2 items-center justify-center bg-ground
-                font-mono text-primary-strong text-xs"
-            >
-              <IconDevelopment />
-              WORK IN PROGRESS
-            </span>
+
+        <div class="flex flex-col items-end col-span-6">
+          <div class="flex flex-col">
+            <div class="flex justify-center hazard-tape-primary-strong px-1 py-4 md:p-4">
+              <span
+                class="inline-flex gap-1 md:gap-2 px-1 py-2 md:p-2 items-center
+                  justify-center bg-ground font-mono text-primary-strong text-xs
+                  whitespace-nowrap"
+              >
+                <IconDevelopment />
+                WORK IN PROGRESS
+              </span>
+            </div>
+            <p class="font-wildcard text-contrast text-right text-3xl md:text-4xl">
+              DS_CATALYST-{{ CATALYST_VERSION }}
+            </p>
           </div>
-          <p class="col-span-1 font-wildcard text-contrast text-right text-4xl">
-            DS_CATALYST-{{ CATALYST_VERSION }}
-          </p>
         </div>
-        <div class="flex items-center gap-4">
+
+        <div
+          class="col-span-full md:col-span-6 md:self-end flex flex-wrap
+            items-center justify-center md:justify-end gap-2 md:gap-4 mb-2"
+        >
           <h4 class="font-mono text-contrast text-xs">COMING SOON:</h4>
           <p
-            class="font-mono border border-primary-strong border-dashed p-3 py-2
-              inline-flex gap-2 text-xs items-center font-bold"
+            class="font-mono border border-primary-strong border-dashed px-3
+              py-2 inline-flex gap-2 text-xs items-center font-bold"
           >
             <IconFigma />
             FIGMA UI KIT
@@ -83,7 +94,7 @@ const sideNavItems: UiSideNavGroup[] = [
         </div>
       </div>
       <div
-        class="h-4 hazard-tape-secondary-strong col-span-3 mt-4 col-span-full"
+        class="h-2 md:h-4 hazard-tape-secondary-strong w-full"
         aria-hidden="true"
       />
     </section>
