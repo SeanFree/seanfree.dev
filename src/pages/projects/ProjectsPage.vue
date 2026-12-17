@@ -3,6 +3,7 @@ import fractoidLogo from '/fractoid-logo.png?url'
 import fractoidPreview from '/fractoid-preview.png?url'
 import classtabLogo from '/classtab-logo.png?url'
 import classtabDarkModePreview from '/classtab-dark-mode-preview.png?url'
+import Card from '@/components/ui/Card.vue'
 
 interface ProjectItem {
   title: string
@@ -40,7 +41,7 @@ const projects: ProjectItem[] = [
 
 <template>
   <div class="flex flex-col gap-8">
-    <UiCard v-for="(project, i) in projects" :key="i">
+    <Card v-for="(project, i) in projects" :key="i">
       <template #header>
         <h2 class="heading-md flex items-center gap-3">
           <img :src="project.logoUrl" class="size-6" role="presentation" />
@@ -91,6 +92,6 @@ const projects: ProjectItem[] = [
           </div>
         </div>
       </template>
-    </UiCard>
+    </Card>
   </div>
 </template>
