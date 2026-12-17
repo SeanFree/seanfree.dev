@@ -44,7 +44,12 @@ const projects: ProjectItem[] = [
     <Card v-for="(project, i) in projects" :key="i">
       <template #header>
         <h2 class="flex items-center gap-3 heading-md">
-          <img :src="project.logoUrl" class="size-6" role="presentation" />
+          <img
+            :src="project.logoUrl"
+            class="size-6"
+            role="presentation"
+            alt=""
+          />
           {{ project.title }}
         </h2>
       </template>
@@ -55,7 +60,11 @@ const projects: ProjectItem[] = [
           class="max-w-84 shrink-0 overflow-hidden rounded-md border
             border-neutral-softer"
         >
-          <img :src="project.previewUrl" class="h-full" />
+          <img
+            :src="project.previewUrl"
+            class="h-full"
+            :alt="`Screenshot of ${project.title}`"
+          />
         </figure>
       </div>
       <template #footer>
