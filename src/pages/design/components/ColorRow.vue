@@ -37,12 +37,12 @@ const isP3 = (value: string) => {
 </script>
 
 <template>
-  <tr class="font-mono text-sm border-b-2 border-b-neutral-soft">
-    <td class="uppercase text-contrast pl-2 pr-4 py-3 min-w-36">
+  <tr class="border-b-2 border-b-neutral-soft font-mono text-sm">
+    <td class="min-w-36 py-3 pr-4 pl-2 text-contrast uppercase">
       {{ rampName.replace('-', ' ') }}
     </td>
-    <td class="uppercase text-contrast px-4 py-3 min-w-40">{{ hueRange }}</td>
-    <td class="uppercase text-contrast px-4 py-3 min-w-20">
+    <td class="min-w-40 px-4 py-3 text-contrast uppercase">{{ hueRange }}</td>
+    <td class="min-w-20 px-4 py-3 text-contrast uppercase">
       {{ peakContrast }}
     </td>
     <td

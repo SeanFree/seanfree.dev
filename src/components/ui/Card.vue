@@ -24,8 +24,8 @@ defineSlots<{
 <template>
   <section
     :class="compact ? 'p-1' : 'p-2'"
-    class="flex flex-col bg-neutral-softest/65 backdrop-blur-md border
-      border-neutral-softer rounded-xl"
+    class="flex flex-col rounded-xl border border-neutral-softer
+      bg-neutral-softest/65 backdrop-blur-md"
   >
     <header
       v-if="$slots.header"
@@ -35,8 +35,8 @@ defineSlots<{
           'mb-1': compact,
         },
       ]"
-      class="rounded-lg bg-neutral-softer/35 relative border
-        border-neutral-softer"
+      class="relative rounded-lg border border-neutral-softer
+        bg-neutral-softer/35"
     >
       <slot name="header" />
     </header>

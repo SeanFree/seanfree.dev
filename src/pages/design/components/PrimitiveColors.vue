@@ -38,14 +38,14 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
             <th
               v-for="heading in headings"
               :key="heading"
-              class="font-mono text-xs py-2 px-4 first:pl-2 text-left"
+              class="px-4 py-2 text-left font-mono text-xs first:pl-2"
             >
               {{ heading }}
             </th>
             <th
               v-for="level in rampLevels"
               :key="level"
-              class="font-mono text-xs p-2 text-right w-14"
+              class="w-14 p-2 text-right font-mono text-xs"
             >
               {{ level }}
             </th>
@@ -56,8 +56,8 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
             <th
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"
-              class="font-mono text-xs text-contrast text-left bg-neutral-softer
-                p-2"
+              class="bg-neutral-softer p-2 text-left font-mono text-xs
+                text-contrast"
             >
               // CHROMATIC
             </th>
@@ -74,8 +74,8 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
             <th
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"
-              class="font-mono text-xs text-contrast text-left bg-neutral-softer
-                p-2"
+              class="bg-neutral-softer p-2 text-left font-mono text-xs
+                text-contrast"
             >
               // NEUTRAL
             </th>

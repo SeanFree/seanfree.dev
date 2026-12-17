@@ -157,17 +157,18 @@ const items: ExperienceItem[] = [
       with technologies like Vue, React, and Golang.
     </p>
     <section>
-      <h2 class="heading-lg border-b border-b-neutral-soft py-4">Skills</h2>
+      <h2 class="border-b border-b-neutral-soft py-4 heading-lg">Skills</h2>
       <section v-for="(skill, i) in skills" :key="i" class="p-2">
-        <h3 class="heading-sm flex items-center gap-2 mb-2">
-          <i class="ph text-secondary" :class="skill.icon"></i>{{ skill.title }}
+        <h3 class="mb-2 flex items-center gap-2 heading-sm">
+          <i class="ph text-secondary" :class="skill.icon"></i>
+          {{ skill.title }}
         </h3>
         <ul class="flex flex-wrap gap-2">
           <li
             v-for="(item, j) in skill.items"
             :key="`${i}-${j}`"
-            class="bg-neutral-softest border border-neutral-softer
-              text-neutral-strong rounded-full px-2"
+            class="rounded-full border border-neutral-softer bg-neutral-softest
+              px-2 text-neutral-strong"
           >
             {{ item }}
           </li>
@@ -176,16 +177,16 @@ const items: ExperienceItem[] = [
     </section>
 
     <section>
-      <h2 class="heading-lg border-b border-b-neutral-soft py-4">Experience</h2>
+      <h2 class="border-b border-b-neutral-soft py-4 heading-lg">Experience</h2>
       <section
         v-for="(item, i) in items"
         :key="i"
-        class="p-2 flex flex-col gap-2"
+        class="flex flex-col gap-2 p-2"
       >
         <header>
           <h3 class="heading-md">
             <a
-              class="rounded"
+              class="rounded-sm"
               :href="item.url"
               rel="noopener noreferrer"
               target="_blank"
@@ -196,12 +197,12 @@ const items: ExperienceItem[] = [
           </h3>
           <p>
             {{ item.position }}
-            <span class="text-neutral italic ml-2">
+            <span class="ml-2 text-neutral italic">
               ({{ item.dateStart }} - {{ item.dateEnd }})
             </span>
           </p>
         </header>
-        <ul class="list-disc pl-6 text-sm py-2">
+        <ul class="list-disc py-2 pl-6 text-sm">
           <li v-for="(note, j) in item.notes" :key="`${i}-${j}`">
             {{ note }}
           </li>

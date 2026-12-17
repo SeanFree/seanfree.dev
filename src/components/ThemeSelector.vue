@@ -8,9 +8,9 @@ const { setTheme, name, isDark, toggleDark } = useTheme()
 </script>
 
 <template>
-  <div class="flex gap-2 items-end">
+  <div class="flex items-end gap-2">
     <label class="inline-flex flex-col gap-1">
-      <span class="text-xs font-mono">THEME</span>
+      <span class="font-mono text-xs">THEME</span>
       <Select
         :options="themes"
         size="sm"
@@ -20,7 +20,7 @@ const { setTheme, name, isDark, toggleDark } = useTheme()
     </label>
 
     <button
-      class="mb-1 focus-ring rounded-full p-1"
+      class="mb-1 rounded-full p-1 focus-ring"
       type="button"
       :aria-label="`${isDark ? 'Light' : 'Dark'} Mode`"
       @click="toggleDark"

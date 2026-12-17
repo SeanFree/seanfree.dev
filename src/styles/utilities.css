@@ -7,11 +7,11 @@
 }
 
 @utility focus-ring {
-  @apply focus-visible:outline-info-strong focus-visible:outline-3;
+  @apply focus-visible:outline-3 focus-visible:outline-info-strong;
 }
 
 @utility peer-focus-ring {
-  @apply peer-focus-visible:outline-info-strong peer-focus-visible:outline-3;
+  @apply peer-focus-visible:outline-3 peer-focus-visible:outline-info-strong;
 }
 
 @utility scrollable {

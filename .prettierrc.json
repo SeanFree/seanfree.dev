@@ -1,14 +1,22 @@
 {
   "$schema": "https://json.schemastore.org/prettierrc",
   "plugins": [
-    "prettier-plugin-tailwindcss",
     "prettier-plugin-organize-imports",
+    "prettier-plugin-glsl",
+    "prettier-plugin-tailwindcss",
     "prettier-plugin-classnames",
-    "prettier-plugin-glsl"
+    "prettier-plugin-merge"
   ],
   "semi": false,
   "singleQuote": true,
   "bracketSameLine": false,
   "printWidth": 80,
-  "htmlWhitespaceSensitivity": "ignore"
+  "htmlWhitespaceSensitivity": "ignore",
+  "tailwindStylesheet": "./src/styles/main.css",
+  "tailwindFunctions": [
+    "tv"
+  ],
+  "customFunctions": [
+    "tv"
+  ]
 }

@@ -48,17 +48,17 @@ const specs = computed(() => [
 </script>
 
 <template>
-  <div class="flex flex-col border border-primary-strong p-4 gap-4 text-sm">
+  <div class="flex flex-col gap-4 border border-primary-strong p-4 text-sm">
     <h3 class="font-mono">
       03 //
       <span class="text-contrast">SPEC [SEANFREE.DEV]</span>
     </h3>
 
     <div
-      class="flex items-center justify-center hazard-tape-primary-strong p-4"
+      class="flex items-center justify-center p-4 hazard-tape-primary-strong"
     >
       <span
-        class="inline-flex gap-2 p-2 items-center justify-center bg-ground
+        class="inline-flex items-center justify-center gap-2 bg-ground p-2
           font-mono text-primary-strong"
       >
         <IconDevelopment />
@@ -70,8 +70,8 @@ const specs = computed(() => [
       <div
         v-for="{ label, description, style } in specs"
         :key="label"
-        class="flex items-center border-b border-dashed border-primary-strong
-          justify-between py-2"
+        class="flex items-center justify-between border-b border-dashed
+          border-primary-strong py-2"
       >
         <dt>{{ label }}</dt>
         <dd class="text-contrast" :class="style">
@@ -91,8 +91,8 @@ const specs = computed(() => [
       </div>
 
       <p
-        class="font-wildcard text-4xl tracking-wider text-contrast
-          whitespace-nowrap"
+        class="font-wildcard text-4xl tracking-wider whitespace-nowrap
+          text-contrast"
       >
         DS_CATALYST-ALPHA
       </p>

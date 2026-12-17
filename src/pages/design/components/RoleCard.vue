@@ -68,8 +68,8 @@ const getLightness = (color: string) => new Color(color).l
 </script>
 
 <template>
-  <div class="flex flex-col gap-1 items-stretch">
-    <div class="flex flex-col p-2 gap-12" :class="bgClasses[roleName]">
+  <div class="flex flex-col items-stretch gap-1">
+    <div class="flex flex-col gap-12 p-2" :class="bgClasses[roleName]">
       <h4
         class="font-display text-2xl uppercase"
         :class="
@@ -80,7 +80,7 @@ const getLightness = (color: string) => new Color(color).l
       >
         {{ roleName }}
       </h4>
-      <div class="flex flex-col font-mono text-black text-sm font-semibold">
+      <div class="flex flex-col font-mono text-sm font-semibold text-black">
         <p>--color-{{ roleName }}</p>
         <p>{{ baseRampColor }}</p>
         <p>{{ swatches.base!.oklch }}</p>
@@ -90,7 +90,7 @@ const getLightness = (color: string) => new Color(color).l
       <li
         v-for="{ rampLevel, shadeIndex, oklch } in swatches"
         :key="shadeIndex"
-        class="flex flex-col p-1 gap-1"
+        class="flex flex-col gap-1 p-1"
         :class="getLightness(oklch)! < 0.65 ? 'text-white' : 'text-black'"
         :style="{
           backgroundColor: oklch,

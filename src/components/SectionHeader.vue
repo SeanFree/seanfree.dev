@@ -30,7 +30,7 @@ const indexLabel = computed(() => `${String(index).padStart(2, '0')}`)
 <template>
   <component
     :is="as"
-    class="w-full flex items-center font-mono mb-2 gap-2"
+    class="mb-2 flex w-full items-center gap-2 font-mono"
     :class="{
       'justify-between': !divider,
     }"
@@ -41,7 +41,7 @@ const indexLabel = computed(() => `${String(index).padStart(2, '0')}`)
     <span
       v-if="divider"
       aria-hidden="true"
-      class="h-0.5 block w-full bg-neutral"
+      class="block h-0.5 w-full bg-neutral"
     />
     <slot name="end">
       <div class="flex items-center" aria-hidden="true">

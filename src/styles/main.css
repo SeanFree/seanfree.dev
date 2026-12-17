@@ -13,7 +13,7 @@
 @layer base {
   html,
   body {
-    @apply bg-ground text-neutral-strong overflow-hidden font-sans;
+    @apply overflow-hidden bg-ground font-sans text-neutral-strong;
   }
 
   body {

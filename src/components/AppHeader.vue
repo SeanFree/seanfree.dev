@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
 import Logo from '@/assets/logo-basic.svg'
-import Link from './ui/Link/Link.vue'
+import { useRoute } from 'vue-router'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
+import Link from './ui/Link/Link.vue'
 
 const route = useRoute()
 
@@ -29,13 +29,13 @@ const navLinks = [
 <template>
   <header class="w-full">
     <div
-      class="container p-2 md:p-4 flex flex-col md:flex-row items-center
-        justify-between border-b border-b-primary-strong gap-2 md:gap-4
-        bg-neutral-softest"
+      class="container flex flex-col items-center justify-between gap-2 border-b
+        border-b-primary-strong bg-neutral-softest p-2 md:flex-row md:gap-4
+        md:p-4"
     >
       <h1 class="flex items-center gap-1 font-mono">
         <Logo
-          class="fill-primary-strong size-8 md:size-10 mr-2"
+          class="mr-2 size-8 fill-primary-strong md:size-10"
           aria-hidden="true"
         />
         <ConsoleLabel class="text-xs md:text-sm" as="span" variant="comment">

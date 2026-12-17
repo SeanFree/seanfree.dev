@@ -43,17 +43,17 @@ const projects: ProjectItem[] = [
   <div class="flex flex-col gap-8">
     <Card v-for="(project, i) in projects" :key="i">
       <template #header>
-        <h2 class="heading-md flex items-center gap-3">
+        <h2 class="flex items-center gap-3 heading-md">
           <img :src="project.logoUrl" class="size-6" role="presentation" />
           {{ project.title }}
         </h2>
       </template>
-      <div class="flex items-start gap-4 flex-col md:flex-row">
+      <div class="flex flex-col items-start gap-4 md:flex-row">
         <p class="mb-4">{{ project.description }}</p>
 
         <figure
-          class="overflow-hidden rounded-md shrink-0 max-w-84
-            border-neutral-softer border"
+          class="max-w-84 shrink-0 overflow-hidden rounded-md border
+            border-neutral-softer"
         >
           <img :src="project.previewUrl" class="h-full" />
         </figure>
@@ -64,15 +64,15 @@ const projects: ProjectItem[] = [
             <li
               v-for="(tool, j) in project.tools"
               :key="`${i}-${j}`"
-              class="bg-neutral-softest border border-neutral-softer
-                text-neutral-strong rounded-full px-2"
+              class="rounded-full border border-neutral-softer
+                bg-neutral-softest px-2 text-neutral-strong"
             >
               {{ tool }}
             </li>
           </ul>
           <div class="flex flex-wrap items-center justify-end gap-4">
             <a
-              class="rounded whitespace-nowrap"
+              class="rounded-sm whitespace-nowrap"
               :href="project.url"
               rel="noopener noreferrer"
               target="_blank"
@@ -81,7 +81,7 @@ const projects: ProjectItem[] = [
               Website
             </a>
             <a
-              class="rounded"
+              class="rounded-sm"
               :href="project.sourceUrl"
               rel="noopener noreferrer"
               target="_blank"

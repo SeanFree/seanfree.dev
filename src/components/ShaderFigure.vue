@@ -18,8 +18,8 @@ const indexLabel = computed(() => `FIG.${String(index).padStart(2, '0')}`)
   <figure class="relative flex h-full flex-col border border-primary-strong">
     <slot />
     <figcaption
-      class="flex items-center font-mono p-2 gap-2 border-t
-        border-t-primary-strong"
+      class="flex items-center gap-2 border-t border-t-primary-strong p-2
+        font-mono"
     >
       <IconBeacon class="block size-5 text-secondary" />
       <span class="font-mono text-sm">

@@ -20,7 +20,7 @@
   },
   "tailwindCSS.classFunctions": ["tv"],
   "[glsl]": {
-    "editor.defaultFormatter": "raczzalan.webgl-glsl-editor"
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
   },
   "webgl-glsl-editor.diagnostics": false
 }

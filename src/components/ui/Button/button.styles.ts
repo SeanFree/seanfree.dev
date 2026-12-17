@@ -1,7 +1,8 @@
 import { tv, type VariantProps } from 'tailwind-variants'
 
 export const buttonStyles = tv({
-  base: 'focus-ring flex items-center rounded-none border-0 bg-transparent text-neutral-stronger',
+  base: `flex items-center rounded-none border-0 bg-transparent
+  text-neutral-stronger focus-ring`,
   variants: {
     variant: {
       solid: 'bg-(--button-accent) text-ground active:bg-(--button-accent)/80',
@@ -11,7 +12,8 @@ export const buttonStyles = tv({
       ],
       ghost: [
         'hover:text-(--button-accent) active:bg-(--button-accent)/25',
-        'data-[active="true"]:bg-(--button-accent) data-[active="true"]:text-ground',
+        `data-[active="true"]:bg-(--button-accent)
+        data-[active="true"]:text-ground`,
       ],
     },
     color: {

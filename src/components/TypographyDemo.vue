@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 
 <template>
-  <div class="flex flex-col w-full flex-wrap lg:flex-row gap-4 items-stretch">
+  <div class="flex w-full flex-col flex-wrap items-stretch gap-4 lg:flex-row">
     <UiCard class="flex-2">
       <template #header>
         <h2 class="heading-md">Fonts</h2>

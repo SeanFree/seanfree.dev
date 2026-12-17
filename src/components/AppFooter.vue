@@ -32,21 +32,21 @@ const socialLinks = [
 <template>
   <footer class="w-full">
     <div
-      class="border-t-2 border-t-primary-strong container grid
-        grid-cols-[1fr_auto_1fr] items-center p-2 md:p-4 bg-neutral-softer"
+      class="container grid grid-cols-[1fr_auto_1fr] items-center border-t-2
+        border-t-primary-strong bg-neutral-softer p-2 md:p-4"
     >
       <span class="flex items-center gap-4">
-        <ConsoleLabel as="p" class="text-sm mb-0" index="sys" variant="prompt">
+        <ConsoleLabel as="p" class="mb-0 text-sm" index="sys" variant="prompt">
           V{{ pkg.version }}
         </ConsoleLabel>
         <p
-          class="flex items-center gap-2 mb-0"
+          class="mb-0 flex items-center gap-2"
           :class="{
             'text-primary-strong': status === 'LIVE',
             'text-secondary-strong': status === 'DEV',
           }"
         >
-          <span class="animate-pulse size-2 bg-current" aria-hidden="true" />
+          <span class="size-2 animate-pulse bg-current" aria-hidden="true" />
           {{ status }}
         </p>
       </span>
@@ -70,7 +70,7 @@ const socialLinks = [
         </li>
       </ul>
 
-      <p class="font-wildcard text-contrast text-3xl text-right mb-0">
+      <p class="mb-0 text-right font-wildcard text-3xl text-contrast">
         SXF-{{ new Date().getFullYear() }}
       </p>
     </div>

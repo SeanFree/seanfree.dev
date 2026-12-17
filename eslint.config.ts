@@ -6,6 +6,7 @@ import {
 import pluginVue from 'eslint-plugin-vue'
 import pluginOxlint from 'eslint-plugin-oxlint'
 import skipFormatting from 'eslint-config-prettier/flat'
+import betterTailwind from 'eslint-plugin-better-tailwindcss'
 
 export default defineConfigWithVueTs(
   {
@@ -21,6 +22,21 @@ export default defineConfigWithVueTs(
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+
+  {
+    extends: [betterTailwind.configs.recommended],
+    settings: {
+      'better-tailwindcss': {
+        entryPoint: 'src/styles/main.css',
+      },
+    },
+    rules: {
+      'better-tailwindcss/enforce-consistent-class-order': 'off',
+      'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
+      'better-tailwindcss/no-unnecessary-whitespace': 'off',
+      'better-tailwindcss/no-unknown-classes': 'off',
+    },
+  },
 
   {
     rules: {
