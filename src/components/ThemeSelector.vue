@@ -1,32 +1,65 @@
 <script setup lang="ts">
 import { themes, useTheme } from '@/composables/useTheme'
-import IconAwake from '~icons/carbon/awake'
-import IconAsleep from '~icons/carbon/asleep'
+import Popover from './ui/Popover/Popover.vue'
 import Select from './ui/Select/Select.vue'
+import Button from './ui/Button/Button.vue'
 
-const { setTheme, name, isDark, toggleDark } = useTheme()
+const { setTheme, mode, name, setMode } = useTheme()
 </script>
 
 <template>
-  <div class="flex items-end gap-2">
-    <label class="inline-flex flex-col gap-1">
-      <span class="font-mono text-xs">THEME</span>
-      <Select
-        :options="themes"
-        size="sm"
-        :model-value="name"
-        @update:model-value="setTheme($event!)"
+  <Popover>
+    <template #trigger>
+      <Button
+        aria-label="Update theme"
+        rounded
+        start-icon="color"
+        variant="ghost"
       />
-    </label>
+    </template>
+    <div class="flex flex-col items-end gap-4">
+      <label class="flex w-full flex-col gap-1">
+        <span class="font-mono text-xs">THEME</span>
+        <Select
+          :options="themes"
+          size="sm"
+          :model-value="name"
+          @update:model-value="setTheme($event!)"
+        />
+      </label>
 
-    <button
-      class="mb-1 rounded-full p-1 focus-ring"
-      type="button"
-      :aria-label="`${isDark ? 'Light' : 'Dark'} Mode`"
-      @click="toggleDark"
-    >
-      <IconAsleep v-if="isDark" />
-      <IconAwake v-else />
-    </button>
-  </div>
+      <div class="flex items-center">
+        <Button
+          class="mb-1 rounded-full p-1 focus-ring"
+          type="button"
+          aria-label="Dark mode"
+          start-icon="dark"
+          :variant="mode === 'dark' ? 'solid' : 'ghost'"
+          @click="setMode('dark')"
+        >
+          DARK
+        </Button>
+        <Button
+          class="mb-1 rounded-full p-1 focus-ring"
+          type="button"
+          aria-label="Light mode"
+          start-icon="light"
+          :variant="mode === 'light' ? 'solid' : 'ghost'"
+          @click="setMode('light')"
+        >
+          LIGHT
+        </Button>
+        <Button
+          class="mb-1 rounded-full p-1 focus-ring"
+          type="button"
+          aria-label="Dark mode"
+          start-icon="contrast"
+          :variant="mode === 'auto' ? 'solid' : 'ghost'"
+          @click="setMode('auto')"
+        >
+          AUTO
+        </Button>
+      </div>
+    </div>
+  </Popover>
 </template>

@@ -12,6 +12,7 @@ import CarbonChevronUp from '~icons/carbon/chevron-up'
 import CarbonCircleDash from '~icons/carbon/circle-dash'
 import CarbonClose from '~icons/carbon/close'
 import CarbonColorPalette from '~icons/carbon/color-palette'
+import CarbonContrast from '~icons/carbon/contrast'
 import CarbonCopy from '~icons/carbon/copy'
 import CarbonDocumentAudio from '~icons/carbon/document-audio'
 import CarbonDownload from '~icons/carbon/download'
@@ -64,6 +65,7 @@ export const icons = {
   close: CarbonClose,
   color: CarbonColorPalette,
   controls: CarbonSettingsAdjust,
+  contrast: CarbonContrast,
   copy: CarbonCopy,
   dark: CarbonAsleep,
   delete: CarbonTrashCan,

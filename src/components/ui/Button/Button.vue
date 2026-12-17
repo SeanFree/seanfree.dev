@@ -31,15 +31,14 @@ const slots = defineSlots<{
 const tag = computed(() => (href ? 'a' : 'button'))
 
 const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
+
+const styles = computed(() =>
+  buttonStyles({ variant, color, size, rounded, iconOnly: iconOnly.value }),
+)
 </script>
 
 <template>
-  <component
-    :is="tag"
-    :type="href ? undefined : type"
-    :href
-    :class="buttonStyles({ variant, color, size, rounded, iconOnly })"
-  >
+  <component :is="tag" :type="href ? undefined : type" :href :class="styles">
     <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
     <Icon v-if="endIcon" :name="endIcon" :size />

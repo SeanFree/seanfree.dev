@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ShaderProgram } from '@/animation/ShaderProgram'
-import { onMounted, ref, useTemplateRef } from 'vue'
+import { onMounted, ref, useTemplateRef, watch } from 'vue'
 
 import type { ShaderProgramUniforms } from '@/types'
 
@@ -18,8 +18,17 @@ const wrapper = useTemplateRef('wrapper')
 const canvas = useTemplateRef('canvas')
 const resizeObserver = ref<ResizeObserver>()
 
+let program: ShaderProgram | undefined
+
+watch(
+  () => uniforms,
+  (next) => {
+    for (const name in next) program?.setUniform(name, next[name]!.value)
+  },
+)
+
 onMounted(() => {
-  const program = new ShaderProgram({
+  program = new ShaderProgram({
     canvas: canvas.value!,
     width: canvas.value!.width,
     height: canvas.value!.height,
@@ -31,7 +40,7 @@ onMounted(() => {
   resizeObserver.value = new ResizeObserver(([entry]) => {
     const { inlineSize, blockSize } = entry!.contentBoxSize[0]!
 
-    program.resize(Math.round(inlineSize), Math.round(blockSize))
+    program?.resize(Math.round(inlineSize), Math.round(blockSize))
   })
 
   resizeObserver.value.observe(wrapper.value!)

@@ -3,22 +3,22 @@ import IconLinkedin from '~icons/carbon/logo-linkedin'
 import IconGitHub from '~icons/carbon/logo-github'
 import IconCodepen from '@/assets/codepen-logo.svg'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
-
 import pkg from '../../package.json'
+import ThemeSelector from './ThemeSelector.vue'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
 const socialLinks = [
   {
-    name: 'LinkedIn',
-    to: 'https://linkedin.com/in/sean-free',
-    icon: IconLinkedin,
-  },
-  {
     name: 'GitHub',
     to: 'https://github.com/seanfree',
     icon: IconGitHub,
     style: 'rounded-full',
+  },
+  {
+    name: 'LinkedIn',
+    to: 'https://linkedin.com/in/sean-free',
+    icon: IconLinkedin,
   },
   {
     name: 'CodePen',
@@ -70,9 +70,13 @@ const socialLinks = [
         </li>
       </ul>
 
-      <p class="mb-0 text-right font-wildcard text-3xl text-contrast">
-        SXF-{{ new Date().getFullYear() }}
-      </p>
+      <div class="flex items-center justify-end gap-4">
+        <ThemeSelector />
+
+        <p class="mb-0 text-right font-wildcard text-3xl text-contrast">
+          SXF-{{ new Date().getFullYear() }}
+        </p>
+      </div>
     </div>
   </footer>
 </template>
