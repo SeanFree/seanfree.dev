@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, useAttrs, type ButtonHTMLAttributes, type Slot } from 'vue'
+import { computed, type Slot } from 'vue'
+import Icon from '../Icon/Icon.vue'
+import type { IconName } from '../Icon/icons'
 import { buttonStyles, type ButtonVariantProps } from './button.styles'
 
 const {
@@ -8,32 +10,38 @@ const {
   rounded = false,
   startIcon,
   endIcon,
+  href,
+  type = 'button',
   size = 'md',
 } = defineProps<{
   variant?: ButtonVariantProps['variant']
   color?: ButtonVariantProps['color']
   rounded?: boolean
-  startIcon?: string
-  endIcon?: string
+  startIcon?: IconName
+  endIcon?: IconName
+  href?: string
+  type?: HTMLButtonElement['type']
   size?: ButtonVariantProps['size']
 }>()
 
 const slots = defineSlots<{
-  default: Slot
+  default?: Slot
 }>()
 
-const attrs = useAttrs() as Partial<ButtonHTMLAttributes>
+const tag = computed(() => (href ? 'a' : 'button'))
 
 const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
 </script>
 
 <template>
-  <button
+  <component
+    :is="tag"
+    :type="href ? undefined : type"
+    :href
     :class="buttonStyles({ variant, color, size, rounded, iconOnly })"
-    v-bind="attrs"
   >
-    <i v-if="startIcon" :class="startIcon" class="ph" />
+    <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
-    <i v-if="endIcon" :class="endIcon" class="ph" />
-  </button>
+    <Icon v-if="endIcon" :name="endIcon" :size />
+  </component>
 </template>

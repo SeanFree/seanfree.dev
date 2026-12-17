@@ -7,6 +7,7 @@ import glsl from 'vite-plugin-glsl'
 import svg from 'vite-svg-loader'
 import tailwindcss from '@tailwindcss/vite'
 import icons from 'unplugin-icons/vite'
+import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 
 export default defineConfig({
   define: {
@@ -16,7 +17,12 @@ export default defineConfig({
     vue(),
     glsl(),
     svg(),
-    icons({ compiler: 'vue3' }),
+    icons({
+      compiler: 'vue3',
+      customCollections: {
+        app: FileSystemIconLoader('./src/assets/icons'),
+      },
+    }),
     tailwindcss(),
     vueDevTools(),
   ],
