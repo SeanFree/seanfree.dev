@@ -20,7 +20,7 @@ const chromaticRamps: UiRampName[] = [
 
 const neutralRamps: UiRampName[] = ['slate', 'stone', 'cinder']
 
-const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...rampLevels])
+const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
 </script>
 
 <template>
@@ -45,6 +45,13 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...rampLevels])
               class="font-mono text-xs py-2 px-4 first:pl-0 text-left"
             >
               {{ heading }}
+            </th>
+            <th
+              v-for="level in rampLevels"
+              :key="level"
+              class="font-mono text-xs py-2 px-2 first:pl-0 text-right w-14"
+            >
+              {{ level }}
             </th>
           </tr>
         </thead>
@@ -72,6 +79,13 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C', ...rampLevels])
               class="font-mono text-xs py-2 px-4 first:pl-0 text-left"
             >
               {{ heading }}
+            </th>
+            <th
+              v-for="level in rampLevels"
+              :key="level"
+              class="font-mono text-xs py-2 px-2 first:pl-0 text-right w-14"
+            >
+              {{ level }}
             </th>
           </tr>
         </thead>
