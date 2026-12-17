@@ -5,7 +5,7 @@ import SemanticColors from '../components/SemanticColors.vue'
 
 <template>
   <section class="flex flex-col gap-2">
-    <h3 class="heading-lg tracking-wider text-contrast">COLOR</h3>
+    <h3 class="heading-xl tracking-wider text-contrast">COLOR</h3>
     <p class="text-lg text-contrast">
       Vibrant, highly saturated primitives with muted neutrals. Semantic roles
       with builtin dark mode versions.

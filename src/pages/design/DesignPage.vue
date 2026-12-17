@@ -81,15 +81,15 @@ const sideNavItems: UiSideNavGroup[] = [
         >
           <h4 class="font-mono text-xs text-contrast">COMING SOON:</h4>
           <p
-            class="inline-flex items-center gap-2 border border-dashed
-              border-primary-strong px-3 py-2 font-mono text-xs font-bold"
+            class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
+              border-secondary-strong px-3 py-2 font-mono text-xs font-bold"
           >
             <IconFigma />
             FIGMA UI KIT
           </p>
           <p
-            class="inline-flex items-center gap-2 border border-dashed
-              border-primary-strong px-3 py-2 font-mono text-xs font-bold"
+            class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
+              border-secondary-strong px-3 py-2 font-mono text-xs font-bold"
           >
             <IconNpm />
             NPM PACKAGE(S)

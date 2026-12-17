@@ -10,7 +10,7 @@ import RoleCard from './RoleCard.vue'
     <ConsoleLabel
       class="mb-4"
       as="h4"
-      index="00"
+      index="C0"
       :divider="false"
       variant="comment"
     >

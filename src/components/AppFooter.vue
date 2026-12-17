@@ -37,7 +37,7 @@ const socialLinks = [
     >
       <span class="flex items-center gap-4">
         <ConsoleLabel as="p" class="mb-0 text-sm" index="sys" variant="prompt">
-          V{{ pkg.version }}
+          v{{ pkg.version }}
         </ConsoleLabel>
         <p
           class="mb-0 flex items-center gap-2"

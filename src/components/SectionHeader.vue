@@ -11,7 +11,7 @@ const {
 } = defineProps<{
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
   divider?: boolean
-  index: number | `${number}`
+  index?: number | string
   text?: string
 }>()
 
