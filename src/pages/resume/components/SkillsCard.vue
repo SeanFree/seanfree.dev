@@ -41,7 +41,7 @@ const skillItems: SkillItem[] = [
       <div
         v-for="{ label, labelClass, values } in skillItems"
         :key="label"
-        class="flex flex-col gap-1"
+        class="flex flex-col gap-2"
       >
         <dt :class="labelClass">{{ label }}</dt>
         <dd class="flex flex-wrap gap-1 md:gap-2">
