@@ -14,14 +14,20 @@ export const cardStyles = tv({
       },
       outline: {
         base: [
-          'border border-(--card-accent) bg-(--color-ground)',
+          'border border-(--card-accent) bg-neutral-softer',
+          '[--card-accent:var(--card-strong)]',
+        ],
+      },
+      marker: {
+        base: [
+          'border-l-4 border-(--card-accent) bg-neutral-softer',
           '[--card-accent:var(--card-strong)]',
         ],
       },
     },
     color: {
       primary: [
-        '[--card-ground:var(--color-primary-softest)]',
+        '[--card-ground:var(--color-primary-softer)]',
         '[--card-soft:var(--color-primary-soft)]',
         '[--card-strong:var(--color-primary-strong)]',
       ],
