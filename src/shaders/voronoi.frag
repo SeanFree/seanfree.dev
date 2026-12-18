@@ -4,8 +4,7 @@ precision highp float;
 precision mediump int;
 
 uniform float uTime;
-uniform vec3 uColorPrimary;
-uniform vec3 uColorSecondary;
+uniform vec3 uColorCell;
 uniform vec3 uColorLines;
 
 #include "./cellnoise.glsl"
@@ -28,7 +27,7 @@ void main() {
   float threshold = dither(ivec2(gl_FragCoord.xy), 4);
   float shade = step(threshold, clamp(cell.d1 * 0.8f, 0.0f, 1.0f));
   float lit = max(line, shade);
-  vec3 fill = mix(uColorPrimary, uColorSecondary, shade);
+  vec3 fill = mix(uColorCell, uColorLines, shade);
 
   fragColor = vec4(mix(fill, uColorLines, line), 1.0f);
 }
