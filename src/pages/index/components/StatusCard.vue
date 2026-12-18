@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import IconEmailUser from '~icons/carbon/email-user'
 import Link from '@/components/ui/Link/Link.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
 </script>
 
 <template>
@@ -19,7 +19,7 @@ import Link from '@/components/ui/Link/Link.vue'
       variant="outline"
     >
       GET IN TOUCH
-      <IconEmailUser />
+      <Icon name="email" />
     </Link>
   </div>
 </template>
