@@ -3,9 +3,9 @@ import { tv, type VariantProps } from 'tailwind-variants'
 export const cardStyles = tv({
   slots: {
     base: '',
-    header: 'p-2 md:p-4',
-    body: 'p-2 md:p-4',
-    footer: 'p-2 md:p-4',
+    header: 'p-2',
+    body: 'p-2',
+    footer: 'p-2',
   },
   variants: {
     variant: {
@@ -23,6 +23,9 @@ export const cardStyles = tv({
           'border-l-4 border-(--card-accent) bg-neutral-softer',
           '[--card-accent:var(--card-strong)]',
         ],
+      },
+      ghost: {
+        base: ['bg-transparent'],
       },
     },
     color: {
@@ -62,6 +65,18 @@ export const cardStyles = tv({
         '[--card-strong:var(--color-info-strong)]',
       ],
     },
+    compact: {
+      true: {
+        header: 'p-2',
+        body: 'p-2',
+        footer: 'p-2',
+      },
+      false: {
+        header: 'p-2 md:p-4',
+        body: 'p-2 md:p-4',
+        footer: 'p-2 md:p-4',
+      },
+    },
     withHeaderDivider: {
       true: { header: 'border-b border-(--card-accent)' },
     },
@@ -72,6 +87,7 @@ export const cardStyles = tv({
   defaultVariants: {
     variant: 'solid',
     color: 'neutral',
+    compact: false,
     withHeaderDivider: true,
     withFooterDivider: true,
   },
