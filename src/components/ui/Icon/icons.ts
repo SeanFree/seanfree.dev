@@ -4,6 +4,7 @@ import CarbonArrowsHorizontal from '~icons/carbon/arrows-horizontal'
 import CarbonAsleep from '~icons/carbon/asleep'
 import CarbonArrowUpRight from '~icons/carbon/arrow-up-right'
 import CarbonAwake from '~icons/carbon/awake'
+import CarbonBeacon from '~icons/carbon/beacon'
 import CarbonCenterToFit from '~icons/carbon/center-to-fit'
 import CarbonCheckmark from '~icons/carbon/checkmark'
 import CarbonCheckmarkOutline from '~icons/carbon/checkmark-outline'
@@ -61,6 +62,7 @@ import CarbonWaveform from '~icons/carbon/waveform'
 export const icons = {
   addFile: CarbonDocumentAudio,
   arrowUpRight: CarbonArrowUpRight,
+  beacon: CarbonBeacon,
   caretDown: CarbonChevronDown,
   caretLeft: CarbonChevronLeft,
   caretRight: CarbonChevronRight,
