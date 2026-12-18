@@ -24,13 +24,9 @@ useMutationObserver(document.documentElement, updateColor, {
     :vert-source="vert"
     :frag-source="voronoi"
     :uniforms="{
-      uColorPrimary: {
+      uColorCell: {
         type: '3fv',
         value: [1, 1, 1],
-      },
-      uColorSecondary: {
-        type: '3fv',
-        value: [0, 0, 0],
       },
       uColorLines: {
         type: '3fv',
