@@ -1,0 +1,74 @@
+import { tv, type VariantProps } from 'tailwind-variants'
+
+export const cardStyles = tv({
+  slots: {
+    base: '',
+    header: 'p-2 md:p-4',
+    body: 'p-2 md:p-4',
+    footer: 'p-2 md:p-4',
+  },
+  variants: {
+    variant: {
+      solid: {
+        base: 'bg-(--card-ground) [--card-accent:var(--card-soft)]',
+      },
+      outline: {
+        base: [
+          'border border-(--card-accent) bg-(--color-ground)',
+          '[--card-accent:var(--card-strong)]',
+        ],
+      },
+    },
+    color: {
+      primary: [
+        '[--card-ground:var(--color-primary-softest)]',
+        '[--card-soft:var(--color-primary-soft)]',
+        '[--card-strong:var(--color-primary-strong)]',
+      ],
+      secondary: [
+        '[--card-ground:var(--color-secondary-softest)]',
+        '[--card-soft:var(--color-secondary-soft)]',
+        '[--card-strong:var(--color-secondary-strong)]',
+      ],
+      neutral: [
+        '[--card-ground:var(--color-neutral-softer)]',
+        '[--card-soft:var(--color-neutral-soft)]',
+        '[--card-strong:var(--color-neutral)]',
+      ],
+      danger: [
+        '[--card-ground:var(--color-danger-softest)]',
+        '[--card-soft:var(--color-danger-soft)]',
+        '[--card-strong:var(--color-danger-strong)]',
+      ],
+      warning: [
+        '[--card-ground:var(--color-warning-softest)]',
+        '[--card-soft:var(--color-warning-soft)]',
+        '[--card-strong:var(--color-warning-strong)]',
+      ],
+      success: [
+        '[--card-ground:var(--color-success-softest)]',
+        '[--card-soft:var(--color-success-soft)]',
+        '[--card-strong:var(--color-success-strong)]',
+      ],
+      info: [
+        '[--card-ground:var(--color-info-softest)]',
+        '[--card-soft:var(--color-info-soft)]',
+        '[--card-strong:var(--color-info-strong)]',
+      ],
+    },
+    withHeaderDivider: {
+      true: { header: 'border-b border-(--card-accent)' },
+    },
+    withFooterDivider: {
+      true: { footer: 'border-t border-(--card-accent)' },
+    },
+  },
+  defaultVariants: {
+    variant: 'solid',
+    color: 'neutral',
+    withHeaderDivider: true,
+    withFooterDivider: true,
+  },
+})
+
+export type CardVariantProps = VariantProps<typeof cardStyles>
