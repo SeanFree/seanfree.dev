@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/SectionHeader.vue'
+import Button from '@/components/ui/Button/Button.vue'
+import Card from '@/components/ui/Card/Card.vue'
+import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
+import CvCard from './components/CvCard.vue'
+import ContactCard from './components/ContactCard.vue'
 
 interface SkillItem {
   icon: string
@@ -151,113 +156,40 @@ const items: ExperienceItem[] = [
 <template>
   <div class="flex flex-col gap-4 py-4">
     <section class="flex flex-col items-start">
-      <SectionHeader as="h2" class="col-span-full" index="0" text="cv::IDENT" />
-      <div class="grid w-full grid-cols-12 justify-between">
+      <SectionHeader
+        as="h2"
+        class="col-span-full"
+        index="0"
+        text="cv::HEADER"
+      />
+      <div
+        class="flex w-full flex-col justify-between gap-2 pb-2 md:flex-row
+          md:gap-4 md:pb-4"
+      >
         <h3
-          class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
-            md:row-span-2"
+          class="mb-2 flex flex-col items-center font-display
+            text-primary-strong md:items-start"
         >
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">SEAN</span>
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">ALEX</span>
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">FREE</span>
+          <span class="text-[4rem]/15 lg:text-8xl">SEAN</span>
+          <span class="text-[4rem]/15 lg:text-8xl">ALEX</span>
+          <span class="text-[4rem]/15 lg:text-8xl">FREE</span>
           <span
-            class="font-mono text-xs whitespace-nowrap text-contrast
-              md:text-[1.35rem] lg:text-2xl"
+            class="font-mono text-[1.25rem] tracking-wider whitespace-nowrap
+              text-contrast lg:text-3xl"
           >
             [SENIOR SOFTWARE ENGINEER]
           </span>
         </h3>
 
-        <div class="col-span-6 flex flex-col items-end">
-          <img
-            src="/sean-free-photo.png"
-            class="size-24 grayscale-100 md:size-32"
-            alt="Portrait of Sean Free"
-          />
-          <p
-            class="w-full text-right font-wildcard text-4xl text-contrast
-              md:text-5xl"
-          >
-            SXF-2026
-          </p>
-        </div>
-
-        <p
-          class="col-span-full text-center font-sans text-sm text-contrast
-            md:col-span-6 md:self-end md:text-right md:text-base lg:text-lg"
-        >
-          Front-end focused fullstack engineer with 10 years of experience
-          building web applications.
-        </p>
+        <CvCard class="w-full md:max-w-md md:self-end" />
       </div>
       <div
         class="h-2 w-full hazard-tape-secondary-strong md:h-4"
         aria-hidden="true"
       />
     </section>
+    <section>
+      <ContactCard />
+    </section>
   </div>
-
-  <!-- <div class="flex flex-col gap-4">
-    <p>
-      Senior Software Engineer with 10 years of experience delivering scalable
-      full-stack solutions. Proven expertise in UI architecture, design systems,
-      and cross-functional collaboration. Strong track record of mentoring
-      engineers, driving migration initiatives, and improving development
-      workflows. Adept at building modern, accessible, user-centric applications
-      with technologies like Vue, React, and Golang.
-    </p>
-    <section>
-      <h2 class="border-b border-b-neutral-soft py-4 heading-lg">Skills</h2>
-      <section v-for="(skill, i) in skills" :key="i" class="p-2">
-        <h3 class="mb-2 flex items-center gap-2 heading-sm">
-          <i class="ph text-secondary" :class="skill.icon"></i>
-          {{ skill.title }}
-        </h3>
-        <ul class="flex flex-wrap gap-2">
-          <li
-            v-for="(item, j) in skill.items"
-            :key="`${i}-${j}`"
-            class="rounded-full border border-neutral-softer bg-neutral-softest
-              px-2 text-neutral-strong"
-          >
-            {{ item }}
-          </li>
-        </ul>
-      </section>
-    </section>
-
-    <section>
-      <h2 class="border-b border-b-neutral-soft py-4 heading-lg">Experience</h2>
-      <section
-        v-for="(item, i) in items"
-        :key="i"
-        class="flex flex-col gap-2 p-2"
-      >
-        <header>
-          <h3 class="heading-md">
-            <a
-              class="rounded-sm"
-              :href="item.url"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {{ item.companyName }}
-              <i class="ph ph-arrow-square-out text-base"></i>
-            </a>
-          </h3>
-          <p>
-            {{ item.position }}
-            <span class="ml-2 text-neutral italic">
-              ({{ item.dateStart }} - {{ item.dateEnd }})
-            </span>
-          </p>
-        </header>
-        <ul class="list-disc py-2 pl-6 text-sm">
-          <li v-for="(note, j) in item.notes" :key="`${i}-${j}`">
-            {{ note }}
-          </li>
-        </ul>
-      </section>
-    </section>
-  </div> -->
 </template>
