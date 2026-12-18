@@ -2,8 +2,8 @@
 import Card from '@/components/ui/Card/Card.vue'
 import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
-import type { IconName } from '@/components/ui/Icon/icons'
 import Link from '@/components/ui/Link/Link.vue'
+import type { IconName } from '@/components/ui/Icon/icons'
 
 type ContactItem = {
   to: string
@@ -30,6 +30,12 @@ const contactItems: ContactItem[] = [
     label: 'LINKEDIN',
     target: '_blank',
   },
+  {
+    to: 'https://ko-fi.com/seanfree',
+    icon: 'kofi',
+    label: 'KO-FI',
+    target: '_blank',
+  },
 ]
 </script>
 
@@ -52,7 +58,7 @@ const contactItems: ContactItem[] = [
           rel="noopener noreferrer"
           variant="ghost"
         >
-          <span class="flex gap-2">
+          <span class="flex items-center gap-2">
             <Icon :name="icon" />
             {{ label }}
           </span>
