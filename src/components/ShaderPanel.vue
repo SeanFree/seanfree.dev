@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ShaderProgram } from '@/animation/ShaderProgram'
-import { onMounted, ref, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
 import type { ShaderProgramUniforms } from '@/types'
 
@@ -44,6 +44,10 @@ onMounted(() => {
   })
 
   resizeObserver.value.observe(wrapper.value!)
+})
+
+onBeforeUnmount(() => {
+  program?.destroy()
 })
 </script>
 
