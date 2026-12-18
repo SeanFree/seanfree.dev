@@ -48,6 +48,7 @@ export const useTheme = createSharedComposable(() => {
 
   watchEffect(() => {
     document.documentElement.dataset.theme = theme.value
+    document.body.dispatchEvent(new Event('theme-change'))
   })
 
   return {
