@@ -39,3 +39,6 @@ export interface UiSideNavGroup {
   label?: string
   items: UiSideNavItem[]
 }
+
+export type Numberish = number | `${number}`
+export type Booleanish = boolean | `${true | false}`
