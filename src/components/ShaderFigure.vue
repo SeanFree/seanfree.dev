@@ -16,10 +16,10 @@ const indexLabel = computed(() => `FIG.${String(index).padStart(2, '0')}`)
 </script>
 
 <template>
-  <figure class="relative flex h-full flex-col border border-primary-strong">
+  <figure class="relative flex h-full flex-col border border-secondary-strong">
     <slot />
     <figcaption
-      class="flex items-center gap-2 border-t border-t-primary-strong p-2
+      class="flex items-center gap-2 border-t border-t-secondary-strong p-2
         font-mono"
     >
       <IconBeacon class="block size-5 text-secondary" />
