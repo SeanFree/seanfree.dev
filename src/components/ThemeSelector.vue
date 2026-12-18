@@ -49,7 +49,7 @@ const options: UiSelectOption<ThemeName>[] = [
 
       <div class="flex items-center">
         <Button
-          class="mb-1 rounded-full p-1 focus-ring"
+          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Dark mode"
           start-icon="dark"
@@ -59,7 +59,7 @@ const options: UiSelectOption<ThemeName>[] = [
           DARK
         </Button>
         <Button
-          class="mb-1 rounded-full p-1 focus-ring"
+          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Light mode"
           start-icon="light"
@@ -69,7 +69,7 @@ const options: UiSelectOption<ThemeName>[] = [
           LIGHT
         </Button>
         <Button
-          class="mb-1 rounded-full p-1 focus-ring"
+          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Dark mode"
           start-icon="contrast"
