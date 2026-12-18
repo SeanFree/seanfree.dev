@@ -29,6 +29,23 @@ const skillItems: SkillItem[] = [
     labelClass: 'text-success-strong',
     values: ['WebGL', 'GLSL', 'Three.js'],
   },
+  {
+    label: 'DEPLOYMENTS',
+    labelClass: 'text-danger-strong',
+    values: [
+      'AWS',
+      'Cloudflare',
+      'GitHub Actions',
+      'GitLab CI',
+      'Docker',
+      'ArgoCD',
+    ],
+  },
+  {
+    label: 'TESTING',
+    labelClass: 'text-warning-strong',
+    values: ['Vitest', 'Jest', 'Mocha', 'Jasmine', 'Playwright', 'Cypress'],
+  },
 ]
 </script>
 
