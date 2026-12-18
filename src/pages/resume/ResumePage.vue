@@ -3,7 +3,6 @@ import SectionHeader from '@/components/SectionHeader.vue'
 import CvCard from './components/CvCard.vue'
 import ContactCard from './components/ContactCard.vue'
 import SkillsCard from './components/SkillsCard.vue'
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 import ExperienceList from './components/ExperienceList.vue'
 </script>
 
