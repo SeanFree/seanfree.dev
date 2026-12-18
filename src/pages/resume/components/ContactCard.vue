@@ -48,7 +48,8 @@ const contactItems: ContactItem[] = [
       <li
         v-for="{ to, icon, label } in contactItems"
         :key="label"
-        class="border-b border-dashed border-b-primary-soft py-1"
+        class="border-b border-dashed border-b-primary-soft py-1
+          last:border-b-0"
       >
         <Link
           as="a"
@@ -56,6 +57,7 @@ const contactItems: ContactItem[] = [
           color="primary"
           :to
           rel="noopener noreferrer"
+          size="sm"
           variant="ghost"
         >
           <span class="flex items-center gap-2">
