@@ -4,7 +4,7 @@ import { useMutationObserver } from '@vueuse/core'
 import simplex from '@/shaders/simplex.frag'
 import vert from '@/shaders/main.vert'
 import ShaderPanel from './ShaderPanel.vue'
-import { readThemeColor } from './utils.ts'
+import { readThemeColor } from '@/animation/utils.ts'
 
 const colorPrimary = ref<[number, number, number]>()
 const colorSecondary = ref<[number, number, number]>()

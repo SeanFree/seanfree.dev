@@ -1,3 +1,5 @@
+import Color from 'colorjs.io'
+
 export const lerp = (a: number, b: number, t: number) => (1 - t) * a + t * b
 
 export const fadeInOut = (time: number, value: number) => {
@@ -15,3 +17,11 @@ export const clamp = (n: number, min: number, max: number) =>
   Math.min(Math.max(n, min), max)
 
 export const rand = (max: number) => Math.random() * max
+
+export const readThemeColor = (name: string): [number, number, number] => {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(
+    name,
+  )
+
+  return [...new Color(value).p3] as [number, number, number]
+}
