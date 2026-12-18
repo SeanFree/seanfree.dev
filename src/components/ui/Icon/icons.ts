@@ -1,6 +1,8 @@
+import CodepenLogo from '@/assets/codepen-logo.svg'
 import KoFiSymbol from '~icons/app/kofi_symbol'
 import CarbonArrowsHorizontal from '~icons/carbon/arrows-horizontal'
 import CarbonAsleep from '~icons/carbon/asleep'
+import CarbonArrowUpRight from '~icons/carbon/arrow-up-right'
 import CarbonAwake from '~icons/carbon/awake'
 import CarbonCenterToFit from '~icons/carbon/center-to-fit'
 import CarbonCheckmark from '~icons/carbon/checkmark'
@@ -22,6 +24,8 @@ import CarbonInformation from '~icons/carbon/information'
 import CarbonKeyboard from '~icons/carbon/keyboard'
 import CarbonLaunch from '~icons/carbon/launch'
 import CarbonLogoGithub from '~icons/carbon/logo-github'
+import CarbonLogoinkedin from '~icons/carbon/logo-linkedin'
+import CarbonEmailUser from '~icons/carbon/email-user'
 import CarbonMaximize from '~icons/carbon/maximize'
 import CarbonMeter from '~icons/carbon/meter'
 import CarbonMicrophone from '~icons/carbon/microphone'
@@ -56,6 +60,7 @@ import CarbonWaveform from '~icons/carbon/waveform'
 
 export const icons = {
   addFile: CarbonDocumentAudio,
+  arrowUpRight: CarbonArrowUpRight,
   caretDown: CarbonChevronDown,
   caretLeft: CarbonChevronLeft,
   caretRight: CarbonChevronRight,
@@ -64,19 +69,22 @@ export const icons = {
   checkCircle: CarbonCheckmarkOutline,
   close: CarbonClose,
   color: CarbonColorPalette,
+  codepen: CodepenLogo,
   controls: CarbonSettingsAdjust,
   contrast: CarbonContrast,
   copy: CarbonCopy,
   dark: CarbonAsleep,
   delete: CarbonTrashCan,
-  dropFile: CarbonDownload,
+  download: CarbonDownload,
   equalizer: CarbonEqualizer,
+  email: CarbonEmailUser,
   error: CarbonMisuseOutline,
   externalLink: CarbonLaunch,
   fractal: CarbonWaveform,
   fullscreen: CarbonMaximize,
   fullscreenExit: CarbonMinimize,
   github: CarbonLogoGithub,
+  linkedin: CarbonLogoinkedin,
   help: CarbonHelp,
   hide: CarbonViewOff,
   info: CarbonInformation,
