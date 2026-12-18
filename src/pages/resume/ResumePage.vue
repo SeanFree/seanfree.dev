@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/SectionHeader.vue'
-import Button from '@/components/ui/Button/Button.vue'
-import Card from '@/components/ui/Card/Card.vue'
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 import CvCard from './components/CvCard.vue'
 import ContactCard from './components/ContactCard.vue'
+import SkillsCard from './components/SkillsCard.vue'
 
 interface SkillItem {
   icon: string
@@ -156,12 +154,7 @@ const items: ExperienceItem[] = [
 <template>
   <div class="flex flex-col gap-4 py-4">
     <section class="flex flex-col items-start">
-      <SectionHeader
-        as="h2"
-        class="col-span-full"
-        index="0"
-        text="cv::HEADER"
-      />
+      <SectionHeader as="h2" class="col-span-full" text="cv::HEADER" />
       <div
         class="flex w-full flex-col justify-between gap-2 pb-2 md:flex-row
           md:gap-4 md:pb-4"
@@ -189,7 +182,11 @@ const items: ExperienceItem[] = [
       />
     </section>
     <section>
-      <ContactCard />
+      <h3 class="sr-only">RESUME/CV</h3>
+      <div class="flex flex-col gap-2 md:flex-row md:gap-4">
+        <ContactCard class="grow basis-1/3" />
+        <SkillsCard class="grow basis-1/2" />
+      </div>
     </section>
   </div>
 </template>
