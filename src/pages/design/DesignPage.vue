@@ -42,14 +42,14 @@ const sideNavItems: UiSideNavGroup[] = [
           class="col-span-full mb-2 flex flex-col sm:col-span-6 md:row-span-2"
         >
           <h3
-            class="font-display text-5xl text-primary-strong md:text-6xl
-              lg:text-7xl"
+            class="text-center font-display text-5xl text-primary-strong
+              sm:text-left md:text-6xl lg:text-7xl"
           >
             DESIGN
           </h3>
           <div
-            class="mt-2 flex flex-col gap-1 font-sans text-xs text-contrast
-              md:mt-auto md:text-base lg:text-xl"
+            class="mt-2 flex flex-col gap-1 text-center font-sans text-sm
+              text-contrast sm:text-left md:mt-auto md:text-base lg:text-xl"
           >
             <p>Tokens, components and patterns behind seanfree.dev.</p>
             <p>Inspired by Neo-Brutalism and Acid Graphics.</p>
