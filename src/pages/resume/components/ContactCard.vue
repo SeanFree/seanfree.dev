@@ -40,16 +40,15 @@ const contactItems: ContactItem[] = [
 </script>
 
 <template>
-  <Card variant="outline" color="primary">
+  <Card variant="ghost" color="primary" compact>
     <template #header>
-      <ConsoleLabel variant="comment">CONTACT</ConsoleLabel>
+      <ConsoleLabel variant="comment">cv::CONTACT</ConsoleLabel>
     </template>
     <ul class="flex flex-col gap-2">
       <li
-        v-for="{ to, icon, label } in contactItems"
+        v-for="{ to, icon, label, target } in contactItems"
         :key="label"
-        class="border-b border-dashed border-b-primary-soft py-1
-          last:border-b-0"
+        class="border-b border-dashed border-b-primary-soft py-1"
       >
         <Link
           as="a"
@@ -58,6 +57,7 @@ const contactItems: ContactItem[] = [
           :to
           rel="noopener noreferrer"
           size="sm"
+          :target
           variant="ghost"
         >
           <span class="flex items-center gap-2">

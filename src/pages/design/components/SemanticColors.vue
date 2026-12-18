@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 import RoleCard from './RoleCard.vue'
+import SectionHeader from '@/components/SectionHeader.vue'
 </script>
 
 <script setup lang="ts"></script>
 
 <template>
   <section>
-    <ConsoleLabel class="mb-4" as="h4" :divider="false" variant="comment">
-      ROLES
-    </ConsoleLabel>
+    <SectionHeader as="h2" class="col-span-full" text="color::ROLES" />
 
     <div class="grid grid-cols-12 grid-rows-2 gap-4">
       <RoleCard

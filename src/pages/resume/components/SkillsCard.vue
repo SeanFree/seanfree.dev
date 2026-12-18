@@ -50,9 +50,9 @@ const skillItems: SkillItem[] = [
 </script>
 
 <template>
-  <Card variant="outline" color="primary">
+  <Card variant="ghost" color="primary" compact>
     <template #header>
-      <ConsoleLabel variant="comment">SKILLS</ConsoleLabel>
+      <ConsoleLabel variant="comment">cv::SKILLS</ConsoleLabel>
     </template>
     <dl class="flex flex-col gap-4 font-mono">
       <div

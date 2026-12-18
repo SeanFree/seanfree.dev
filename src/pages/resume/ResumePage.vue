@@ -10,7 +10,7 @@ import ExperienceList from './components/ExperienceList.vue'
 <template>
   <div class="flex flex-col gap-4 py-4">
     <section class="flex flex-col items-start">
-      <SectionHeader as="h2" class="col-span-full" text="cv::HEADER" />
+      <SectionHeader as="h2" class="col-span-full" text="cv::INTRO" />
       <div
         class="flex w-full flex-col justify-between gap-2 pb-2 md:flex-row
           md:gap-4 md:pb-4"
@@ -56,9 +56,9 @@ import ExperienceList from './components/ExperienceList.vue'
             lg:col-span-12 lg:row-start-3"
         />
       </div>
-      <div class="col-span-12 flex flex-col gap-2 md:gap-4 lg:col-span-9">
-        <div class="flex flex-col gap-2">
-          <ConsoleLabel as="h3" variant="comment">SUMMARY</ConsoleLabel>
+      <div class="col-span-12 flex flex-col gap-2 py-2 md:gap-4 lg:col-span-9">
+        <div class="mb-2 flex flex-col gap-2 md:mb-4">
+          <SectionHeader as="h2" class="col-span-full" text="cv::SUMMARY" />
           <p class="text-contrast">
             Frontend focused fullstack engineer with 10 years of experience
             building web applications in Vue, React, and TypeScript.
@@ -73,9 +73,7 @@ import ExperienceList from './components/ExperienceList.vue'
           </p>
         </div>
         <div class="col-span-12 flex flex-col lg:col-span-9 lg:col-start-2">
-          <ConsoleLabel class="mb-2" as="h3" variant="comment">
-            EXPERIENCE
-          </ConsoleLabel>
+          <SectionHeader as="h2" class="col-span-full" text="cv::EXPERIENCE" />
           <ExperienceList />
         </div>
       </div>

@@ -22,7 +22,7 @@ const idItems = [
 <template>
   <Card as="section" variant="outline" color="secondary">
     <template #header>
-      <ConsoleLabel as="h4" variant="comment">SEAN_FREE</ConsoleLabel>
+      <ConsoleLabel as="h4" variant="comment">cv::SEAN_FREE</ConsoleLabel>
     </template>
 
     <div class="col-span-6 flex items-start gap-2 md:gap-4">

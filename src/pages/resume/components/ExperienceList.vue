@@ -103,16 +103,16 @@ const items: ExperienceItem[] = [
       v-for="(item, i) in items"
       :key="item.companyName"
       :item
-      :index="i"
+      :index="items.length - i"
     />
     <Card variant="marker" color="primary">
       <template #header>
-        <ConsoleLabel variant="comment">EDUCATION</ConsoleLabel>
+        <ConsoleLabel variant="comment">cv::EDUCATION</ConsoleLabel>
       </template>
       <p class="heading-sm text-2xl text-contrast">
-        ASSOCIATE OF APPLIED SCIENCE
+        cdASSOCIATE OF APPLIED SCIENCE
       </p>
-      <p>AIKEN TECHNICAL COLLEGE · 2014 - 2016</p>
+      <p>AIKEN TECHNICAL COLLEGE // 2014 - 2016</p>
     </Card>
   </div>
 </template>

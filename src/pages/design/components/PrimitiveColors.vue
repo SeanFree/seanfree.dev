@@ -25,11 +25,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
 
 <template>
   <section class="flex flex-col">
-    <SectionHeader as="h4" text="RAMPS" :divider="false">
-      <template #end>
-        <span class="font-mono whitespace-nowrap">P3 = OUTSIDE SRGB</span>
-      </template>
-    </SectionHeader>
+    <SectionHeader as="h4" text="RAMPS" />
 
     <div class="scroll-x focus-ring" role="region" aria-label="Color ramps">
       <table class="mb-8 w-full whitespace-nowrap">
