@@ -25,7 +25,7 @@ const idItems = [
       <ConsoleLabel as="h4" variant="comment">SEAN_FREE</ConsoleLabel>
     </template>
 
-    <div class="col-span-6 flex items-start justify-between gap-4 md:gap-8">
+    <div class="col-span-6 flex items-start gap-2 md:gap-4">
       <img
         src="/sean-free-photo.png"
         class="size-38 grayscale-100 md:size-38"
@@ -33,16 +33,16 @@ const idItems = [
       />
       <div class="flex flex-col gap-2">
         <ul
-          class="flex flex-col gap-2 font-mono text-sm text-contrast
-            md:text-base"
+          class="mb-2 flex flex-col gap-2 font-mono text-sm text-contrast
+            md:gap-3 md:text-base"
         >
           <li v-for="{ label, text } in idItems" :key="label">
             <span class="text-neutral-strong">{{ label }}</span>
             <ConsoleLabel>{{ text }}</ConsoleLabel>
           </li>
         </ul>
-        <p class="w-full font-wildcard text-4xl text-contrast">
-          {{ 'sean alexander free' }}
+        <p class="mb-0 w-full font-wildcard text-4xl text-contrast">
+          SEAN ALEXANDER FREE
         </p>
       </div>
     </div>
