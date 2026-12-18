@@ -27,7 +27,7 @@ const options: UiSelectOption<ThemeName>[] = [
 </script>
 
 <template>
-  <Popover>
+  <Popover :collision-padding="8">
     <template #trigger>
       <Button
         aria-label="Update theme"
