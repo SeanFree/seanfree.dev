@@ -51,11 +51,11 @@
   --color-primary-strongest: var(--color-acid-green-100);
 
   /* Secondary */
-  --color-secondary-softest: var(--color-ultra-violet-700);
-  --color-secondary-softer: var(--color-ultra-violet-600);
-  --color-secondary-soft: var(--color-ultra-violet-500);
-  --color-secondary: var(--color-ultra-violet-400);
-  --color-secondary-strong: var(--color-ultra-violet-300);
-  --color-secondary-stronger: var(--color-ultra-violet-200);
-  --color-secondary-strongest: var(--color-ultra-violet-100);
+  --color-secondary-softest: var(--color-ultra-violet-800);
+  --color-secondary-softer: var(--color-ultra-violet-700);
+  --color-secondary-soft: var(--color-ultra-violet-600);
+  --color-secondary: var(--color-ultra-violet-500);
+  --color-secondary-strong: var(--color-ultra-violet-400);
+  --color-secondary-stronger: var(--color-ultra-violet-300);
+  --color-secondary-strongest: var(--color-ultra-violet-200);
 }
