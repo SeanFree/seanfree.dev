@@ -6,7 +6,7 @@ import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 
 <template>
   <div class="flex flex-1/3 flex-col gap-4 bg-primary-strong p-4">
-    <ConsoleLabel as="h2" variant="comment" class="*:text-black">
+    <ConsoleLabel as="h2" variant="comment" class="*:text-ground">
       STATUS
     </ConsoleLabel>
     <p class="flex flex-col font-display text-4xl text-ground">
