@@ -7,17 +7,21 @@ import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 
 const { name: themeName, isDark } = useTheme()
 
-const paletteColors = [
+const primaryColors = [
   'bg-primary-softer',
   'bg-primary-soft',
   'bg-primary',
   'bg-primary-strong',
   'bg-primary-stronger',
+]
+const secondaryColors = [
   'bg-secondary-softer',
   'bg-secondary-soft',
   'bg-secondary',
   'bg-secondary-strong',
   'bg-secondary-stronger',
+]
+const neutralColors = [
   'bg-neutral-softest',
   'bg-neutral-softer',
   'bg-neutral-soft',
@@ -57,7 +61,7 @@ const specs = computed(() => [
     >
       <span
         class="inline-flex items-center justify-center gap-2 bg-ground p-2
-          font-mono text-primary-strong"
+          text-center font-mono text-primary-strong"
       >
         <IconDevelopment />
         WORK IN PROGRESS
@@ -79,18 +83,27 @@ const specs = computed(() => [
     </dl>
 
     <div class="flex flex-col items-center gap-2">
-      <div class="flex flex-wrap items-center" aria-hidden="true">
+      <div
+        class="flex flex-wrap items-center justify-center"
+        aria-hidden="true"
+      >
         <div
-          v-for="color in paletteColors"
-          :key="color"
-          class="size-4"
-          :class="color"
-        />
+          v-for="(colors, i) in [primaryColors, secondaryColors, neutralColors]"
+          :key="i"
+          class="flex"
+        >
+          <div
+            v-for="color in colors"
+            :key="color"
+            class="size-4"
+            :class="color"
+          />
+        </div>
       </div>
 
       <p
-        class="font-wildcard text-4xl tracking-wider whitespace-nowrap
-          text-contrast"
+        class="font-wildcard text-3xl tracking-wider whitespace-nowrap
+          text-contrast lg:text-4xl"
       >
         DS_CATALYST-ALPHA
       </p>
