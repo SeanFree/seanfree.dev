@@ -15,11 +15,6 @@ const getColors = () => {
   const primary = style.getPropertyValue('--color-primary')
   const secondary = style.getPropertyValue('--color-secondary')
 
-  console.log({
-    primary: [...new Color(primary).hsl.values()],
-    secondary: [...new Color(secondary).hsl.values()],
-  })
-
   return {
     primary: [...new Color(primary).hsl.values()],
     secondary: [...new Color(secondary).hsl.values()],
