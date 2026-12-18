@@ -34,9 +34,9 @@ const contactItems: ContactItem[] = [
 </script>
 
 <template>
-  <Card variant="outline" color="primary" :header-divider="false">
+  <Card variant="outline" color="primary">
     <template #header>
-      <ConsoleLabel index="CV" variant="comment">CONTACT</ConsoleLabel>
+      <ConsoleLabel variant="comment">CONTACT</ConsoleLabel>
     </template>
     <ul>
       <li

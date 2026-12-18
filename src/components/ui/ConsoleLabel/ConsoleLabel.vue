@@ -1,19 +1,29 @@
 <script setup lang="ts">
-const {
-  index = '',
-  as = 'span',
-  variant = 'path',
-} = defineProps<{
+import { computed } from 'vue'
+
+const { as = 'span', variant = 'prompt' } = defineProps<{
   as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'label' | 'div' | 'span'
-  index?: string
-  variant?: 'comment' | 'prompt'
+  variant?: 'comment' | 'prompt' | 'scope'
 }>()
+
+const separator = computed(() => {
+  switch (variant) {
+    case 'comment':
+      return '//'
+    case 'prompt':
+      return '>'
+    case 'scope':
+      return '::'
+    default:
+      return '>'
+  }
+})
 </script>
 
 <template>
   <component :is="as" class="font-mono whitespace-nowrap">
     <span class="text-neutral-strong">
-      {{ `${index}${variant === 'comment' ? ' // ' : '> '}` }}
+      {{ `${separator} ` }}
     </span>
     <span class="text-contrast">
       <slot />

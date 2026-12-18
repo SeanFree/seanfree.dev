@@ -5,17 +5,13 @@ import ShaderFigure from '@/components/ShaderFigure.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
 import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
 </script>
 
 <template>
   <div class="flex flex-col gap-4 py-4">
     <section class="flex flex-col items-start">
-      <SectionHeader
-        as="h2"
-        class="col-span-full"
-        index="0"
-        text="dev::IDENT"
-      />
+      <SectionHeader as="h2" class="col-span-full" text="dev::IDENT" />
       <div class="grid w-full grid-cols-12 justify-between">
         <h3
           class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
@@ -61,15 +57,17 @@ import StatusCard from './components/StatusCard.vue'
     </section>
     <section class="grid grid-cols-12 gap-4 lg:grid-rows-[auto_1fr_auto]">
       <SectionHeader
-        index="1"
         as="h2"
         class="col-span-12 lg:col-span-9 lg:row-start-1"
         text="dev::SAMPLES"
-      />
+      >
+        <template #end>
+          <Icon name="beacon" class="text-secondary-strong" />
+        </template>
+      </SectionHeader>
       <ShaderFigure
         class="col-span-12 min-h-96 md:col-span-6 lg:col-span-3 lg:row-span-2
           lg:row-start-2"
-        index="0"
         title="SIMPLEX"
         :tags="['webgl']"
       >
@@ -78,7 +76,6 @@ import StatusCard from './components/StatusCard.vue'
       <ShaderFigure
         class="col-span-12 min-h-96 md:col-span-6 lg:col-span-6 lg:row-span-2
           lg:row-start-2"
-        index="1"
         title="VORONOI"
         :tags="['webgl']"
       >
@@ -94,7 +91,7 @@ import StatusCard from './components/StatusCard.vue'
       />
     </section>
     <section class="flex gap-4">
-      <SectionHeader index="4" text="dev::FEATURED" as="h2" />
+      <SectionHeader text="dev::FEATURED" as="h2" />
     </section>
   </div>
 </template>

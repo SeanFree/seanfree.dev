@@ -7,13 +7,7 @@ import RoleCard from './RoleCard.vue'
 
 <template>
   <section>
-    <ConsoleLabel
-      class="mb-4"
-      as="h4"
-      index="C0"
-      :divider="false"
-      variant="comment"
-    >
+    <ConsoleLabel class="mb-4" as="h4" :divider="false" variant="comment">
       ROLES
     </ConsoleLabel>
 

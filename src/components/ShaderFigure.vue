@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import IconBeacon from '~icons/carbon/beacon'
-import { computed, type Slot } from 'vue'
+import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
+import Icon from './ui/Icon/Icon.vue'
+import { type Slot } from 'vue'
 
-const { index, title } = defineProps<{
-  index: number | `${number}`
+const { title } = defineProps<{
   title: string
   tags?: string[]
 }>()
@@ -11,8 +11,6 @@ const { index, title } = defineProps<{
 defineSlots<{
   default: Slot
 }>()
-
-const indexLabel = computed(() => `FIG.${String(index).padStart(2, '0')}`)
 </script>
 
 <template>
@@ -22,11 +20,8 @@ const indexLabel = computed(() => `FIG.${String(index).padStart(2, '0')}`)
       class="flex items-center gap-2 border-t border-t-secondary-strong p-2
         font-mono"
     >
-      <IconBeacon class="block size-5 text-secondary" />
-      <span class="font-mono text-sm whitespace-nowrap">
-        {{ indexLabel }} //
-        <span class="text-contrast">{{ title }}</span>
-      </span>
+      <Icon name="beacon" class="text-secondary-strong" />
+      <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
       <div
         v-if="tags?.length"
         class="flex w-full flex-wrap items-center justify-end"

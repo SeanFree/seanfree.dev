@@ -41,10 +41,9 @@ const groups = computed<UiSideNavGroup[]>(() =>
       class="flex flex-col gap-2"
     >
       <ConsoleLabel
-        v-if="group.label || group.index"
+        v-if="group.label"
         :id="`sidenav-${id}-${i}`"
         as="h3"
-        :index="group.index"
         variant="comment"
       >
         {{ group.label }}

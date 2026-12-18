@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import Link from '@/components/ui/Link/Link.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 </script>
 
 <template>
   <div class="flex flex-1/3 flex-col gap-4 bg-primary-strong p-4">
-    <h2 class="font-mono text-sm text-ground">02 // STATUS</h2>
+    <ConsoleLabel as="h2" variant="comment" class="*:text-black">
+      STATUS
+    </ConsoleLabel>
     <p class="flex flex-col font-display text-4xl text-ground">
       <span>OPEN</span>
       <span>TO</span>

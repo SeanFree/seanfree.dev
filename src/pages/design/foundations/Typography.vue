@@ -80,7 +80,7 @@ const headings: {
       <li>Mono for numbers, labels, and interactive elements</li>
       <li>Wildcard for decorative text elements</li>
     </ul>
-    <ConsoleLabel as="h4" index="T0" variant="comment">Families</ConsoleLabel>
+    <ConsoleLabel as="h4" variant="comment">Families</ConsoleLabel>
     <div class="scroll-x focus-ring" role="region" aria-label="Font families">
       <table class="w-full whitespace-nowrap">
         <thead>

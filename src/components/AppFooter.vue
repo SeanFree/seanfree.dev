@@ -36,7 +36,7 @@ const socialLinks = [
         border-t-primary-strong bg-neutral-softest p-2 md:p-4"
     >
       <span class="col-span-6 flex items-center gap-4 md:col-span-3">
-        <ConsoleLabel as="p" class="mb-0 text-sm" index="sys" variant="prompt">
+        <ConsoleLabel as="p" class="mb-0 text-sm" variant="prompt">
           v{{ pkg.version }}
         </ConsoleLabel>
         <p

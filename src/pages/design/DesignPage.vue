@@ -36,7 +36,7 @@ const sideNavItems: UiSideNavGroup[] = [
 <template>
   <div class="flex flex-col gap-8 py-4">
     <section class="flex flex-col items-start">
-      <SectionHeader as="h2" class="col-span-full" index="0" text="ds::DOCS" />
+      <SectionHeader as="h2" class="col-span-full" text="ds::DOCS" />
       <div class="grid w-full grid-cols-12 justify-between">
         <div
           class="col-span-full mb-2 flex flex-col sm:col-span-6 md:row-span-2"
@@ -120,7 +120,6 @@ const sideNavItems: UiSideNavGroup[] = [
       <SectionHeader
         as="h2"
         class="sr-only col-span-full"
-        index="1"
         text="DOCS"
         aria-hidden="true"
       />

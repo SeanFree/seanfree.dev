@@ -5,15 +5,15 @@ import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 
 const idItems = [
   {
-    index: 'ROLE',
+    label: 'ROLE',
     text: 'Senior SWE',
   },
   {
-    index: 'STACK',
+    label: 'STACK',
     text: 'Vue / TS',
   },
   {
-    index: 'EXP',
+    label: 'EXP',
     text: '10 years',
   },
 ]
@@ -22,9 +22,7 @@ const idItems = [
 <template>
   <Card as="section" variant="outline" color="secondary">
     <template #header>
-      <ConsoleLabel as="h4" index="ID" variant="comment">
-        SXF-{{ new Date().getFullYear() }}
-      </ConsoleLabel>
+      <ConsoleLabel as="h4" variant="comment">SEAN_FREE</ConsoleLabel>
     </template>
 
     <div class="col-span-6 flex items-start justify-between gap-4 md:gap-8">
@@ -33,18 +31,19 @@ const idItems = [
         class="size-38 grayscale-100 md:size-38"
         alt="Portrait of Sean Free"
       />
-      <div>
-        <p
-          class="w-full font-wildcard text-[3.5rem]/14 text-contrast
-            md:text-[3.25rem]"
+      <div class="flex flex-col gap-2">
+        <ul
+          class="flex flex-col gap-2 font-mono text-sm text-contrast
+            md:text-base"
         >
-          SEAN FREE
-        </p>
-        <ul class="font-sans text-sm text-contrast md:text-base">
-          <li v-for="{ index, text } in idItems" :key="index">
-            <ConsoleLabel :index>{{ text }}</ConsoleLabel>
+          <li v-for="{ label, text } in idItems" :key="label">
+            <span class="text-neutral-strong">{{ label }}</span>
+            <ConsoleLabel>{{ text }}</ConsoleLabel>
           </li>
         </ul>
+        <p class="w-full font-wildcard text-4xl text-contrast">
+          {{ 'sean alexander free' }}
+        </p>
       </div>
     </div>
     <template #footer>

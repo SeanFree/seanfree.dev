@@ -35,7 +35,6 @@ export interface UiSideNavItem {
 }
 
 export interface UiSideNavGroup {
-  index?: string
   label?: string
   items: UiSideNavItem[]
 }

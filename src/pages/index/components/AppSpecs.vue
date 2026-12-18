@@ -3,6 +3,7 @@ import IconDevelopment from '~icons/carbon/development'
 import pkg from '@root/package.json'
 import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
+import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 
 const { name: themeName, isDark } = useTheme()
 
@@ -49,10 +50,7 @@ const specs = computed(() => [
 
 <template>
   <div class="flex flex-col gap-4 border border-primary-strong p-4 text-sm">
-    <h3 class="font-mono">
-      03 //
-      <span class="text-contrast">SPEC [SEANFREE.DEV]</span>
-    </h3>
+    <ConsoleLabel as="h3" variant="comment">SPEC [SEANFREE.DEV]</ConsoleLabel>
 
     <div
       class="flex items-center justify-center p-4 hazard-tape-primary-strong"
