@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import type { UiColorRole } from '@/types'
-import { useTheme, type ThemeName } from '@/composables/useTheme'
-import { statusVars, themeVars } from '../utils'
+import { computed } from 'vue'
 import Color from 'colorjs.io'
+import { useTheme } from '@/composables/useTheme'
+import { statusVars, themeVars } from '../utils'
+import type { UiColorRole } from '@/types'
 
 const { roleName } = defineProps<{
   roleName: UiColorRole
@@ -15,9 +15,6 @@ const isStatusRole = computed(() => statusRoles.includes(roleName))
 
 const { name: themeName, isDark } = useTheme()
 
-const selectedTheme = ref<ThemeName>(themeName.value)
-const dark = ref(isDark.value)
-
 type Swatch = {
   rampLevel: number
   rawVar: string
@@ -26,10 +23,10 @@ type Swatch = {
 }
 
 const swatches = computed(() => {
-  const vars = isStatusRole.value ? statusVars : themeVars[selectedTheme.value]
+  const vars = isStatusRole.value ? statusVars : themeVars[themeName.value]
   const rootStyles = getComputedStyle(document.body)
 
-  return vars[dark.value ? 'dark' : 'light'].reduce(
+  return vars[isDark.value ? 'dark' : 'light'].reduce(
     (acc, { name, value }) => {
       if (name!.includes(roleName)) {
         const shadeLevel = name!.slice(name!.lastIndexOf('-') + 1)
