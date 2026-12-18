@@ -3,7 +3,7 @@ import fractoidLogo from '/fractoid-logo.png?url'
 import fractoidPreview from '/fractoid-preview.png?url'
 import classtabLogo from '/classtab-logo.png?url'
 import classtabDarkModePreview from '/classtab-dark-mode-preview.png?url'
-import Card from '@/components/ui/Card.vue'
+import Card from '@/components/ui/Card/Card.vue'
 
 interface ProjectItem {
   title: string
