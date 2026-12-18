@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
-import convert from 'color-convert'
 import { useWebWorker } from '@vueuse/core'
+import Color from 'colorjs.io'
 import ParticlesWorker from '@/animation/Particles.worker?worker'
 
 const particleCount = 750
@@ -12,11 +12,17 @@ const worker = useWebWorker(new ParticlesWorker())
 
 const getColors = () => {
   const style = getComputedStyle(document.body)
-  const primaryHex = style.getPropertyValue('--color-primary')
-  const secondaryHex = style.getPropertyValue('--color-secondary')
+  const primary = style.getPropertyValue('--color-primary')
+  const secondary = style.getPropertyValue('--color-secondary')
+
+  console.log({
+    primary: [...new Color(primary).hsl.values()],
+    secondary: [...new Color(secondary).hsl.values()],
+  })
+
   return {
-    primary: convert.hex.hsl(primaryHex.slice(1)),
-    secondary: convert.hex.hsl(secondaryHex.slice(1)),
+    primary: [...new Color(primary).hsl.values()],
+    secondary: [...new Color(secondary).hsl.values()],
   }
 }
 

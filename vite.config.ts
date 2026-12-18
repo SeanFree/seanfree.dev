@@ -13,6 +13,9 @@ export default defineConfig({
   define: {
     __BUILD_DATE__: JSON.stringify(new Date().toLocaleDateString()),
   },
+  optimizeDeps: {
+    include: ['simplex-noise'],
+  },
   plugins: [
     vue(),
     glsl(),
