@@ -38,7 +38,7 @@ const contactItems: ContactItem[] = [
     <template #header>
       <ConsoleLabel variant="comment">CONTACT</ConsoleLabel>
     </template>
-    <ul>
+    <ul class="flex flex-col gap-2">
       <li
         v-for="{ to, icon, label } in contactItems"
         :key="label"
