@@ -1,27 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description><dc:creator>RealFaviconGenerator</dc:creator><dc:source>https://realfavicongenerator.net</dc:source></rdf:Description></rdf:RDF></metadata><style>
-    #light-icon {
-      display: inline;
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <style>
+    path {
+      fill: var(--color-primary-strong, oklch(70.31% 0.182 116.8));
+      fill-rule: evenodd;
     }
-    #dark-icon {
-      display: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      #light-icon {
-        display: none;
-      }
-      #dark-icon {
-        display: inline;
-      }
-    }
-  </style><g id="light-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(2,0,0,2,0,0)"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
-    fill-rule: evenodd;
-    clip-rule: evenodd;
-    stroke-linejoin: round;
-    stroke-miterlimit: 2;
-  " viewBox="0 0 500 500" fill="oklch(70.31% 0.182 116.8)" width="500" height="500"><path d="M33.5 33.5 90 63.633 146.5 33.5v18.833L90 82.467l-42.375-22.6v15.066l35.313 18.834V146.5L33.5 120.133V101.3l35.313 18.833v-15.066L33.5 86.233z" transform="translate(-148.23 -148.23)scale(4.42479)"></path><path d="M97.063 146.5V93.767l35.312-18.834v18.834l-21.187 11.3v33.9z" transform="translate(-148.23 -148.23)scale(4.42479)"></path></svg></g></g></svg></g><g id="dark-icon"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000"><g><g transform="matrix(2,0,0,2,0,0)"><svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="
-    fill-rule: evenodd;
-    clip-rule: evenodd;
-    stroke-linejoin: round;
-    stroke-miterlimit: 2;
-  " viewBox="0 0 500 500" fill="oklch(80.6% 0.208 116.1)" width="500" height="500"><path d="M33.5 33.5 90 63.633 146.5 33.5v18.833L90 82.467l-42.375-22.6v15.066l35.313 18.834V146.5L33.5 120.133V101.3l35.313 18.833v-15.066L33.5 86.233z" transform="translate(-148.23 -148.23)scale(4.42479)"></path><path d="M97.063 146.5V93.767l35.312-18.834v18.834l-21.187 11.3v33.9z" transform="translate(-148.23 -148.23)scale(4.42479)"></path></svg></g></g></svg></g></svg>
+  </style>
+  <path d="M33.5 33.5 90 63.633 146.5 33.5v18.833L90 82.467l-42.375-22.6v15.066l35.313 18.834V146.5L33.5 120.133V101.3l35.313 18.833v-15.066L33.5 86.233z" transform="translate(-148.23 -148.23)scale(4.42479)"/>
+  <path d="M97.063 146.5V93.767l35.312-18.834v18.834l-21.187 11.3v33.9z" transform="translate(-148.23 -148.23)scale(4.42479)"/>
+</svg>

@@ -17,6 +17,26 @@ const MODE_KEY = 'seanfree.dev:mode' as const
 const defaultTheme: ThemeName = 'acid'
 const defaultMode: ThemeMode = 'auto'
 
+let faviconTemplate: string | undefined
+
+const syncFavicon = async () => {
+  const link = document.querySelector<HTMLLinkElement>('#favicon-link')
+  if (!link) return
+
+  const color = getComputedStyle(document.documentElement)
+    .getPropertyValue('--color-primary-strong')
+    .trim()
+
+  if (!color) return
+
+  faviconTemplate ??= await fetch('/favicon.svg').then((res) => res.text())
+  const svg = faviconTemplate!.replace(
+    '<style>',
+    `<style>:root { --color-primary-strong: ${color}; }`,
+  )
+  link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
 const isThemeName = (value: unknown): value is ThemeName =>
   themes.includes(value as ThemeName)
 const isThemeMode = (value: unknown): value is ThemeMode =>
@@ -49,6 +69,7 @@ export const useTheme = createSharedComposable(() => {
   watchEffect(() => {
     document.documentElement.dataset.theme = theme.value
     document.body.dispatchEvent(new Event('theme-change'))
+    syncFavicon()
   })
 
   return {
