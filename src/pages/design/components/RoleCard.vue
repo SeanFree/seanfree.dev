@@ -59,7 +59,7 @@ const baseLightness = computed(() => getLightness(swatches.value.base!.oklch)!)
 <template>
   <div class="flex flex-col items-stretch gap-1">
     <div
-      class="flex flex-col gap-12 p-2"
+      class="flex flex-col gap-12 overflow-hidden p-2"
       :style="{
         backgroundColor: swatches.base!.oklch,
       }"

@@ -9,7 +9,7 @@ import SectionHeader from '@/components/SectionHeader.vue'
   <section>
     <SectionHeader as="h2" class="col-span-full" text="color::ROLES" />
 
-    <div class="grid grid-cols-12 grid-rows-2 gap-4">
+    <div class="grid grid-cols-12 grid-rows-2 gap-2 lg:gap-4">
       <RoleCard
         class="col-span-12 md:col-span-6 lg:col-span-4"
         role-name="primary"
@@ -23,19 +23,19 @@ import SectionHeader from '@/components/SectionHeader.vue'
         role-name="neutral"
       />
       <RoleCard
-        class="col-span-12 md:col-span-6 lg:col-span-3"
+        class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3"
         role-name="danger"
       />
       <RoleCard
-        class="col-span-12 md:col-span-6 lg:col-span-3"
+        class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3"
         role-name="warning"
       />
       <RoleCard
-        class="col-span-12 md:col-span-6 lg:col-span-3"
+        class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3"
         role-name="success"
       />
       <RoleCard
-        class="col-span-12 md:col-span-6 lg:col-span-3"
+        class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3"
         role-name="info"
       />
     </div>
