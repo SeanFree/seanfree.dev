@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import Color from 'colorjs.io'
 import { rampVars } from '../utils'
 import type { UiRampName } from '@/types'
 
@@ -28,12 +27,6 @@ const hueRange = computed(() => {
 const peakContrast = computed(() =>
   Math.max(...vars.value.map(({ value }) => Number(toComponents(value)[1]))),
 )
-
-const isP3 = (value: string) => {
-  const color = new Color(value)
-
-  return !color.inGamut('srgb') && color.inGamut('p3')
-}
 </script>
 
 <template>
@@ -59,7 +52,6 @@ const isP3 = (value: string) => {
       }"
     >
       <span class="sr-only">{{ name }}</span>
-      <span v-if="isP3(value)" class="text-xs">P3</span>
     </td>
   </tr>
 </template>
