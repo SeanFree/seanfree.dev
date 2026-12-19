@@ -1,9 +1,9 @@
-import { tv } from 'tailwind-variants'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 export const popoverStyles = tv({
   slots: {
     content: [
-      'relative z-50 p-4',
+      'relative z-50',
       'text-base text-neutral-strongest',
       'border-2 border-neutral-soft bg-neutral-softer',
       'data-[side=top]:[--slide-y:0.25rem]',
@@ -16,4 +16,14 @@ export const popoverStyles = tv({
     close: 'absolute top-2 right-2',
     arrow: 'fill-neutral-soft stroke-neutral-soft',
   },
+  variants: {
+    padded: {
+      true: { content: 'p-2 md:p-4' },
+    },
+  },
+  defaultVariants: {
+    padded: true,
+  },
 })
+
+export type PopoverVariantProps = VariantProps<typeof popoverStyles>

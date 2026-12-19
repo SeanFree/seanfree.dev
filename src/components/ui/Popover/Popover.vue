@@ -7,7 +7,8 @@ import {
   PopoverRoot,
   PopoverTrigger,
 } from 'reka-ui'
-import { popoverStyles } from './popover.styles'
+import { computed } from 'vue'
+import { popoverStyles, type PopoverVariantProps } from './popover.styles'
 import Button from '../Button/Button.vue'
 import type { PopoverContentProps } from 'reka-ui'
 import type { Slot } from 'vue'
@@ -18,6 +19,7 @@ const {
   arrow = false,
   collisionPadding = 0,
   name,
+  padded = true,
   reference,
   showCloseButton = false,
   side = 'bottom',
@@ -29,6 +31,7 @@ const {
   collisionPadding?: number
   glass?: boolean
   name?: string
+  padded?: PopoverVariantProps['padded']
   reference?: PopoverContentProps['reference'] | null
   showCloseButton?: boolean
   side?: PopoverContentProps['side']
@@ -42,7 +45,7 @@ defineSlots<{
   trigger?: Slot
 }>()
 
-const styles = popoverStyles()
+const styles = computed(() => popoverStyles({ padded }))
 
 const keepOpen = (event: Event) => {
   const target = event.target as Element
