@@ -56,8 +56,10 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 
 <template>
   <div class="border-2 border-secondary-strong">
-    <div class="relative size-56 overflow-hidden bg-ground" aria-hidden="true">
-      <div class="absolute inset-0 checkerboard" />
+    <div
+      class="relative size-56 overflow-hidden checkerboard"
+      aria-hidden="true"
+    >
       <div
         v-for="(cube, i) in cubes"
         :key="i"

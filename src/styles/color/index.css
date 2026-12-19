@@ -78,22 +78,20 @@
 @utility checkerboard {
   --checker-size: 8px;
 
-  background-color: var(--color-neutral-softer);
-  mask-image:
-    linear-gradient(90deg, #000 50%, transparent 0),
-    linear-gradient(#000 50%, transparent 0);
-  mask-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
-  mask-composite: exclude;
+  background-image: repeating-conic-gradient(
+    var(--color-neutral-softer) 0 25%,
+    transparent 0 50%
+  );
+  background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
 }
 
 @utility checkerboard-* {
   --checker-size: 8px;
   --checker-color: --value(--color-*, [color]);
 
-  background-color: var(--checker-color);
-  mask-image:
-    linear-gradient(90deg, #000 50%, transparent 0),
-    linear-gradient(#000 50%, transparent 0);
-  mask-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
-  mask-composite: exclude;
+  background-image: repeating-conic-gradient(
+    var(--checker-color) 0 25%,
+    transparent 0 50%
+  );
+  background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
 }
