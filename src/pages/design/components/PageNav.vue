@@ -6,9 +6,8 @@ import Link from '@/components/ui/Link/Link.vue'
 import Collapsible from '@/components/ui/Collapsible/Collapsible.vue'
 import Popover from '@/components/ui/Popover/Popover.vue'
 import Button from '@/components/ui/Button/Button.vue'
-
-import type { LinkVariantProps } from '@/components/ui/Link/link.styles.ts'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import type { LinkVariantProps } from '@/components/ui/Link/link.styles.ts'
 
 export interface PageNavItem {
   label: string
