@@ -20,7 +20,7 @@ defineSlots<{
       class="flex items-center gap-2 border-t border-t-secondary-strong p-2
         font-mono"
     >
-      <Icon name="beacon" class="text-secondary-strong" />
+      <Icon name="asterisk" class="text-primary-strong" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
       <div
         v-if="tags?.length"
