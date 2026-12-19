@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/SectionHeader.vue'
-import SideNav from '@/components/ui/SideNav/SideNav.vue'
-import IconDevelopment from '~icons/carbon/development'
-import IconFigma from '~icons/carbon/logo-figma'
-import IconNpm from '~icons/carbon/logo-npm'
+import SideNav, { type SideNavGroup } from './components/SideNav.vue'
 import { useRoute } from 'vue-router'
-import type { UiSideNavGroup } from '@/types'
+import Icon from '@/components/ui/Icon/Icon.vue'
 
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'
 
 const route = useRoute()
 
-const sideNavItems: UiSideNavGroup[] = [
+const sideNavItems: SideNavGroup[] = [
   {
     label: 'FOUNDATIONS',
     items: [
@@ -69,7 +66,7 @@ const sideNavItems: UiSideNavGroup[] = [
                 px-1 py-2 font-mono text-xs whitespace-nowrap
                 text-primary-strong md:gap-2 md:p-2"
             >
-              <IconDevelopment />
+              <Icon name="terminalRectangle" size="lg" />
               WORK IN PROGRESS
             </span>
           </div>
@@ -93,19 +90,19 @@ const sideNavItems: UiSideNavGroup[] = [
             COMING SOON:
           </h4>
           <p
-            class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
-              border-secondary-strong px-3 py-2 font-mono text-xs font-bold
-              whitespace-nowrap"
+            class="mb-0 inline-flex cursor-help items-center gap-2 border-2
+              border-dashed border-secondary-strong px-3 py-2 font-mono text-xs
+              font-bold whitespace-nowrap"
           >
-            <IconFigma />
+            <Icon name="figma" />
             FIGMA UI KIT
           </p>
           <p
-            class="mb-0 inline-flex items-center gap-2 border-2 border-dashed
-              border-secondary-strong px-3 py-2 font-mono text-xs font-bold
-              whitespace-nowrap"
+            class="mb-0 inline-flex cursor-help items-center gap-2 border-2
+              border-dashed border-secondary-strong px-3 py-2 font-mono text-xs
+              font-bold whitespace-nowrap"
           >
-            <IconNpm />
+            <Icon name="npm" />
             NPM PACKAGE(S)
           </p>
         </div>

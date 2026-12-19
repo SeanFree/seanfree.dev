@@ -5,7 +5,7 @@ export const popoverStyles = tv({
     content: [
       'relative z-50 p-4',
       'text-base text-neutral-strongest',
-      'border border-neutral bg-neutral-softer',
+      'border-2 border-neutral-soft bg-neutral-softer',
       'data-[side=top]:[--slide-y:0.25rem]',
       'data-[side=right]:[--slide-x:-0.25rem]',
       'data-[side=bottom]:[--slide-y:-0.25rem]',

@@ -1,6 +1,5 @@
 import { tv } from 'tailwind-variants'
 import type { VariantProps } from 'tailwind-variants'
-import { computed, toValue, type MaybeRefOrGetter } from 'vue'
 
 export const selectStyles = tv({
   slots: {
@@ -45,17 +44,15 @@ export const selectStyles = tv({
       info: '[--select-accent:var(--color-info-strong)]',
     },
     size: {
-      sm: '',
-      md: '',
-      lg: '',
+      sm: 'text-xs md:text-sm',
+      md: 'text-sm md:text-base',
+      lg: 'text-base md:text-lg',
     },
   },
   defaultVariants: {
     color: 'primary',
+    size: 'md',
   },
 })
 
 export type SelectVariantProps = VariantProps<typeof selectStyles>
-
-export const useSelectStyles = (props: MaybeRefOrGetter<SelectVariantProps>) =>
-  computed(() => selectStyles(toValue(props)))

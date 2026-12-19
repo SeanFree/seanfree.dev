@@ -63,7 +63,7 @@ import Icon from '@/components/ui/Icon/Icon.vue'
         text="dev::SAMPLES"
       >
         <template #end>
-          <Icon name="asterisk" class="text-primary-strong" />
+          <Icon name="star" class="text-primary-strong" />
         </template>
       </SectionHeader>
       <ShaderFigure

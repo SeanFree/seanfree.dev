@@ -16,14 +16,14 @@ const figureLayout = [
 ]
 
 const listItemStyle =
-  'flex justify-between border-b border-dashed border-primary-strong py-2 md:pb-4'
+  'flex justify-between border-b-2 border-dashed border-primary-strong py-2 md:pb-4'
 
 const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 </script>
 
 <template>
   <article
-    class="relative flex flex-col gap-2 overflow-hidden border
+    class="relative flex flex-col gap-2 overflow-hidden border-2
       border-primary-strong bg-neutral-softer p-2 md:gap-4 md:p-4 lg:flex-row"
     :class="[
       'after:absolute after:right-0 after:bottom-0 after:size-14',
@@ -72,7 +72,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
             <span
               v-for="tag in project.tags"
               :key="tag"
-              class="border border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
             >
               {{ tag }}
             </span>
@@ -127,7 +127,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 
     <Icon
       class="absolute right-2 bottom-2 z-10 size-4 text-primary-softest"
-      name="asterisk"
+      name="star"
     />
   </article>
 </template>

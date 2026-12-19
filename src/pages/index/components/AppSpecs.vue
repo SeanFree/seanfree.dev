@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import IconDevelopment from '~icons/carbon/development'
 import pkg from '@root/package.json'
 import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
 import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 import Card from '@/components/ui/Card/Card.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
 
 const { name: themeName, isDark } = useTheme()
 
@@ -66,7 +66,7 @@ const specs = computed(() => [
         class="inline-flex items-center justify-center gap-2 bg-ground p-2
           text-center font-mono text-primary-strong"
       >
-        <IconDevelopment />
+        <Icon name="terminalRectangle" size="lg" />
         WORK IN PROGRESS
       </span>
     </div>
@@ -75,10 +75,10 @@ const specs = computed(() => [
       <div
         v-for="{ label, description, style } in specs"
         :key="label"
-        class="flex items-center justify-between border-b border-dashed
+        class="flex items-center justify-between border-b-2 border-dashed
           border-primary-strong py-2"
       >
-        <dt>{{ label }}</dt>
+        <dt class="font-bold">{{ label }}</dt>
         <dd class="font-sans text-contrast" :class="style">
           {{ description }}
         </dd>

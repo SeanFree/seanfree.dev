@@ -30,7 +30,7 @@ defineProps<{
     <li
       v-for="project in projects"
       :key="project.title"
-      class="border-b border-b-secondary-strong pb-4"
+      class="border-b-2 border-b-secondary-strong pb-4"
     >
       <article class="flex flex-col gap-2">
         <h3
@@ -66,7 +66,7 @@ defineProps<{
             <li
               v-for="tag in project.tags"
               :key="tag"
-              class="border border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
             >
               {{ tag }}
             </li>

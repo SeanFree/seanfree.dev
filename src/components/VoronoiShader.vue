@@ -9,7 +9,7 @@ import { readThemeColor } from '@/animation/utils.ts'
 const colorLines = ref<[number, number, number]>()
 
 const updateColor = () => {
-  colorLines.value = readThemeColor('--color-secondary-soft')
+  colorLines.value = readThemeColor('--color-secondary-strong')
 }
 
 updateColor()

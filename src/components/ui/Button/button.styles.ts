@@ -3,7 +3,7 @@ import { tv, type VariantProps } from 'tailwind-variants'
 export const buttonStyles = tv({
   base: [
     'flex items-center justify-center',
-    'bg-transparent font-mono font-semibold text-neutral-stronger',
+    'bg-transparent font-mono font-bold text-neutral-stronger',
     'uppercase focus-ring',
   ],
   variants: {
@@ -50,6 +50,7 @@ export const buttonStyles = tv({
     variant: 'solid',
     color: 'primary',
     size: 'md',
+    rounded: false,
   },
 })
 

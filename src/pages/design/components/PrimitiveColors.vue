@@ -30,7 +30,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
     <div class="scroll-x focus-ring" role="region" aria-label="Color ramps">
       <table class="mb-8 w-full whitespace-nowrap">
         <thead>
-          <tr class="border-b border-b-neutral-soft">
+          <tr class="border-b-2 border-b-neutral-soft">
             <th
               v-for="heading in headings"
               :key="heading"
@@ -52,8 +52,8 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
             <th
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"
-              class="bg-neutral-softer p-2 text-left font-mono text-xs
-                text-contrast"
+              class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
+                text-left font-mono text-xs text-contrast"
             >
               // CHROMATIC
             </th>
@@ -70,8 +70,8 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
             <th
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"
-              class="bg-neutral-softer p-2 text-left font-mono text-xs
-                text-contrast"
+              class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
+                text-left font-mono text-xs text-contrast"
             >
               // NEUTRAL
             </th>

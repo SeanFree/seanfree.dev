@@ -21,7 +21,7 @@ const separator = computed(() => {
 </script>
 
 <template>
-  <component :is="as" class="font-mono whitespace-nowrap">
+  <component :is="as" class="font-mono font-bold whitespace-nowrap">
     <span class="text-neutral-strong">
       {{ `${separator} ` }}
     </span>

@@ -1,7 +1,5 @@
 <script setup lang="ts" generic="T extends string | number | null">
 import { computed } from 'vue'
-import IconChevronDown from '~icons/carbon/chevron-down'
-import IconCheckmark from '~icons/carbon/checkmark'
 import {
   SelectContent,
   SelectItem,
@@ -13,17 +11,23 @@ import {
   SelectValue,
   SelectViewport,
 } from 'reka-ui'
-import { useSelectStyles, type SelectVariantProps } from './select.styles'
-import type { UiSelectOption } from '@/types/ui.ts'
+import { selectStyles, type SelectVariantProps } from './select.styles'
+import Icon from '../Icon/Icon.vue'
+
+export interface SelectOption<T = string> {
+  label: string
+  value: T
+  className?: string
+}
 
 const {
-  color = 'secondary',
+  color = selectStyles.defaultVariants.color,
   options,
   placeholder = '',
-  size = 'md',
+  size = selectStyles.defaultVariants.size,
 } = defineProps<{
   color?: SelectVariantProps['color']
-  options: T[] | UiSelectOption<T>[]
+  options: T[] | SelectOption<T>[]
   placeholder?: string
   size?: SelectVariantProps['size']
 }>()
@@ -32,7 +36,7 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const styles = useSelectStyles(() => ({ color, size }))
+const styles = computed(() => selectStyles({ color, size }))
 
 const items = computed(() =>
   options.map((option) =>
@@ -47,7 +51,7 @@ const items = computed(() =>
   <SelectRoot v-model="model">
     <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
       <SelectValue :class="styles.value()" :placeholder />
-      <IconChevronDown :class="styles.icon()" />
+      <Icon name="caretDown" :class="styles.icon()" />
     </SelectTrigger>
 
     <SelectPortal>
@@ -68,7 +72,7 @@ const items = computed(() =>
             </SelectItemText>
 
             <SelectItemIndicator :class="styles.itemIndicator()">
-              <IconCheckmark />
+              <Icon name="check" />
             </SelectItemIndicator>
           </SelectItem>
         </SelectViewport>

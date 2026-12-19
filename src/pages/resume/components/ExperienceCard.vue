@@ -26,7 +26,9 @@ defineProps<{
           <span class="text-primary-stronger">
             EXP-{{ String(index).padStart(2, '0') }}
           </span>
-          <span>{{ item.dateStart }} - {{ item.dateEnd }}</span>
+          <span class="font-bold">
+            {{ item.dateStart }} - {{ item.dateEnd }}
+          </span>
         </span>
         <span>
           <span class="text-contrast">{{ item.position }}</span>

@@ -13,7 +13,7 @@ uniform vec3 uColorLines;
 out vec4 fragColor;
 
 const float cellSize = 128.0f;
-const float lineWidth = 2.0f; // px
+const float lineWidth = 3.0f; // px
 
 void main() {
   vec2 p = gl_FragCoord.xy / cellSize;

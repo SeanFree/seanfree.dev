@@ -14,7 +14,7 @@ export const cardStyles = tv({
       },
       outline: {
         base: [
-          'border border-(--card-accent) bg-neutral-softer',
+          'border-2 border-(--card-accent) bg-neutral-softer',
           '[--card-accent:var(--card-strong)]',
         ],
       },
@@ -78,10 +78,10 @@ export const cardStyles = tv({
       },
     },
     withHeaderDivider: {
-      true: { header: 'border-b border-(--card-accent)' },
+      true: { header: 'border-b-2 border-(--card-accent)' },
     },
     withFooterDivider: {
-      true: { footer: 'border-t border-(--card-accent)' },
+      true: { footer: 'border-t-2 border-(--card-accent)' },
     },
   },
   defaultVariants: {

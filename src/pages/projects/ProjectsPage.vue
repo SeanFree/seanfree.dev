@@ -115,7 +115,7 @@ const projects: ProjectItem[] = [
     <section class="flex flex-col gap-2 md:gap-4">
       <SectionHeader as="h2" text="prj::FEATURED">
         <template #end>
-          <Icon name="asterisk" class="text-primary-strong" />
+          <Icon name="star" class="text-primary-strong" />
         </template>
       </SectionHeader>
       <FeaturedProject :project="featuredProject" />

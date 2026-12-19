@@ -5,14 +5,14 @@ import type { IconName } from '../Icon/icons'
 import { buttonStyles, type ButtonVariantProps } from './button.styles'
 
 const {
-  variant = 'solid',
-  color = 'primary',
-  rounded = false,
+  variant = buttonStyles.defaultVariants.variant,
+  color = buttonStyles.defaultVariants.color,
+  rounded = buttonStyles.defaultVariants.rounded,
   startIcon,
   endIcon,
   href,
   type = 'button',
-  size = 'md',
+  size = buttonStyles.defaultVariants.size,
 } = defineProps<{
   variant?: ButtonVariantProps['variant']
   color?: ButtonVariantProps['color']

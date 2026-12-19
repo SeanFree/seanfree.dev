@@ -65,7 +65,7 @@ const skillItems: SkillItem[] = [
           <span
             v-for="value in values"
             :key="value"
-            class="border border-neutral bg-neutral-softer px-2 py-1 text-xs
+            class="border-2 border-neutral bg-neutral-softer px-2 py-1 text-xs
               text-contrast md:text-sm"
           >
             {{ value }}

@@ -1,5 +1,3 @@
-import type { RouterLinkProps } from 'vue-router'
-
 export type UiColorRole =
   | 'primary'
   | 'secondary'
@@ -22,22 +20,6 @@ export type UiRampName =
   | 'electric-blue'
   | 'ion-indigo'
   | 'ultra-violet'
-
-export interface UiSelectOption<T = string> {
-  label: string
-  value: T
-  className?: string
-}
-
-export interface UiSideNavItem {
-  label: string
-  to: RouterLinkProps['to']
-}
-
-export interface UiSideNavGroup {
-  label?: string
-  items: UiSideNavItem[]
-}
 
 export type Numberish = number | `${number}`
 export type Booleanish = boolean | `${true | false}`

@@ -14,13 +14,15 @@ defineSlots<{
 </script>
 
 <template>
-  <figure class="relative flex h-full flex-col border border-secondary-strong">
+  <figure
+    class="relative flex h-full flex-col border-2 border-secondary-strong"
+  >
     <slot />
     <figcaption
-      class="flex items-center gap-2 border-t border-t-secondary-strong p-2
+      class="flex items-center gap-2 border-t-2 border-t-secondary-strong p-2
         font-mono"
     >
-      <Icon name="asterisk" class="text-primary-strong" />
+      <Icon name="star" class="text-primary-strong" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
       <div
         v-if="tags?.length"

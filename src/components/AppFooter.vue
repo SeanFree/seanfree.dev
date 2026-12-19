@@ -11,7 +11,6 @@ type SocialLink = {
   name: string
   to: string
   icon: IconName
-  style?: string
 }
 
 const socialLinks: SocialLink[] = [
@@ -19,7 +18,6 @@ const socialLinks: SocialLink[] = [
     name: 'GitHub',
     to: 'https://github.com/seanfree',
     icon: 'github',
-    style: 'rounded-full',
   },
   {
     name: 'LinkedIn',
@@ -30,7 +28,6 @@ const socialLinks: SocialLink[] = [
     name: 'CodePen',
     to: 'https://codepen.io/seanfree',
     icon: 'codepen',
-    style: 'rounded-full',
   },
 ]
 </script>
@@ -59,22 +56,17 @@ const socialLinks: SocialLink[] = [
 
       <ul
         class="col-span-6 flex items-center justify-end gap-4 md:col-span-6
-          md:justify-center"
+          md:justify-center md:gap-6"
       >
-        <li
-          v-for="{ name, to, icon, style } in socialLinks"
-          :key="name"
-          class="flex"
-        >
+        <li v-for="{ name, to, icon } in socialLinks" :key="name" class="flex">
           <a
             :href="to"
             :aria-label="name"
             rel="noopener noreferrer"
             target="_blank"
-            :class="style"
-            class="focus-ring"
+            class="p-1 focus-ring"
           >
-            <Icon :name="icon" class="size-8 text-primary-strong" />
+            <Icon :name="icon" class="text-primary-strong" size="lg" />
           </a>
         </li>
       </ul>

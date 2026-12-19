@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { useTheme, type ThemeName } from '@/composables/useTheme'
 import Popover from './ui/Popover/Popover.vue'
-import Select from './ui/Select/Select.vue'
+import Select, { type SelectOption } from './ui/Select/Select.vue'
 import Button from './ui/Button/Button.vue'
-import type { UiSelectOption } from '@/types/ui.ts'
 
 const { setTheme, mode, name, setMode } = useTheme()
 
-const options: UiSelectOption<ThemeName>[] = [
+const options: SelectOption<ThemeName>[] = [
   {
     value: 'acid',
     label: 'ACID',

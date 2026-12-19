@@ -48,7 +48,7 @@ const contactItems: ContactItem[] = [
       <li
         v-for="{ to, icon, label, target } in contactItems"
         :key="label"
-        class="border-b border-dashed border-b-neutral-strong py-1"
+        class="border-b-2 border-dashed border-b-neutral-strong py-1"
       >
         <Link
           as="a"

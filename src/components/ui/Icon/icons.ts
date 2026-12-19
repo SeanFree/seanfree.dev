@@ -1,136 +1,105 @@
-import CodepenLogo from '@/assets/icons/codepen-logo.svg'
 import KoFiSymbol from '~icons/app/kofi_symbol'
 import ClasstabLogo from '@/assets/icons/classtab-logo.svg'
 import FractoidLogo from '@/assets/icons/fractoid-logo.svg'
+import LinkedinLogo from '@/assets/icons/linkedin-logo.svg'
+import NpmLogo from '@/assets/icons/npm-logo.svg'
 import SeanFreeLogo from '@/assets/icons/seanfree-logo.svg'
 import TabberLogo from '@/assets/icons/tabber-logo.svg'
-import CarbonArrowsHorizontal from '~icons/carbon/arrows-horizontal'
-import CarbonAsleep from '~icons/carbon/asleep'
-import CarbonAsterisk from '~icons/carbon/asterisk'
-import CarbonArrowUpRight from '~icons/carbon/arrow-up-right'
-import CarbonAwake from '~icons/carbon/awake'
-import CarbonBeacon from '~icons/carbon/beacon'
-import CarbonCenterToFit from '~icons/carbon/center-to-fit'
-import CarbonCheckmark from '~icons/carbon/checkmark'
-import CarbonCheckmarkOutline from '~icons/carbon/checkmark-outline'
-import CarbonChevronDown from '~icons/carbon/chevron-down'
-import CarbonChevronLeft from '~icons/carbon/chevron-left'
-import CarbonChevronRight from '~icons/carbon/chevron-right'
-import CarbonChevronUp from '~icons/carbon/chevron-up'
-import CarbonCircleDash from '~icons/carbon/circle-dash'
-import CarbonClose from '~icons/carbon/close'
-import CarbonColorPalette from '~icons/carbon/color-palette'
-import CarbonContrast from '~icons/carbon/contrast'
-import CarbonCopy from '~icons/carbon/copy'
-import CarbonDocumentAudio from '~icons/carbon/document-audio'
-import CarbonDownload from '~icons/carbon/download'
-import CarbonEqualizer from '~icons/carbon/equalizer'
-import CarbonHelp from '~icons/carbon/help'
-import CarbonInformation from '~icons/carbon/information'
-import CarbonKeyboard from '~icons/carbon/keyboard'
-import CarbonLaunch from '~icons/carbon/launch'
-import CarbonLogoGithub from '~icons/carbon/logo-github'
-import CarbonLogoinkedin from '~icons/carbon/logo-linkedin'
-import CarbonEmailUser from '~icons/carbon/email-user'
-import CarbonMaximize from '~icons/carbon/maximize'
-import CarbonMeter from '~icons/carbon/meter'
-import CarbonMicrophone from '~icons/carbon/microphone'
-import CarbonMinimize from '~icons/carbon/minimize'
-import CarbonMisuseOutline from '~icons/carbon/misuse-outline'
-import CarbonNoImage from '~icons/carbon/no-image'
-import CarbonOverflowMenuVertical from '~icons/carbon/overflow-menu-vertical'
-import CarbonPauseFilled from '~icons/carbon/pause-filled'
-import CarbonPlayFilledAlt from '~icons/carbon/play-filled-alt'
-import CarbonPlaylist from '~icons/carbon/playlist'
-import CarbonRecording from '~icons/carbon/recording'
-import CarbonRepeat from '~icons/carbon/repeat'
-import CarbonRepeatOne from '~icons/carbon/repeat-one'
-import CarbonReset from '~icons/carbon/reset'
-import CarbonSave from '~icons/carbon/save'
-import CarbonSearch from '~icons/carbon/search'
-import CarbonSettingsAdjust from '~icons/carbon/settings-adjust'
-import CarbonShare from '~icons/carbon/share'
-import CarbonShuffle from '~icons/carbon/shuffle'
-import CarbonSkipBackFilled from '~icons/carbon/skip-back-filled'
-import CarbonSkipForwardFilled from '~icons/carbon/skip-forward-filled'
-import CarbonTrashCan from '~icons/carbon/trash-can'
-import CarbonUpload from '~icons/carbon/upload'
-import CarbonVideo from '~icons/carbon/video'
-import CarbonView from '~icons/carbon/view'
-import CarbonViewOff from '~icons/carbon/view-off'
-import CarbonVolumeDown from '~icons/carbon/volume-down'
-import CarbonVolumeMute from '~icons/carbon/volume-mute'
-import CarbonVolumeUp from '~icons/carbon/volume-up'
-import CarbonWarningAlt from '~icons/carbon/warning-alt'
-import CarbonWaveform from '~icons/carbon/waveform'
+import TdActivity from '~icons/tdesign/activity'
+import TdArrowRightUp from '~icons/tdesign/arrow-right-up'
+import TdCamera from '~icons/tdesign/camera'
+import TdControlPlatform from '~icons/tdesign/control-platform'
+import TdBrowse from '~icons/tdesign/browse'
+import TdBrowseOff from '~icons/tdesign/browse-off'
+import TdCheck from '~icons/tdesign/check'
+import TdCheckCircle from '~icons/tdesign/check-circle'
+import TdChevronDown from '~icons/tdesign/chevron-down'
+import TdChevronLeft from '~icons/tdesign/chevron-left'
+import TdChevronRight from '~icons/tdesign/chevron-right'
+import TdChevronUp from '~icons/tdesign/chevron-up'
+import TdClose from '~icons/tdesign/close'
+import TdContrast from '~icons/tdesign/contrast'
+import TdCopy from '~icons/tdesign/copy'
+import TdDashboard from '~icons/tdesign/dashboard'
+import TdDelete from '~icons/tdesign/delete'
+import TdDownload from '~icons/tdesign/download'
+import TdErrorTriangle from '~icons/tdesign/error-triangle'
+import TdFullscreen from '~icons/tdesign/fullscreen'
+import TdFullscreenExit from '~icons/tdesign/fullscreen-exit'
+import TdHelpCircle from '~icons/tdesign/help-circle'
+import TdImageOff from '~icons/tdesign/image-off'
+import TdInfoCircle from '~icons/tdesign/info-circle'
+import TdJump from '~icons/tdesign/jump'
+import TdKeyboard from '~icons/tdesign/keyboard'
+import TdAdjustment from '~icons/tdesign/adjustment'
+import TdLoading from '~icons/tdesign/loading'
+import TdLogoCodepen from '~icons/tdesign/logo-codepen'
+import TdLogoFigma from '~icons/tdesign/logo-figma'
+import TdLogoGithub from '~icons/tdesign/logo-github'
+import TdMail from '~icons/tdesign/mail'
+import TdMoon from '~icons/tdesign/moon'
+import TdMore from '~icons/tdesign/more'
+import TdPalette from '~icons/tdesign/palette'
+import TdSave from '~icons/tdesign/save'
+import TdSearch from '~icons/tdesign/search'
+import TdShare from '~icons/tdesign/share'
+import TdStar1 from '~icons/tdesign/star-1'
+import TdSunny from '~icons/tdesign/sunny'
+import TdTerminalRectable from '~icons/tdesign/terminal-rectangle'
+import TdUpload from '~icons/tdesign/upload'
+import TdVideoCamera from '~icons/tdesign/video-camera'
 
 export const icons = {
   classtab: ClasstabLogo,
   fractoid: FractoidLogo,
   seanfree: SeanFreeLogo,
   tabber: TabberLogo,
-  addFile: CarbonDocumentAudio,
-  arrowUpRight: CarbonArrowUpRight,
-  asterisk: CarbonAsterisk,
-  beacon: CarbonBeacon,
-  caretDown: CarbonChevronDown,
-  caretLeft: CarbonChevronLeft,
-  caretRight: CarbonChevronRight,
-  caretUp: CarbonChevronUp,
-  check: CarbonCheckmark,
-  checkCircle: CarbonCheckmarkOutline,
-  close: CarbonClose,
-  color: CarbonColorPalette,
-  codepen: CodepenLogo,
-  controls: CarbonSettingsAdjust,
-  contrast: CarbonContrast,
-  copy: CarbonCopy,
-  dark: CarbonAsleep,
-  delete: CarbonTrashCan,
-  download: CarbonDownload,
-  equalizer: CarbonEqualizer,
-  email: CarbonEmailUser,
-  error: CarbonMisuseOutline,
-  externalLink: CarbonLaunch,
-  fractal: CarbonWaveform,
-  fullscreen: CarbonMaximize,
-  fullscreenExit: CarbonMinimize,
-  github: CarbonLogoGithub,
-  linkedin: CarbonLogoinkedin,
-  help: CarbonHelp,
-  hide: CarbonViewOff,
-  info: CarbonInformation,
-  keyboard: CarbonKeyboard,
+  activity: TdActivity,
+  arrowUpRight: TdArrowRightUp,
+  camera: TdCamera,
+  caretDown: TdChevronDown,
+  caretLeft: TdChevronLeft,
+  caretRight: TdChevronRight,
+  caretUp: TdChevronUp,
+  check: TdCheck,
+  checkCircle: TdCheckCircle,
+  close: TdClose,
+  color: TdPalette,
+  codepen: TdLogoCodepen,
+  controls: TdAdjustment,
+  controlPlatform: TdControlPlatform,
+  contrast: TdContrast,
+  copy: TdCopy,
+  dark: TdMoon,
+  delete: TdDelete,
+  download: TdDownload,
+  email: TdMail,
+  externalLink: TdJump,
+  figma: TdLogoFigma,
+  fullscreen: TdFullscreen,
+  fullscreenExit: TdFullscreenExit,
+  github: TdLogoGithub,
+  linkedin: LinkedinLogo,
+  npm: NpmLogo,
+  help: TdHelpCircle,
+  hide: TdBrowseOff,
+  info: TdInfoCircle,
+  keyboard: TdKeyboard,
   kofi: KoFiSymbol,
-  light: CarbonAwake,
-  loading: CarbonCircleDash,
-  microphone: CarbonMicrophone,
-  missingArtwork: CarbonNoImage,
-  more: CarbonOverflowMenuVertical,
-  pause: CarbonPauseFilled,
-  performance: CarbonMeter,
-  play: CarbonPlayFilledAlt,
-  playlist: CarbonPlaylist,
-  randomize: CarbonArrowsHorizontal,
-  recenter: CarbonCenterToFit,
-  repeat: CarbonRepeat,
-  repeatOne: CarbonRepeatOne,
-  reset: CarbonReset,
-  save: CarbonSave,
-  scene: CarbonVideo,
-  screenCapture: CarbonRecording,
-  search: CarbonSearch,
-  share: CarbonShare,
-  show: CarbonView,
-  shuffle: CarbonShuffle,
-  skipNext: CarbonSkipForwardFilled,
-  skipPrevious: CarbonSkipBackFilled,
-  upload: CarbonUpload,
-  volumeDown: CarbonVolumeDown,
-  volumeMute: CarbonVolumeMute,
-  volumeOff: CarbonVolumeMute,
-  volumeUp: CarbonVolumeUp,
-  warning: CarbonWarningAlt,
+  light: TdSunny,
+  loading: TdLoading,
+  missingArtwork: TdImageOff,
+  more: TdMore,
+  performance: TdDashboard,
+  save: TdSave,
+  scene: TdVideoCamera,
+  search: TdSearch,
+  share: TdShare,
+  show: TdBrowse,
+  star: TdStar1,
+  terminalRectangle: TdTerminalRectable,
+  upload: TdUpload,
+  warning: TdErrorTriangle,
 } as const
 
 export type IconName = keyof typeof icons

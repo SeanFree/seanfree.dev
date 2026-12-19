@@ -55,7 +55,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 </script>
 
 <template>
-  <div class="border border-secondary-strong">
+  <div class="border-2 border-secondary-strong">
     <div class="relative size-56 overflow-hidden bg-ground" aria-hidden="true">
       <div class="absolute inset-0 checkerboard" />
       <div
@@ -73,8 +73,10 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
         />
       </div>
     </div>
-    <div class="flex items-center gap-2 border-t border-t-secondary-strong p-2">
-      <Icon name="asterisk" class="text-primary-strong" />
+    <div
+      class="flex items-center gap-2 border-t-2 border-t-secondary-strong p-2"
+    >
+      <Icon name="star" class="text-primary-strong" />
       <ConsoleLabel variant="comment">CUBOID</ConsoleLabel>
     </div>
   </div>

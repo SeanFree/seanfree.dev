@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import IconChevronRight from '~icons/carbon/chevron-right'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 import { type Slot } from 'vue'
+import Icon from './ui/Icon/Icon.vue'
 
 const {
   as = 'h6',
@@ -27,7 +27,7 @@ if (import.meta.env.DEV && !text && !slots.default) {
 <template>
   <component
     :is="as"
-    class="mb-2 flex w-full items-center gap-2 font-mono"
+    class="mb-2 flex w-full items-center gap-1 font-mono"
     :class="{
       'justify-between': !divider,
     }"
@@ -42,8 +42,8 @@ if (import.meta.env.DEV && !text && !slots.default) {
     />
     <slot name="end">
       <div class="flex items-center" aria-hidden="true">
-        <div v-for="n in 3" :key="n" class="not-first:-ml-3">
-          <IconChevronRight class="size-5 text-primary-strong" />
+        <div v-for="n in 3" :key="n" class="not-first:-ml-3.5">
+          <Icon name="caretRight" class="size-5 text-primary-strong" />
         </div>
       </div>
     </slot>

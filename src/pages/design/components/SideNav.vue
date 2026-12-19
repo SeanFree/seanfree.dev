@@ -1,11 +1,20 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
-import { useRoute } from 'vue-router'
-import Link from '../Link/Link.vue'
-import ConsoleLabel from '../ConsoleLabel/ConsoleLabel.vue'
+import { useRoute, type RouterLinkProps } from 'vue-router'
+import Link from '@/components/ui/Link/Link.vue'
+import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
 
-import type { UiSideNavItem, UiSideNavGroup } from '@/types'
-import type { LinkVariantProps } from '../Link/link.styles.ts'
+import type { LinkVariantProps } from '@/components/ui/Link/link.styles.ts'
+
+export interface SideNavItem {
+  label: string
+  to: RouterLinkProps['to']
+}
+
+export interface SideNavGroup {
+  label?: string
+  items: SideNavItem[]
+}
 
 const {
   as = 'a',
@@ -13,23 +22,22 @@ const {
   color = 'secondary',
 } = defineProps<{
   as?: 'a' | 'RouterLink'
-  items: UiSideNavItem[] | UiSideNavGroup[]
+  items: SideNavItem[] | SideNavGroup[]
   color?: LinkVariantProps['color']
 }>()
 
 const id = useId()
 const route = useRoute()
-const isActive = (item: UiSideNavItem) =>
+const isActive = (item: SideNavItem) =>
   as === 'RouterLink' ? undefined : route.fullPath.includes(item.to as string)
 
-const isGroup = (
-  item: UiSideNavItem | UiSideNavGroup,
-): item is UiSideNavGroup => 'items' in item
+const isGroup = (item: SideNavItem | SideNavGroup): item is SideNavGroup =>
+  'items' in item
 
-const groups = computed<UiSideNavGroup[]>(() =>
+const groups = computed<SideNavGroup[]>(() =>
   items.length && isGroup(items[0]!)
-    ? (items as UiSideNavGroup[])
-    : [{ items: items as UiSideNavItem[] }],
+    ? (items as SideNavGroup[])
+    : [{ items: items as SideNavItem[] }],
 )
 </script>
 
