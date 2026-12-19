@@ -6,6 +6,8 @@ import SectionHeader from '@/components/SectionHeader.vue'
 import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import FeaturedProject from '../projects/components/FeaturedProject.vue'
+import { featuredProject } from '../projects/projects.ts'
 </script>
 
 <template>
@@ -91,8 +93,9 @@ import Icon from '@/components/ui/Icon/Icon.vue'
           lg:row-start-3"
       />
     </section>
-    <section class="flex gap-4">
+    <section class="flex flex-col gap-4">
       <SectionHeader text="dev::FEATURED" as="h2" />
+      <FeaturedProject :project="featuredProject" />
     </section>
   </div>
 </template>

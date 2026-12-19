@@ -2,23 +2,7 @@
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
 import { statusColor } from './utils'
-
-interface GalleryImage {
-  url: string
-  altText: string
-}
-
-export interface ProjectItem {
-  title: string
-  url?: string
-  status: 'LIVE' | 'PLANNING' | 'DESIGN'
-  sourceUrl?: string
-  description: string
-  logo?: 'fractoid' | 'seanfree' | 'classtab' | 'tabber'
-  previewImages?: GalleryImage[]
-  tags: string[]
-  startYear: number
-}
+import type { ProjectItem } from '../projects'
 
 defineProps<{
   projects: ProjectItem[]
