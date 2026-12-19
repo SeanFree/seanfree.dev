@@ -1,106 +1,124 @@
 <script setup lang="ts">
-import fractoidLogo from '/fractoid-logo.png?url'
-import fractoidPreview from '/fractoid-preview.png?url'
-import classtabLogo from '/classtab-logo.png?url'
-import classtabDarkModePreview from '/classtab-dark-mode-preview.png?url'
-import Card from '@/components/ui/Card/Card.vue'
+import SectionHeader from '@/components/SectionHeader.vue'
+import CubeAnimation from './components/CubeAnimation.vue'
+import FeaturedProject, {
+  type ProjectItem,
+} from './components/FeaturedProject.vue'
+import fractoidPreviewEq from '/fractoid/fractoid-eq.webp?url'
+import fractoidPreviewControls from '/fractoid/fractoid-controls.webp?url'
+import fractoidPreviewPlaylist from '/fractoid/fractoid-playlist.webp?url'
+import Icon from '@/components/ui/Icon/Icon.vue'
 
-interface ProjectItem {
-  title: string
-  url: string
-  sourceUrl: string
-  description: string
-  logoUrl: string
-  previewUrl: string
-  tools: string[]
+const featuredProject: ProjectItem = {
+  title: 'Fractoid',
+  status: 'LIVE',
+  url: 'https://fractoid.dev',
+  sourceUrl: 'https://github.com/seanfree/fractoid',
+  description:
+    'An audio-reactive fractal visualizer with customizeable visuals and a 12-band graphic equalizer. Built with Vue, Reka UI, WebAudio API and WebGL/GLSL.',
+  logo: 'fractoid',
+  previewImages: [
+    {
+      url: fractoidPreviewPlaylist,
+      altText: '',
+    },
+    {
+      url: fractoidPreviewControls,
+      altText: '',
+    },
+    {
+      url: fractoidPreviewEq,
+      altText: '',
+    },
+  ],
+  tags: ['Vue', 'TypeScript', 'WebGL', 'GLSL'],
+  startYear: 2023,
 }
 
 const projects: ProjectItem[] = [
   {
-    title: 'Fractoid',
-    url: 'https://fractoid.dev',
+    title: 'SeanFree.dev',
+    status: 'LIVE',
     sourceUrl: 'https://github.com/seanfree/fractoid',
     description:
-      'An audio app with a fractal visualizer. This app is built with a fully custom WebGL + Web Audio implementation, no libraries. All shader uniforms are exposed in the UI and can be mapped to audio frequency channels to tune the visualizer.',
-    logoUrl: fractoidLogo,
-    previewUrl: fractoidPreview,
-    tools: ['Vue', 'TypeScript', 'WebGL', 'GLSL'],
+      'My website highlighting professional experience and personal projects.',
+    logo: 'seanfree',
+    // previewUrl: fractoidPreview,
+    tags: ['Vue', 'TypeScript', 'WebGL', 'GLSL'],
+    startYear: 2019,
   },
   {
     title: 'Classtab Dark Mode',
+    status: 'LIVE',
     url: 'https://chromewebstore.google.com/detail/classtaborg-dark-mode/ekbhhepfdbfghbgpcfokaggmokndljoa',
     sourceUrl: 'https://github.com/seanfree/chrome-classtab-dark-mode',
     description:
-      "A chrome extension which adds 4 dark mode themes for classtab.org. As a self-taught classical guitarist, I'm a long time user of classtab.org (around 24 years). Some facebook community members were requesting a dark mode for the site and I offered to develop a chrome extension.",
-    logoUrl: classtabLogo,
-    previewUrl: classtabDarkModePreview,
-    tools: ['JavaScript', 'Chrome API'],
+      "A chrome extension that adds 4 dark mode themes to classtab.org. As a self-taught classical guitarist, I'm a long time user of classtab.org (around 24 years). Some facebook community members were requesting a dark mode for the site and I offered to develop a chrome extension.",
+    logo: 'classtab',
+    // previewUrl: classtabDarkModePreview,
+    tags: ['JavaScript', 'Chrome API'],
+    startYear: 2019,
+  },
+  {
+    title: 'Tabber.io',
+    status: 'DESIGN',
+    logo: 'tabber',
+    description:
+      'A wearable waypoint finder on a Waveshare ESP32-S3 touch watch, with a compass and GPS that point an on-screen arrow at a saved target. Set waypoints by double-tap or over Bluetooth from a phone',
+    tags: ['C++', 'ESP32', 'GPS', 'Embedded'],
+    startYear: 2026,
+  },
+  {
+    title: 'Waypoint',
+    status: 'PLANNING',
+    description: '',
+    tags: ['C++', 'ESP32'],
+    startYear: 2026,
+  },
+  {
+    title: 'Spheroid',
+    status: 'DESIGN',
+    description:
+      "An audio-reactive particle visualization built with Three.js and React. Originally built on codepen, I'm currently redesigning the app from the ground up and it will be deployed as a Cloudflare Worker.",
+    tags: ['C++', 'ESP32'],
+    startYear: 2021,
   },
 ]
 </script>
 
 <template>
-  <div class="flex flex-col gap-8">
-    <Card v-for="(project, i) in projects" :key="i">
-      <template #header>
-        <h2 class="flex items-center gap-3 heading-md">
-          <img
-            :src="project.logoUrl"
-            class="size-6"
-            role="presentation"
-            alt=""
-          />
-          {{ project.title }}
-        </h2>
-      </template>
-      <div class="flex flex-col items-start gap-4 md:flex-row">
-        <p class="mb-4">{{ project.description }}</p>
-
-        <figure
-          class="max-w-84 shrink-0 overflow-hidden rounded-md border
-            border-neutral-softer"
-        >
-          <img
-            :src="project.previewUrl"
-            class="h-full"
-            :alt="`Screenshot of ${project.title}`"
-          />
-        </figure>
-      </div>
-      <template #footer>
-        <div class="flex items-center justify-between">
-          <ul class="flex flex-wrap gap-2">
-            <li
-              v-for="(tool, j) in project.tools"
-              :key="`${i}-${j}`"
-              class="rounded-full border border-neutral-softer
-                bg-neutral-softest px-2 text-neutral-strong"
-            >
-              {{ tool }}
-            </li>
-          </ul>
-          <div class="flex flex-wrap items-center justify-end gap-4">
-            <a
-              class="rounded-sm whitespace-nowrap"
-              :href="project.url"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <i class="ph ph-globe text-sm"></i>
-              Website
-            </a>
-            <a
-              class="rounded-sm"
-              :href="project.sourceUrl"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <i class="ph ph-github-logo text-sm"></i>
-              Source Code
-            </a>
-          </div>
+  <div class="flex flex-col gap-4 py-4">
+    <section class="flex flex-col items-start gap-4">
+      <SectionHeader as="h2" class="mb-0!" text="prj::HEADER" />
+      <div
+        class="flex w-full flex-col items-center justify-between gap-2 md:gap-4
+          lg:flex-row lg:items-start"
+      >
+        <div class="flex flex-col text-center lg:text-left">
+          <h3
+            class="col-span-8 font-display text-3xl text-primary-strong
+              sm:text-5xl md:text-7xl"
+          >
+            PROJECTS
+          </h3>
+          <p class="text-base text-contrast sm:text-lg md:text-xl">
+            A collection of personal projects and creative coding experiments.
+          </p>
         </div>
-      </template>
-    </Card>
+        <CubeAnimation class="shrink" />
+      </div>
+      <div
+        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
+        aria-hidden="true"
+      />
+    </section>
+    <section class="flex flex-col gap-2 md:gap-4">
+      <SectionHeader as="h2" text="FEATURED">
+        <template #end>
+          <Icon name="asterisk" class="text-primary-strong" />
+        </template>
+      </SectionHeader>
+      <FeaturedProject :project="featuredProject" />
+    </section>
   </div>
 </template>

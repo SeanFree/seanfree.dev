@@ -2,7 +2,7 @@ import { tv, type VariantProps } from 'tailwind-variants'
 
 export const linkStyles = tv({
   base: [
-    'inline-flex items-center gap-2 font-semibold',
+    'inline-flex items-center justify-center gap-2 font-semibold',
     'font-mono whitespace-nowrap text-contrast',
     'focus-ring hover:text-(--link-strong)',
   ],
