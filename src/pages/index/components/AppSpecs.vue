@@ -4,6 +4,7 @@ import pkg from '@root/package.json'
 import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
 import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
+import Card from '@/components/ui/Card/Card.vue'
 
 const { name: themeName, isDark } = useTheme()
 
@@ -53,8 +54,10 @@ const specs = computed(() => [
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 border border-primary-strong p-4 text-sm">
-    <ConsoleLabel as="h3" variant="comment">SPEC [SEANFREE.DEV]</ConsoleLabel>
+  <Card variant="outline" color="primary">
+    <template #header>
+      <ConsoleLabel as="h3" variant="comment">SPEC [SEANFREE.DEV]</ConsoleLabel>
+    </template>
 
     <div
       class="flex items-center justify-center p-4 hazard-tape-primary-strong"
@@ -76,37 +79,43 @@ const specs = computed(() => [
           border-primary-strong py-2"
       >
         <dt>{{ label }}</dt>
-        <dd class="text-contrast" :class="style">
+        <dd class="font-sans text-contrast" :class="style">
           {{ description }}
         </dd>
       </div>
     </dl>
 
-    <div class="flex flex-col items-center gap-2">
-      <div
-        class="flex flex-wrap items-center justify-center"
-        aria-hidden="true"
-      >
+    <template #footer>
+      <div class="flex flex-col items-center gap-2">
         <div
-          v-for="(colors, i) in [primaryColors, secondaryColors, neutralColors]"
-          :key="i"
-          class="flex"
+          class="flex flex-wrap items-center justify-center"
+          aria-hidden="true"
         >
           <div
-            v-for="color in colors"
-            :key="color"
-            class="size-4"
-            :class="color"
-          />
+            v-for="(colors, i) in [
+              primaryColors,
+              secondaryColors,
+              neutralColors,
+            ]"
+            :key="i"
+            class="flex"
+          >
+            <div
+              v-for="color in colors"
+              :key="color"
+              class="size-4"
+              :class="color"
+            />
+          </div>
         </div>
-      </div>
 
-      <p
-        class="font-wildcard text-3xl tracking-wider whitespace-nowrap
-          text-contrast lg:text-4xl"
-      >
-        DS_CATALYST-ALPHA
-      </p>
-    </div>
-  </div>
+        <p
+          class="font-wildcard text-3xl tracking-wider whitespace-nowrap
+            text-contrast lg:text-4xl"
+        >
+          DS_CATALYST-ALPHA
+        </p>
+      </div>
+    </template>
+  </Card>
 </template>
