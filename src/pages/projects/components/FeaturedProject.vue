@@ -2,33 +2,12 @@
 import { computed } from 'vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
-
-interface GalleryImage {
-  url: string
-  altText: string
-}
-
-export interface ProjectItem {
-  title: string
-  url?: string
-  status: 'LIVE' | 'PLANNING' | 'DESIGN'
-  sourceUrl?: string
-  description: string
-  logo?: 'fractoid' | 'seanfree' | 'classtab' | 'tabber'
-  previewImages?: GalleryImage[]
-  tags: string[]
-  startYear: number
-}
+import type { ProjectItem } from './ProjectsList.vue'
+import { statusColor } from './utils.ts'
 
 const { project } = defineProps<{
   project: ProjectItem
 }>()
-
-const statusColor: Record<ProjectItem['status'], string> = {
-  LIVE: 'bg-primary-strong',
-  PLANNING: 'bg-secondary-strong',
-  DESIGN: 'bg-success-strong',
-}
 
 const figureLayout = [
   '',
@@ -37,7 +16,7 @@ const figureLayout = [
 ]
 
 const listItemStyle =
-  'flex justify-between border-b border-dashed border-secondary-strong py-2 md:pb-4'
+  'flex justify-between border-b border-dashed border-primary-strong py-2 md:pb-4'
 
 const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 </script>
@@ -45,17 +24,17 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 <template>
   <article
     class="relative flex flex-col gap-2 overflow-hidden border
-      border-secondary-strong bg-neutral-softer p-2 md:gap-4 md:p-4 lg:flex-row"
+      border-primary-strong bg-neutral-softer p-2 md:gap-4 md:p-4 lg:flex-row"
     :class="[
       'after:absolute after:right-0 after:bottom-0 after:size-14',
-      'after:bg-secondary-strong',
+      'after:bg-primary-strong',
       'after:[clip-path:polygon(100%_0,100%_100%,0_100%)]',
     ]"
   >
     <div class="flex flex-col gap-2 md:gap-4 lg:order-2 lg:basis-2/3">
       <h3
         class="text-display flex items-center gap-2 heading-2xl
-          text-secondary-strong"
+          text-primary-strong"
       >
         <Icon
           v-if="project.logo"
@@ -104,7 +83,6 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
         <Link
           v-if="project.url"
-          size="lg"
           active
           :to="project.url"
           rel="noopener noreferrer"
@@ -115,7 +93,6 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
         </Link>
         <Link
           v-if="project.sourceUrl"
-          size="lg"
           active
           :to="project.sourceUrl"
           rel="noopener noreferrer"
@@ -149,7 +126,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
     </div>
 
     <Icon
-      class="absolute right-3 bottom-3 z-10 size-5 text-ground"
+      class="absolute right-2 bottom-2 z-10 size-4 text-primary-softest"
       name="asterisk"
     />
   </article>

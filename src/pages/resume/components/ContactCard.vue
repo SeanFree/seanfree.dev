@@ -52,7 +52,7 @@ const contactItems: ContactItem[] = [
       >
         <Link
           as="a"
-          class="mt-auto w-full justify-between"
+          class="mt-auto w-full justify-between!"
           color="primary"
           :to
           rel="noopener noreferrer"
