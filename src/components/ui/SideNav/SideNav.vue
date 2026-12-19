@@ -55,7 +55,7 @@ const groups = computed<UiSideNavGroup[]>(() =>
         <li v-for="(item, j) in group.items" :key="`${i}-${j}`" class="w-full">
           <Link
             :as="as"
-            class="w-full"
+            class="w-full justify-start"
             :color
             :to="item.to"
             :active="isActive(item)"
