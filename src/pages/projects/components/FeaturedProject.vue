@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
-import type { ProjectItem } from './ProjectsList.vue'
 import { statusColor } from './utils.ts'
+import type { ProjectItem } from '../projects.ts'
 
 const { project } = defineProps<{
   project: ProjectItem
@@ -27,8 +27,8 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       border-primary-strong bg-neutral-softer p-2 md:gap-4 md:p-4 lg:flex-row"
     :class="[
       'after:absolute after:right-0 after:bottom-0 after:size-14',
-      'after:bg-primary-strong',
-      'after:[clip-path:polygon(100%_0,100%_100%,0_100%)]',
+      'after:bg-linear-to-br after:from-transparent after:from-50%',
+      'after:to-primary-strong after:to-50%',
     ]"
   >
     <div class="flex flex-col gap-2 md:gap-4 lg:order-2 lg:basis-2/3">
