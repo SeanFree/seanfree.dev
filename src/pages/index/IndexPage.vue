@@ -44,7 +44,8 @@ import Icon from '@/components/ui/Icon/Icon.vue'
 
         <p
           class="col-span-full text-center font-sans text-sm text-contrast
-            md:col-span-6 md:self-end md:text-right md:text-base lg:text-lg"
+            md:col-span-6 md:max-w-110 md:self-end md:justify-self-end
+            md:text-right md:text-base lg:text-lg"
         >
           Front-end focused fullstack engineer with 10 years of experience
           building web applications.
