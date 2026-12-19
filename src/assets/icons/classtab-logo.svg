@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <defs>
+    <path
+      id="heart"
+      d="M50 100C25 80 0 58 0 32 0 13 13 0 29 0c10 0 17 5 21 14C54 5 61 0 71 0c16 0 29 13 29 32 0 26-25 48-50 68Z"
+    />
+  </defs>
+  <use href="#heart" fill="#000" transform="translate(22 20) scale(4.56 4.55)" />
+  <use href="#heart" fill="#ff0" transform="translate(42 44) scale(4.2 4.1)" />
+  <use href="#heart" fill="#f00" transform="translate(80 82) scale(3.4 3.38)" />
+</svg>

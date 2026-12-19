@@ -1,7 +1,12 @@
-import CodepenLogo from '@/assets/codepen-logo.svg'
+import CodepenLogo from '@/assets/icons/codepen-logo.svg'
 import KoFiSymbol from '~icons/app/kofi_symbol'
+import ClasstabLogo from '@/assets/icons/classtab-logo.svg'
+import FractoidLogo from '@/assets/icons/fractoid-logo.svg'
+import SeanFreeLogo from '@/assets/icons/seanfree-logo.svg'
+import TabberLogo from '@/assets/icons/tabber-logo.svg'
 import CarbonArrowsHorizontal from '~icons/carbon/arrows-horizontal'
 import CarbonAsleep from '~icons/carbon/asleep'
+import CarbonAsterisk from '~icons/carbon/asterisk'
 import CarbonArrowUpRight from '~icons/carbon/arrow-up-right'
 import CarbonAwake from '~icons/carbon/awake'
 import CarbonBeacon from '~icons/carbon/beacon'
@@ -60,8 +65,13 @@ import CarbonWarningAlt from '~icons/carbon/warning-alt'
 import CarbonWaveform from '~icons/carbon/waveform'
 
 export const icons = {
+  classtab: ClasstabLogo,
+  fractoid: FractoidLogo,
+  seanfree: SeanFreeLogo,
+  tabber: TabberLogo,
   addFile: CarbonDocumentAudio,
   arrowUpRight: CarbonArrowUpRight,
+  asterisk: CarbonAsterisk,
   beacon: CarbonBeacon,
   caretDown: CarbonChevronDown,
   caretLeft: CarbonChevronLeft,

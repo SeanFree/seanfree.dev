@@ -1,29 +1,35 @@
 <script setup lang="ts">
-import IconLinkedin from '~icons/carbon/logo-linkedin'
-import IconGitHub from '~icons/carbon/logo-github'
-import IconCodepen from '@/assets/codepen-logo.svg'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 import pkg from '../../package.json'
 import ThemeSelector from './ThemeSelector.vue'
+import Icon from './ui/Icon/Icon.vue'
+import type { IconName } from './ui/Icon/icons.ts'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
-const socialLinks = [
+type SocialLink = {
+  name: string
+  to: string
+  icon: IconName
+  style?: string
+}
+
+const socialLinks: SocialLink[] = [
   {
     name: 'GitHub',
     to: 'https://github.com/seanfree',
-    icon: IconGitHub,
+    icon: 'github',
     style: 'rounded-full',
   },
   {
     name: 'LinkedIn',
     to: 'https://linkedin.com/in/sean-free',
-    icon: IconLinkedin,
+    icon: 'linkedin',
   },
   {
     name: 'CodePen',
     to: 'https://codepen.io/seanfree',
-    icon: IconCodepen,
+    icon: 'codepen',
     style: 'rounded-full',
   },
 ]
@@ -68,7 +74,7 @@ const socialLinks = [
             :class="style"
             class="focus-ring"
           >
-            <component :is="icon" class="size-8 text-primary-strong" />
+            <Icon :name="icon" class="size-8 text-primary-strong" />
           </a>
         </li>
       </ul>
