@@ -35,7 +35,7 @@ const options: SelectOption<ThemeName>[] = [
         variant="ghost"
       />
     </template>
-    <div class="flex flex-col items-end gap-4">
+    <div class="flex flex-col items-end gap-2 md:gap-4">
       <label class="flex w-full flex-col gap-1">
         <span class="font-mono text-xs">THEME</span>
         <Select
@@ -48,7 +48,6 @@ const options: SelectOption<ThemeName>[] = [
 
       <div class="flex items-center">
         <Button
-          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Dark mode"
           start-icon="dark"
@@ -58,7 +57,6 @@ const options: SelectOption<ThemeName>[] = [
           DARK
         </Button>
         <Button
-          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Light mode"
           start-icon="light"
@@ -68,7 +66,6 @@ const options: SelectOption<ThemeName>[] = [
           LIGHT
         </Button>
         <Button
-          class="mb-1 p-1 focus-ring"
           type="button"
           aria-label="Dark mode"
           start-icon="contrast"
