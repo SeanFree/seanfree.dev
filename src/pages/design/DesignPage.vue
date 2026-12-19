@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/SectionHeader.vue'
-import SideNav, { type SideNavGroup } from './components/SideNav.vue'
+import PageNav, { type PageNavGroup } from './components/PageNav.vue'
 import { useRoute } from 'vue-router'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
@@ -9,7 +9,7 @@ const CATALYST_VERSION = 'alpha'
 
 const route = useRoute()
 
-const sideNavItems: SideNavGroup[] = [
+const sideNavItems: PageNavGroup[] = [
   {
     label: 'FOUNDATIONS',
     items: [
@@ -31,10 +31,10 @@ const sideNavItems: SideNavGroup[] = [
 </script>
 
 <template>
-  <div class="flex flex-col gap-8 py-4">
+  <div class="flex flex-col gap-4 py-2 lg:gap-8 lg:py-4">
     <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" text="ds::DOCS" />
-      <div class="grid w-full grid-cols-12 justify-between">
+      <div class="grid w-full grid-cols-12 justify-between pb-2">
         <div
           class="col-span-full mb-2 flex flex-col sm:col-span-6 md:row-span-2"
         >
@@ -54,7 +54,7 @@ const sideNavItems: SideNavGroup[] = [
         </div>
 
         <div
-          class="col-span-full mt-4 flex flex-col sm:col-span-6 sm:mt-0
+          class="col-span-full mt-2 flex flex-col sm:col-span-6 sm:mt-0
             sm:justify-self-end"
         >
           <div
@@ -79,9 +79,8 @@ const sideNavItems: SideNavGroup[] = [
         </div>
 
         <div
-          class="col-span-full mt-4 mb-2 flex flex-wrap items-center
-            justify-center gap-2 sm:justify-end md:col-span-6 md:mt-0 md:gap-4
-            md:self-end"
+          class="col-span-full my-2 flex flex-wrap items-center justify-center
+            gap-2 sm:justify-end md:col-span-6 md:mt-0 md:gap-4 md:self-end"
         >
           <h4
             class="basis-full text-center font-mono text-xs text-contrast
@@ -113,21 +112,18 @@ const sideNavItems: SideNavGroup[] = [
       />
     </section>
 
-    <section class="grid grid-cols-12 gap-8">
-      <SectionHeader
-        as="h2"
-        class="sr-only col-span-full"
-        text="DOCS"
-        aria-hidden="true"
-      />
-      <SideNav
+    <section
+      class="grid grid-cols-1 gap-2 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8"
+    >
+      <SectionHeader as="h2" class="sr-only" text="DOCS" aria-hidden="true" />
+      <PageNav
         as="RouterLink"
-        class="col-span-2"
+        class="lg:block"
         :items="sideNavItems"
         color="primary"
       />
       <RouterView v-slot="{ Component }">
-        <component :is="Component" :key="route.name" class="col-span-10" />
+        <component :is="Component" :key="route.name" />
       </RouterView>
     </section>
   </div>
