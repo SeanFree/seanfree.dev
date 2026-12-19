@@ -2,15 +2,15 @@ import { tv, type VariantProps } from 'tailwind-variants'
 
 export const buttonStyles = tv({
   base: [
-    'flex items-center justify-center border-0',
-    'bg-transparent text-neutral-stronger',
+    'flex items-center justify-center',
+    'bg-transparent font-mono font-semibold text-neutral-stronger',
     'uppercase focus-ring',
   ],
   variants: {
     variant: {
       solid: 'bg-(--button-accent) text-ground active:bg-(--button-accent)/80',
       outline: [
-        'border-2 border-(--button-accent) text-(--button-accent)',
+        'text-(--button-accent) inset-ring-2 inset-ring-(--button-accent)',
         'hover:bg-(--button-accent)/25 active:bg-(--button-accent)/40',
       ],
       ghost: [
