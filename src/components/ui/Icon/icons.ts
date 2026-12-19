@@ -39,6 +39,7 @@ import TdLogoGithub from '~icons/tdesign/logo-github'
 import TdMail from '~icons/tdesign/mail'
 import TdMoon from '~icons/tdesign/moon'
 import TdMore from '~icons/tdesign/more'
+import TdMenuUnfold from '~icons/tdesign/menu-unfold'
 import TdPalette from '~icons/tdesign/palette'
 import TdSave from '~icons/tdesign/save'
 import TdSearch from '~icons/tdesign/search'
@@ -88,6 +89,7 @@ export const icons = {
   kofi: KoFiSymbol,
   light: TdSunny,
   loading: TdLoading,
+  menuUnfold: TdMenuUnfold,
   missingArtwork: TdImageOff,
   more: TdMore,
   performance: TdDashboard,
