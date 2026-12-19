@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import Logo from '@/assets/logo-basic.svg'
 import { useRoute } from 'vue-router'
 import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
 import Link from './ui/Link/Link.vue'
+import Icon from './ui/Icon/Icon.vue'
 
 const route = useRoute()
 
@@ -34,9 +34,9 @@ const navLinks = [
         md:p-4"
     >
       <h1 class="flex items-center gap-1 font-mono">
-        <Logo
+        <Icon
           class="mr-2 size-8 fill-primary-strong md:size-10"
-          aria-hidden="true"
+          name="seanfree"
         />
         <ConsoleLabel class="text-xs md:text-sm" as="span" variant="comment">
           {{ route.meta.title }}
