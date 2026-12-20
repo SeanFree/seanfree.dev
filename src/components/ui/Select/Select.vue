@@ -22,7 +22,7 @@ export interface SelectOption<T = string> {
 }
 
 const {
-  clearable = false,
+  clearable = selectStyles.defaultVariants.clearable,
   color = selectStyles.defaultVariants.color,
   options,
   placeholder = '',

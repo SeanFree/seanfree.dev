@@ -19,7 +19,7 @@ const {
   arrow = false,
   collisionPadding = 0,
   name,
-  padded = true,
+  padded = popoverStyles.defaultVariants.padded,
   reference,
   showCloseButton = false,
   side = 'bottom',

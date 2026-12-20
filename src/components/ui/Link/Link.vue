@@ -7,10 +7,10 @@ const {
   as = 'a',
   active = false,
   to = '#',
-  color = 'secondary',
-  rounded = false,
-  size = 'md',
-  variant = 'ghost',
+  color = linkStyles.defaultVariants.color,
+  rounded = linkStyles.defaultVariants.rounded,
+  size = linkStyles.defaultVariants.size,
+  variant = linkStyles.defaultVariants.variant,
 } = defineProps<{
   as?: 'a' | 'RouterLink'
   active?: boolean

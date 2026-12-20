@@ -45,6 +45,12 @@ export const linkStyles = tv({
       true: 'rounded-full',
     },
   },
+  defaultVariants: {
+    variant: 'ghost',
+    color: 'secondary',
+    rounded: false,
+    size: 'md',
+  },
 })
 
 export type LinkVariantProps = VariantProps<typeof linkStyles>
