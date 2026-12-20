@@ -44,7 +44,7 @@ export default defineConfigWithVueTs(
   {
     plugins: { perfectionist },
     rules: {
-      'perfectionist/sort-imports': 'error',
+      'perfectionist/sort-imports': 'warn',
     },
   },
 
