@@ -8,6 +8,7 @@ import svg from 'vite-svg-loader'
 import tailwindcss from '@tailwindcss/vite'
 import icons from 'unplugin-icons/vite'
 import { FileSystemIconLoader } from 'unplugin-icons/loaders'
+import { componentMeta } from './plugins/componentMeta'
 
 export default defineConfig({
   define: {
@@ -17,6 +18,7 @@ export default defineConfig({
     include: ['simplex-noise'],
   },
   plugins: [
+    componentMeta(),
     vue(),
     glsl(),
     svg(),
