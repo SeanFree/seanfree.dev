@@ -3,6 +3,7 @@ import { ShaderProgram } from '@/animation/ShaderProgram'
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 
 import type { ShaderProgramUniforms } from '@/types'
+import { usePreferredReducedMotion } from '@vueuse/core'
 
 const {
   fragSource,
@@ -17,6 +18,7 @@ const {
 const wrapper = useTemplateRef('wrapper')
 const canvas = useTemplateRef('canvas')
 const resizeObserver = ref<ResizeObserver>()
+const prefersReducedMotion = usePreferredReducedMotion()
 
 let program: ShaderProgram | undefined
 
@@ -35,6 +37,7 @@ onMounted(() => {
     fragSource,
     vertSource,
     uniforms,
+    animate: prefersReducedMotion.value !== 'reduce',
   })
 
   resizeObserver.value = new ResizeObserver(([entry]) => {

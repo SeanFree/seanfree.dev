@@ -36,6 +36,7 @@ export class ShaderProgram {
     width = 500,
     height = 500,
     uniforms = {},
+    animate = true,
   }: ShaderProgramParams) {
     this.width = width
     this.height = height
@@ -64,7 +65,7 @@ export class ShaderProgram {
     this.resize(width, height)
     this.setUniform('uResolution', [width, height])
 
-    this.animate()
+    if (animate) this.animate()
   }
 
   createShader(

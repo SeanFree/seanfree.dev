@@ -51,4 +51,5 @@ export interface ShaderProgramParams {
   width?: number
   height?: number
   uniforms?: ShaderProgramUniforms
+  animate?: boolean
 }
