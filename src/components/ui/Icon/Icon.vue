@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { iconStyles, type IconVariantProps } from './icon.styles'
 import { icons, type IconName } from './icons'
 
-const { size, name } = defineProps<{
+const { size = iconStyles.defaultVariants.size, name } = defineProps<{
   size?: IconVariantProps['size']
   name: IconName
 }>()
