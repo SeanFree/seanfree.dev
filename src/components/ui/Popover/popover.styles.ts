@@ -14,7 +14,7 @@ export const popoverStyles = tv({
       'motion-safe:data-[state=closed]:animate-fade-slide-out-50',
     ],
     close: 'absolute top-2 right-2',
-    arrow: 'fill-neutral-soft stroke-neutral-soft',
+    arrow: 'h-2 w-4 fill-neutral-soft stroke-neutral-soft',
   },
   variants: {
     padded: {
