@@ -3,6 +3,8 @@ import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 import Button from '@/components/ui/Button/Button.vue'
 import Card from '@/components/ui/Card/Card.vue'
 
+const resumeFilePath = '/documents/Sean-Free-Resume-2026'
+
 const idItems = [
   {
     label: 'ROLE',
@@ -47,15 +49,30 @@ const idItems = [
       </div>
     </div>
     <template #footer>
-      <Button
-        class="w-full"
-        color="secondary"
-        size="lg"
-        start-icon="download"
-        variant="solid"
-      >
-        DOWNLOAD FILE
-      </Button>
+      <div class="flex flex-wrap items-center gap-2">
+        <p class="mb-0 basis-full font-mono">RESUME</p>
+        <Button
+          class="flex-1"
+          color="secondary"
+          download
+          :href="`${resumeFilePath}.pdf`"
+          start-icon="filePdf"
+          variant="solid"
+        >
+          DOWNLOAD PDF
+        </Button>
+
+        <Button
+          class="flex-1"
+          color="secondary"
+          download
+          :href="`${resumeFilePath}.docx`"
+          start-icon="file"
+          variant="outline"
+        >
+          DOWNLOAD DOCX
+        </Button>
+      </div>
     </template>
   </Card>
 </template>

@@ -10,6 +10,7 @@ import { buttonStyles, type ButtonVariantProps } from './button.styles'
 const {
   color = buttonStyles.defaultVariants.color,
   endIcon,
+  href,
   rounded = buttonStyles.defaultVariants.rounded,
   size = buttonStyles.defaultVariants.size,
   startIcon,
@@ -20,6 +21,7 @@ const {
   color?: ButtonVariantProps['color']
   /** @displayType IconName */
   endIcon?: IconName
+  href?: string
   rounded?: boolean
   size?: ButtonVariantProps['size']
   /** @displayType IconName */
@@ -34,7 +36,7 @@ const slots = defineSlots<{
   default?: Slot
 }>()
 
-const tag = computed(() => (to ? RouterLink : 'button'))
+const tag = computed(() => (href ? 'a' : to ? RouterLink : 'button'))
 
 const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
 
@@ -51,7 +53,13 @@ const styles = computed(() =>
 </script>
 
 <template>
-  <component :is="tag" :class="styles" :to :type="to ? undefined : type">
+  <component
+    :is="tag"
+    :class="styles"
+    :href
+    :to
+    :type="href || to ? undefined : type"
+  >
     <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
     <Icon v-if="endIcon" :name="endIcon" :size />

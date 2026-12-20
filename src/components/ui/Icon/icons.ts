@@ -19,6 +19,8 @@ import TdDashboard from '~icons/tdesign/dashboard'
 import TdDelete from '~icons/tdesign/delete'
 import TdDownload from '~icons/tdesign/download'
 import TdErrorTriangle from '~icons/tdesign/error-triangle'
+import TdFile from '~icons/tdesign/file-1'
+import TdFilePdf from '~icons/tdesign/file-pdf'
 import TdFullscreen from '~icons/tdesign/fullscreen'
 import TdFullscreenExit from '~icons/tdesign/fullscreen-exit'
 import TdHelpCircle from '~icons/tdesign/help-circle'
@@ -75,6 +77,8 @@ export const icons = {
   email: TdMail,
   externalLink: TdJump,
   figma: TdLogoFigma,
+  file: TdFile,
+  filePdf: TdFilePdf,
   fractoid: FractoidLogo,
   fullscreen: TdFullscreen,
   fullscreenExit: TdFullscreenExit,
