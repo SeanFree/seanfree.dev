@@ -56,7 +56,7 @@ const items = computed(() =>
     <div :class="styles.root()">
       <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
         <SelectValue :class="styles.value()" :placeholder />
-        <Icon name="caretDown" :class="styles.icon()" />
+        <Icon name="caretDown" :class="styles.icon()" :size />
       </SelectTrigger>
 
       <Button
@@ -64,7 +64,7 @@ const items = computed(() =>
         :class="styles.clear()"
         variant="ghost"
         color="neutral"
-        size="sm"
+        :size
         start-icon="close"
         aria-label="Clear selection"
         @click="model = undefined"
