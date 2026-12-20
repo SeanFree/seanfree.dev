@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/prettierrc",
   "plugins": [
-    "prettier-plugin-organize-imports",
     "prettier-plugin-glsl",
     "prettier-plugin-tailwindcss",
     "prettier-plugin-classnames",

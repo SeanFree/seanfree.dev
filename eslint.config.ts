@@ -1,13 +1,14 @@
-import { globalIgnores } from 'eslint/config'
 import {
   defineConfigWithVueTs,
   vueTsConfigs,
 } from '@vue/eslint-config-typescript'
-import pluginVue from 'eslint-plugin-vue'
-import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
-import pluginOxlint from 'eslint-plugin-oxlint'
 import skipFormatting from 'eslint-config-prettier/flat'
 import betterTailwind from 'eslint-plugin-better-tailwindcss'
+import pluginOxlint from 'eslint-plugin-oxlint'
+import perfectionist from 'eslint-plugin-perfectionist'
+import pluginVue from 'eslint-plugin-vue'
+import pluginVueA11y from 'eslint-plugin-vuejs-accessibility'
+import { globalIgnores } from 'eslint/config'
 
 export default defineConfigWithVueTs(
   {
@@ -37,6 +38,13 @@ export default defineConfigWithVueTs(
       'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
       'better-tailwindcss/no-unnecessary-whitespace': 'off',
       'better-tailwindcss/no-unknown-classes': 'off',
+    },
+  },
+
+  {
+    plugins: { perfectionist },
+    rules: {
+      'perfectionist/sort-imports': 'error',
     },
   },
 
