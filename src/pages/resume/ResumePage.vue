@@ -52,7 +52,8 @@ import ExperienceList from './components/ExperienceList.vue'
         </p>
         <SkillsCard
           class="col-span-12 md:col-span-8 md:row-span-2 md:row-start-1
-            lg:col-span-12 lg:row-start-3"
+            lg:col-span-12 lg:row-start-3 lg:[@media(min-height:56rem)]:sticky
+            lg:[@media(min-height:56rem)]:top-4"
         />
       </div>
       <div class="col-span-12 flex flex-col gap-2 py-2 md:gap-4 lg:col-span-9">

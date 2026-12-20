@@ -49,8 +49,8 @@ const groups = computed<PageNavGroup[]>(() =>
 <template>
   <nav>
     <ul
-      class="flex gap-2 border-b-2 border-neutral-soft pb-2 md:pb-4 lg:flex-col
-        lg:gap-0 lg:border-t-2 lg:border-b-0"
+      class="flex gap-2 border-b-2 border-neutral-soft py-2 lg:flex-col lg:gap-0
+        lg:border-t-2 lg:border-b-0 lg:py-0"
     >
       <template v-if="isLg">
         <Collapsible
@@ -80,7 +80,7 @@ const groups = computed<PageNavGroup[]>(() =>
                 :active="isActive(item)"
                 variant="marker"
               >
-                {{ item.label }}
+                <span class="pl-1">{{ item.label }}</span>
               </Link>
             </li>
           </ul>

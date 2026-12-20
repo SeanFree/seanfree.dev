@@ -123,7 +123,7 @@ const sideNavItems: PageNavGroup[] = [
       <SectionHeader as="h2" class="sr-only" text="DOCS" aria-hidden="true" />
       <PageNav
         as="RouterLink"
-        class="lg:block"
+        class="sticky top-0 z-10 self-start bg-ground lg:top-4 lg:block"
         :items="sideNavItems"
         color="primary"
       />
