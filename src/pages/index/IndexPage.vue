@@ -105,7 +105,7 @@ const shader2 = shaders[shaderIndex2]
         </template>
       </SectionHeader>
       <DemoFigure
-        class="col-span-12 md:col-span-6 lg:col-span-3 lg:row-span-2
+        class="col-span-12 min-h-96 md:col-span-6 lg:col-span-3 lg:row-span-2
           lg:row-start-2"
         tag="WebGL"
         :title="shader1!.title"
