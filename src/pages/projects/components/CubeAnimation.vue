@@ -76,11 +76,14 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
       </div>
     </div>
     <div
-      class="flex items-center gap-2 border-t-2 border-t-secondary-strong
-        bg-neutral-softer p-2"
+      class="flex items-center justify-between gap-2 border-t-2
+        border-t-secondary-strong bg-neutral-softer p-2"
     >
-      <Icon name="star" class="text-primary-strong" />
-      <ConsoleLabel variant="comment">CUBOID</ConsoleLabel>
+      <div class="flex items-center gap-2">
+        <Icon name="star" class="text-primary-strong" />
+        <ConsoleLabel variant="comment">CUBOID</ConsoleLabel>
+      </div>
+      <span class="font-mono text-sm text-contrast">[css]</span>
     </div>
   </div>
 </template>
