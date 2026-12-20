@@ -10,6 +10,12 @@
   --font-wildcard: 'Libre Barcode 128 Text';
 }
 
+@layer base {
+  .font-mono {
+    --tw-leading: 1.5;
+  }
+}
+
 @utility heading-2xl {
   @apply font-display text-4xl md:text-5xl;
 }
