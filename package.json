@@ -58,6 +58,7 @@
     "stylelint": "^17.14.1",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-config-tailwindcss": "^1.0.1",
+    "stylelint-order": "^9.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "~5.9.3",
     "unplugin-icons": "^24.0.1",

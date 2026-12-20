@@ -12,8 +12,8 @@ import { globalIgnores } from 'eslint/config'
 
 export default defineConfigWithVueTs(
   {
-    name: 'app/files-to-lint',
     files: ['**/*.{vue,ts,mts,tsx}'],
+    name: 'app/files-to-lint',
   },
 
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
@@ -28,16 +28,16 @@ export default defineConfigWithVueTs(
 
   {
     extends: [betterTailwind.configs.recommended],
+    rules: {
+      'better-tailwindcss/enforce-consistent-class-order': 'off',
+      'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
+      'better-tailwindcss/no-unknown-classes': 'off',
+      'better-tailwindcss/no-unnecessary-whitespace': 'off',
+    },
     settings: {
       'better-tailwindcss': {
         entryPoint: 'src/styles/main.css',
       },
-    },
-    rules: {
-      'better-tailwindcss/enforce-consistent-class-order': 'off',
-      'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
-      'better-tailwindcss/no-unnecessary-whitespace': 'off',
-      'better-tailwindcss/no-unknown-classes': 'off',
     },
   },
 
@@ -45,18 +45,27 @@ export default defineConfigWithVueTs(
     plugins: { perfectionist },
     rules: {
       'perfectionist/sort-imports': 'warn',
+      'perfectionist/sort-interfaces': 'warn',
+      'perfectionist/sort-object-types': 'warn',
+      'perfectionist/sort-objects': 'warn',
     },
   },
 
   {
     rules: {
+      'vue/attributes-order': [
+        'warn',
+        {
+          alphabetical: true,
+        },
+      ],
       'vue/multi-word-component-names': 'off',
       'vue/require-default-prop': 'off',
       'vuejs-accessibility/label-has-for': [
         'error',
         {
-          required: { some: ['nesting', 'id'] },
           controlComponents: ['Select'],
+          required: { some: ['nesting', 'id'] },
         },
       ],
     },
