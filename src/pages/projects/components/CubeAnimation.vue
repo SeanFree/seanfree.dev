@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
-import Icon from '@/components/ui/Icon/Icon.vue'
+import DemoFigure from '@/components/app/DemoFigure.vue'
 
 const cubeCount = 10
 const baseSize = 120
@@ -55,11 +54,8 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 </script>
 
 <template>
-  <div class="border-2 border-secondary-strong">
-    <div
-      aria-hidden="true"
-      class="relative size-56 overflow-hidden graph-paper-success"
-    >
+  <DemoFigure tag="css" title="CUBOID">
+    <div class="relative size-56">
       <div
         v-for="(cube, i) in cubes"
         :key="i"
@@ -75,17 +71,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
         />
       </div>
     </div>
-    <div
-      class="flex items-center justify-between gap-2 border-t-2
-        border-t-secondary-strong bg-neutral-softer p-2"
-    >
-      <div class="flex items-center gap-2">
-        <Icon class="text-primary-strong" name="star" />
-        <ConsoleLabel variant="comment">CUBOID</ConsoleLabel>
-      </div>
-      <span class="font-mono text-sm text-contrast">[css]</span>
-    </div>
-  </div>
+  </DemoFigure>
 </template>
 
 <style>

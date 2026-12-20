@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { type Slot } from 'vue'
 
-import ConsoleLabel from './app/ConsoleLabel.vue'
-import Icon from './ui/Icon/Icon.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
+
+import ConsoleLabel from './ConsoleLabel.vue'
 
 const { title } = defineProps<{
+  tag?: string
   title: string
 }>()
 
@@ -17,7 +19,12 @@ defineSlots<{
   <figure
     class="relative flex h-full flex-col border-2 border-secondary-strong"
   >
-    <slot />
+    <div
+      class="relative flex min-h-0 flex-1 flex-col overflow-hidden
+        graph-paper-success"
+    >
+      <slot />
+    </div>
     <figcaption
       class="flex items-center gap-2 border-t-2 border-t-secondary-strong
         bg-neutral-softer p-2 font-mono"
@@ -25,7 +32,7 @@ defineSlots<{
       <Icon class="text-primary-strong" name="star" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
       <div class="flex w-full flex-wrap items-center justify-end">
-        <span class="gap-1 font-mono text-sm text-contrast">[WebGL]</span>
+        <span class="gap-1 font-mono text-sm text-contrast">[{{ tag }}]</span>
       </div>
     </figcaption>
   </figure>

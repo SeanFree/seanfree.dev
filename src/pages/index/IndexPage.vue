@@ -2,10 +2,10 @@
 import { markRaw, type Component } from 'vue'
 
 import { rand } from '@/animation/utils.ts'
+import DemoFigure from '@/components/app/DemoFigure.vue'
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import JuliaFractalShader from '@/components/JuliaFractalShader.vue'
 import MandelbrotFractalShader from '@/components/MandelbrotFractalShader.vue'
-import ShaderFigure from '@/components/ShaderFigure.vue'
 import SimplexShader from '@/components/SimplexShader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import VoronoiShader from '@/components/VoronoiShader.vue'
@@ -104,20 +104,22 @@ const shader2 = shaders[shaderIndex2]
           <Icon class="text-primary-strong" name="star" />
         </template>
       </SectionHeader>
-      <ShaderFigure
-        class="col-span-12 min-h-96 md:col-span-6 lg:col-span-3 lg:row-span-2
+      <DemoFigure
+        class="col-span-12 md:col-span-6 lg:col-span-3 lg:row-span-2
           lg:row-start-2"
+        tag="WebGL"
         :title="shader1!.title"
       >
         <component :is="shader1!.component" class="min-h-0 flex-1" />
-      </ShaderFigure>
-      <ShaderFigure
+      </DemoFigure>
+      <DemoFigure
         class="col-span-12 min-h-96 md:col-span-6 lg:col-span-6 lg:row-span-2
           lg:row-start-2"
+        tag="WebGL"
         :title="shader2!.title"
       >
         <component :is="shader2!.component" class="min-h-0 flex-1" />
-      </ShaderFigure>
+      </DemoFigure>
       <StatusCard
         class="col-span-12 md:col-span-6 lg:col-span-3 lg:col-start-10
           lg:row-span-2 lg:row-start-1"
