@@ -33,6 +33,7 @@ const options: SelectOption<ThemeName>[] = [
         aria-label="Update theme"
         rounded
         start-icon="color"
+        size="sm"
         variant="ghost"
       />
     </template>
