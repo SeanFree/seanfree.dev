@@ -39,6 +39,7 @@ const options: SelectOption<ThemeName>[] = [
       <label class="flex w-full flex-col gap-1">
         <span class="font-mono text-xs">THEME</span>
         <Select
+          class="grow"
           :options="options"
           size="sm"
           :model-value="name"
