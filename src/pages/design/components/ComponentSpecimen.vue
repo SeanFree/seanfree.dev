@@ -1,10 +1,17 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends Component">
 import type {
   ComponentApi,
   ComponentApiOption,
   ComponentApiProp,
 } from '@/types/componentApi'
-import { computed, reactive, type Component } from 'vue'
+import {
+  computed,
+  reactive,
+  type AllowedComponentProps,
+  type Component,
+  type ComponentInstance,
+  type VNodeProps,
+} from 'vue'
 import ComponentEvents from './ComponentEvents.vue'
 import ComponentProps from './ComponentProps.vue'
 import ComponentSlots from './ComponentSlots.vue'
@@ -14,6 +21,19 @@ export interface SpecimenOverride {
   options?: ComponentApiOption[]
 }
 
+type SlotName = keyof {
+  [K in keyof ComponentInstance<T>['$slots'] as string extends K
+    ? never
+    : K]: unknown
+} &
+  string
+
+// the component's own props, without key, ref, class, style etc.
+type OwnProps = Omit<
+  ComponentInstance<T>['$props'],
+  keyof VNodeProps | keyof AllowedComponentProps
+>
+
 const {
   component,
   api,
@@ -21,13 +41,13 @@ const {
   slots = {},
   overrides = {},
 } = defineProps<{
-  component: Component
+  component: T
   componentClass?: string
-  initial?: Record<string, unknown>
+  initial?: Partial<OwnProps>
   api: ComponentApi
   name: string
-  slots?: Record<string, string>
-  overrides?: Record<string, SpecimenOverride>
+  slots?: Partial<Record<SlotName, string>>
+  overrides?: Partial<Record<keyof OwnProps, SpecimenOverride>>
 }>()
 
 type RuntimeProp = { type?: unknown; default?: unknown }
@@ -48,9 +68,13 @@ const resolveDefault = (propName: string): unknown => {
   return value
 }
 
+// api prop names are plain strings, so index through untyped views
+const initialValues: Record<string, unknown> = initial
+const propOverrides: Record<string, SpecimenOverride | undefined> = overrides
+
 const visibleProps = computed(() =>
   api.props.reduce((acc, prop) => {
-    const override = overrides[prop.name]
+    const override = propOverrides[prop.name]
 
     if (override?.hidden) return acc
 
@@ -67,7 +91,9 @@ const state = reactive<Record<string, unknown>>(
   api.props.reduce(
     (acc, prop) => {
       acc[prop.name] =
-        prop.name in initial ? initial[prop.name] : resolveDefault(prop.name)
+        prop.name in initialValues
+          ? initialValues[prop.name]
+          : resolveDefault(prop.name)
 
       return acc
     },
@@ -75,7 +101,9 @@ const state = reactive<Record<string, unknown>>(
   ),
 )
 
-const slotState = reactive<Record<string, string>>({ ...slots })
+const slotState = reactive<Record<string, string>>({
+  ...slots,
+} as Record<string, string>)
 
 const boundProps = computed(() =>
   Object.entries(state).reduce(
