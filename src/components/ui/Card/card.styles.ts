@@ -10,7 +10,8 @@ export const cardStyles = tv({
   variants: {
     variant: {
       solid: {
-        base: 'bg-(--card-ground) [--card-accent:var(--card-soft)]',
+        base: `bg-(--card-ground) text-neutral-stronger
+        [--card-accent:var(--card-soft)]`,
       },
       outline: {
         base: [

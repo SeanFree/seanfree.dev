@@ -71,6 +71,14 @@ const router = createRouter({
                 title: 'DESIGN::BUTTON',
               },
             },
+            {
+              path: 'card',
+              name: 'design-components-card',
+              component: () => import('@/components/ui/Card/card.specimen.vue'),
+              meta: {
+                title: 'DESIGN::CARD',
+              },
+            },
           ],
         },
       ],

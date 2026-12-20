@@ -30,6 +30,10 @@ const sideNavItems: PageNavGroup[] = [
         label: 'BUTTON',
         to: { name: 'design-components-button' },
       },
+      {
+        label: 'CARD',
+        to: { name: 'design-components-card' },
+      },
     ],
   },
 ]
