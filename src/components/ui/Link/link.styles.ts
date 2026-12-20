@@ -9,7 +9,7 @@ export const linkStyles = tv({
   variants: {
     variant: {
       ghost: [
-        'px-4 py-3',
+        'state-layer-(color:--link-strong) hover:text-(--link-strong)',
         `data-[active="true"]:bg-(--link-strong)
         data-[active="true"]:text-ground`,
         `aria-[current="page"]:bg-(--link-strong)
