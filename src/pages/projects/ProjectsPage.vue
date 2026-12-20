@@ -15,7 +15,7 @@ import { featuredProject, projects } from './projects.ts'
         class="flex w-full flex-col items-center justify-between gap-2 md:gap-4
           lg:flex-row lg:items-start"
       >
-        <div class="flex flex-col text-center lg:text-left">
+        <div class="flex flex-col self-stretch text-center lg:text-left">
           <h3
             class="col-span-8 font-display text-3xl text-primary-strong
               sm:text-5xl md:text-7xl"
@@ -25,6 +25,17 @@ import { featuredProject, projects } from './projects.ts'
           <p class="text-base text-contrast sm:text-lg md:text-xl">
             A collection of personal projects and creative coding experiments.
           </p>
+          <button
+            class="mx-auto mt-auto flex self-start px-4 py-3 hazard-tape-danger
+              lg:mx-[initial]"
+          >
+            <span
+              class="flex items-center gap-1.5 bg-ground px-2 py-1 text-danger"
+            >
+              <Icon name="warning" />
+              DANGER: DO NOT CLICK
+            </span>
+          </button>
         </div>
         <CubeAnimation class="shrink" />
       </div>
