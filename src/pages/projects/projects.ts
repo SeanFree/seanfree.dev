@@ -86,7 +86,7 @@ export const projects: ProjectItem[] = [
   {
     title: 'SeanFree.dev',
     status: 'LIVE',
-    sourceUrl: 'https://github.com/seanfree/fractoid',
+    sourceUrl: 'https://github.com/seanfree/seanfree.dev',
     description:
       'My website highlighting professional experience and personal projects.',
     logo: 'seanfree',
