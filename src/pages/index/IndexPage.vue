@@ -48,7 +48,7 @@ const shader2 = shaders[shaderIndex2]
   <div class="flex flex-col gap-4 py-4">
     <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" text="dev::IDENT" />
-      <div class="grid w-full grid-cols-12 justify-between">
+      <div class="mb-2 grid w-full grid-cols-12 justify-between">
         <h3
           class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
             md:row-span-2"
