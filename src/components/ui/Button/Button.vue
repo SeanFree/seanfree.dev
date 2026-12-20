@@ -18,8 +18,11 @@ const {
   variant?: ButtonVariantProps['variant']
   color?: ButtonVariantProps['color']
   rounded?: boolean
+  /** @displayType IconName */
   startIcon?: IconName
+  /** @displayType IconName */
   endIcon?: IconName
+  /** @displayType RouteLocationRaw */
   to?: RouterLinkProps['to']
   type?: HTMLButtonElement['type']
   size?: ButtonVariantProps['size']
