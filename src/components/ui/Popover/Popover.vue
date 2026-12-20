@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { PopoverContentProps } from 'reka-ui'
+import type { Slot } from 'vue'
+
 import {
   PopoverArrow,
   PopoverClose,
@@ -8,10 +11,9 @@ import {
   PopoverTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { popoverStyles, type PopoverVariantProps } from './popover.styles'
+
 import Button from '../Button/Button.vue'
-import type { PopoverContentProps } from 'reka-ui'
-import type { Slot } from 'vue'
+import { popoverStyles, type PopoverVariantProps } from './popover.styles'
 
 const {
   align = 'center',

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import ConsoleLabel from './ConsoleLabel.vue'
 import { type Slot } from 'vue'
+
 import Icon from '../ui/Icon/Icon.vue'
+import ConsoleLabel from './ConsoleLabel.vue'
 
 const {
   as = 'h6',

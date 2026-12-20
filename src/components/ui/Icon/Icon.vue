@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+
 import { iconStyles, type IconVariantProps } from './icon.styles'
 import { icons, type IconName } from './icons'
 

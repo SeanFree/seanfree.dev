@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
 import api from 'virtual:component-meta:./Icon.vue'
+
+import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
+
 import Icon from './Icon.vue'
 </script>
 

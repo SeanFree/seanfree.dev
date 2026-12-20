@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useMutationObserver } from '@vueuse/core'
+import { ref } from 'vue'
+
+import { readThemeColor } from '@/animation/utils.ts'
 import julia from '@/shaders/julia.frag'
 import vert from '@/shaders/main.vert'
+
 import ShaderPanel from './ShaderPanel.vue'
-import { readThemeColor } from '@/animation/utils.ts'
 
 const colorPrimary = ref<[number, number, number]>()
 const colorSecondary = ref<[number, number, number]>()

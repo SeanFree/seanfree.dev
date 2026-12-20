@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 import Button from '@/components/ui/Button/Button.vue'
 import Card from '@/components/ui/Card/Card.vue'
-import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 
 const idItems = [
   {

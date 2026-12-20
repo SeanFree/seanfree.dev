@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
 import api from 'virtual:component-meta:./Collapsible.vue'
+
+import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
+
 import Collapsible from './Collapsible.vue'
 </script>
 

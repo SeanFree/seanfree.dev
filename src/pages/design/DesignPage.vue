@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
+
 import SectionHeader from '@/components/app/SectionHeader.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
+import { specimenRoutes } from '@/router/index.ts'
+
 import PageNav, {
   type PageNavGroup,
   type PageNavItem,
 } from './components/PageNav.vue'
-import { useRoute } from 'vue-router'
-import Icon from '@/components/ui/Icon/Icon.vue'
-import { specimenRoutes } from '@/router/index.ts'
 
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'

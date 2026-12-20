@@ -1,10 +1,12 @@
-import { fileURLToPath, URL } from 'node:url'
 import type { Plugin } from 'vite'
+
+import { fileURLToPath, URL } from 'node:url'
 import {
   createChecker,
   type PropertyMeta,
   type PropertyMetaSchema,
 } from 'vue-component-meta'
+
 import type {
   ComponentApi,
   ComponentApiOption,

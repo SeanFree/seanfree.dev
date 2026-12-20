@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
+import type { ComponentApiOption, ComponentApiProp } from '@/types/componentApi'
+
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import Button from '@/components/ui/Button/Button.vue'
 import Select from '@/components/ui/Select/Select.vue'
-import type { ComponentApiOption, ComponentApiProp } from '@/types/componentApi'
-import { computed } from 'vue'
 
 type ControlKind = 'toggle' | 'select' | 'text' | 'number' | 'none'
 

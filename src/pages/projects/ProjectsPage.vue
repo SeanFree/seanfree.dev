@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
-import CubeAnimation from './components/CubeAnimation.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+
+import CubeAnimation from './components/CubeAnimation.vue'
 import FeaturedProject from './components/FeaturedProject.vue'
 import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'

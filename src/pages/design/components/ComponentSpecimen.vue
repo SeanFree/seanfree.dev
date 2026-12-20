@@ -1,9 +1,4 @@
 <script setup lang="ts" generic="T extends Component">
-import type {
-  ComponentApi,
-  ComponentApiOption,
-  ComponentApiProp,
-} from '@/types/componentApi'
 import {
   computed,
   reactive,
@@ -12,6 +7,13 @@ import {
   type ComponentInstance,
   type VNodeProps,
 } from 'vue'
+
+import type {
+  ComponentApi,
+  ComponentApiOption,
+  ComponentApiProp,
+} from '@/types/componentApi'
+
 import ComponentEvents from './ComponentEvents.vue'
 import ComponentProps from './ComponentProps.vue'
 import ComponentSlots from './ComponentSlots.vue'

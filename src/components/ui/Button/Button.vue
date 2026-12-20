@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, type Slot } from 'vue'
 import { RouterLink, type RouterLinkProps } from 'vue-router'
-import Icon from '../Icon/Icon.vue'
+
 import type { IconName } from '../Icon/icons'
+
+import Icon from '../Icon/Icon.vue'
 import { buttonStyles, type ButtonVariantProps } from './button.styles'
 
 const {

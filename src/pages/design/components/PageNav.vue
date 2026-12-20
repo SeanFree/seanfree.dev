@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import { useRoute, type RouterLinkProps } from 'vue-router'
-import { useScreenSize } from '@/composables/useScreenSize'
-import Link from '@/components/ui/Link/Link.vue'
-import Collapsible from '@/components/ui/Collapsible/Collapsible.vue'
-import Popover from '@/components/ui/Popover/Popover.vue'
-import Button from '@/components/ui/Button/Button.vue'
-import Icon from '@/components/ui/Icon/Icon.vue'
+
 import type { LinkVariantProps } from '@/components/ui/Link/link.styles.ts'
+
+import Button from '@/components/ui/Button/Button.vue'
+import Collapsible from '@/components/ui/Collapsible/Collapsible.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
+import Link from '@/components/ui/Link/Link.vue'
+import Popover from '@/components/ui/Popover/Popover.vue'
+import { useScreenSize } from '@/composables/useScreenSize'
 
 export interface PageNavItem {
   label: string

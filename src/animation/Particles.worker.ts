@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 
 import { createNoise4D, type NoiseFunction4D } from 'simplex-noise'
+
 import { Attributes } from './Attributes'
 import { fadeInOut, angle, lerp, dist, rand } from './utils'
 

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { rampVars } from '../utils'
+
 import type { UiRampName } from '@/types'
+
+import { rampVars } from '../utils'
 
 const reOklch = /^oklch\(([\d\\.]+%)\s([\d\\.]+)\s([\d\\.]+)\)$/g
 

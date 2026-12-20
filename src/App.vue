@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
+
 import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
 

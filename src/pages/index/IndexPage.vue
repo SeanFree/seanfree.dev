@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import SimplexShader from '@/components/SimplexShader.vue'
+import { markRaw, type Component } from 'vue'
+
+import { rand } from '@/animation/utils.ts'
+import SectionHeader from '@/components/app/SectionHeader.vue'
 import JuliaFractalShader from '@/components/JuliaFractalShader.vue'
 import MandelbrotFractalShader from '@/components/MandelbrotFractalShader.vue'
-import VoronoiShader from '@/components/VoronoiShader.vue'
 import ShaderFigure from '@/components/ShaderFigure.vue'
-import SectionHeader from '@/components/app/SectionHeader.vue'
-import AppSpecs from './components/AppSpecs.vue'
-import StatusCard from './components/StatusCard.vue'
+import SimplexShader from '@/components/SimplexShader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import VoronoiShader from '@/components/VoronoiShader.vue'
+
 import FeaturedProject from '../projects/components/FeaturedProject.vue'
 import { featuredProject } from '../projects/projects.ts'
-import { rand } from '@/animation/utils.ts'
-import { markRaw, type Component } from 'vue'
+import AppSpecs from './components/AppSpecs.vue'
+import StatusCard from './components/StatusCard.vue'
 
 const shaders: {
   title: string

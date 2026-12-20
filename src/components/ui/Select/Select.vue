@@ -1,5 +1,4 @@
 <script setup lang="ts" generic="T extends string | number | null">
-import { computed } from 'vue'
 import {
   SelectContent,
   SelectItem,
@@ -11,9 +10,11 @@ import {
   SelectValue,
   SelectViewport,
 } from 'reka-ui'
-import { selectStyles, type SelectVariantProps } from './select.styles'
+import { computed } from 'vue'
+
 import Button from '../Button/Button.vue'
 import Icon from '../Icon/Icon.vue'
+import { selectStyles, type SelectVariantProps } from './select.styles'
 
 export interface SelectOption<T = string> {
   label: string

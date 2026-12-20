@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, type Slot } from 'vue'
+
 import { cardStyles, type CardVariantProps } from './card.styles'
 
 const {

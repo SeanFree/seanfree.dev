@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { useTheme, type ThemeName } from '@/composables/useTheme'
+
+import Button from './ui/Button/Button.vue'
 import Popover from './ui/Popover/Popover.vue'
 import Select, { type SelectOption } from './ui/Select/Select.vue'
-import Button from './ui/Button/Button.vue'
 
 const { setTheme, mode, name, setMode } = useTheme()
 

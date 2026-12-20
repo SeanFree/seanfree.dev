@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 import { useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
+import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+
 import ParticlesWorker from '@/animation/Particles.worker?worker'
 
 const particleCount = 750

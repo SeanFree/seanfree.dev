@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import Card from '@/components/ui/Card/Card.vue'
+import type { IconName } from '@/components/ui/Icon/icons'
+
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
+import Card from '@/components/ui/Card/Card.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
-import type { IconName } from '@/components/ui/Icon/icons'
 
 type ContactItem = {
   to: string

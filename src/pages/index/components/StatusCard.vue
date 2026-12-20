@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Link from '@/components/ui/Link/Link.vue'
-import Icon from '@/components/ui/Icon/Icon.vue'
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
+import Icon from '@/components/ui/Icon/Icon.vue'
+import Link from '@/components/ui/Link/Link.vue'
 </script>
 
 <template>

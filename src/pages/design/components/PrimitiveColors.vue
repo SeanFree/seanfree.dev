@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import ColorRow from './ColorRow.vue'
-import SectionHeader from '@/components/app/SectionHeader.vue'
-import { rampLevels } from '../utils.ts'
 
 import type { UiRampName } from '@/types/ui.ts'
+
+import SectionHeader from '@/components/app/SectionHeader.vue'
+
+import { rampLevels } from '../utils.ts'
+import ColorRow from './ColorRow.vue'
 
 const chromaticRamps: UiRampName[] = [
   'flare-red',

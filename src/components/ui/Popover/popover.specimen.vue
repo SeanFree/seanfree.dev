@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
 import api from 'virtual:component-meta:./Popover.vue'
+
+import ComponentSpecimen from '@/pages/design/components/ComponentSpecimen.vue'
+
 import Button from '../Button/Button.vue'
 import Popover from './Popover.vue'
 </script>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { type Slot } from 'vue'
+
 import ConsoleLabel from './app/ConsoleLabel.vue'
 import Icon from './ui/Icon/Icon.vue'
-import { type Slot } from 'vue'
 
 const { title } = defineProps<{
   title: string

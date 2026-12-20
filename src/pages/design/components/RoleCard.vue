@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import Color from 'colorjs.io'
-import { useTheme } from '@/composables/useTheme'
-import { statusVars, themeVars } from '../utils'
+import { computed } from 'vue'
+
 import type { UiColorRole } from '@/types'
+
+import { useTheme } from '@/composables/useTheme'
+
+import { statusVars, themeVars } from '../utils'
 
 const { roleName } = defineProps<{
   roleName: UiColorRole

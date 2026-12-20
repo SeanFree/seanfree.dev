@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useMutationObserver } from '@vueuse/core'
-import simplex from '@/shaders/simplex.frag'
-import vert from '@/shaders/main.vert'
-import ShaderPanel from './ShaderPanel.vue'
+import { ref } from 'vue'
+
 import { readThemeColor } from '@/animation/utils.ts'
+import vert from '@/shaders/main.vert'
+import simplex from '@/shaders/simplex.frag'
+
+import ShaderPanel from './ShaderPanel.vue'
 
 const colorPrimary = ref<[number, number, number]>()
 const colorSecondary = ref<[number, number, number]>()

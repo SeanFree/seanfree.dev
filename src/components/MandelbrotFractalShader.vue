@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useMutationObserver } from '@vueuse/core'
-import mandelbrot from '@/shaders/mandelbrot.frag'
-import vert from '@/shaders/main.vert'
-import ShaderPanel from './ShaderPanel.vue'
+import { ref } from 'vue'
+
 import { readThemeColor } from '@/animation/utils.ts'
+import vert from '@/shaders/main.vert'
+import mandelbrot from '@/shaders/mandelbrot.frag'
+
+import ShaderPanel from './ShaderPanel.vue'
 
 const colorPrimary = ref<[number, number, number]>()
 const colorSecondary = ref<[number, number, number]>()

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import ConsoleLabel from './app/ConsoleLabel.vue'
+import type { IconName } from './ui/Icon/icons.ts'
+
 import pkg from '../../package.json'
+import ConsoleLabel from './app/ConsoleLabel.vue'
 import ThemeSelector from './ThemeSelector.vue'
 import Icon from './ui/Icon/Icon.vue'
-import type { IconName } from './ui/Icon/icons.ts'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 

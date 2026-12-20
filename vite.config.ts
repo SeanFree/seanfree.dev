@@ -1,13 +1,13 @@
-import { fileURLToPath, URL } from 'node:url'
-
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import glsl from 'vite-plugin-glsl'
-import svg from 'vite-svg-loader'
 import tailwindcss from '@tailwindcss/vite'
-import icons from 'unplugin-icons/vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
 import { FileSystemIconLoader } from 'unplugin-icons/loaders'
+import icons from 'unplugin-icons/vite'
+import { defineConfig } from 'vite'
+import glsl from 'vite-plugin-glsl'
+import vueDevTools from 'vite-plugin-vue-devtools'
+import svg from 'vite-svg-loader'
+
 import { componentMeta } from './plugins/componentMeta'
 
 export default defineConfig({

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ShaderProgram } from '@/animation/ShaderProgram'
+import { usePreferredReducedMotion } from '@vueuse/core'
 import {
   computed,
   onBeforeUnmount,
@@ -10,7 +10,8 @@ import {
 } from 'vue'
 
 import type { ShaderProgramUniforms } from '@/types'
-import { usePreferredReducedMotion } from '@vueuse/core'
+
+import { ShaderProgram } from '@/animation/ShaderProgram'
 
 const {
   fragSource,

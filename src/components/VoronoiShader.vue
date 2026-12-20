@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useMutationObserver } from '@vueuse/core'
-import ShaderPanel from './ShaderPanel.vue'
-import voronoi from '@/shaders/voronoi.frag'
-import vert from '@/shaders/main.vert'
+import { ref } from 'vue'
+
 import { readThemeColor } from '@/animation/utils.ts'
+import vert from '@/shaders/main.vert'
+import voronoi from '@/shaders/voronoi.frag'
+
+import ShaderPanel from './ShaderPanel.vue'
 
 const colorLines = ref<[number, number, number]>()
 

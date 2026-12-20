@@ -1,5 +1,6 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import type { Component } from 'vue'
+
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
 const specimens = import.meta.glob<boolean, string, Component>(
   '@/components/ui/*/*.specimen.vue',

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import pkg from '@root/package.json'
-import { useTheme } from '@/composables/useTheme'
 import { computed } from 'vue'
+
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 import Card from '@/components/ui/Card/Card.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import { useTheme } from '@/composables/useTheme'
 
 const { name: themeName, isDark } = useTheme()
 

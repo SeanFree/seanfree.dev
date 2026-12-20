@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { Slot } from 'vue'
-import { linkStyles, type LinkVariantProps } from './link.styles'
 import type { RouterLinkProps } from 'vue-router'
+
+import { linkStyles, type LinkVariantProps } from './link.styles'
 
 const {
   as = 'a',

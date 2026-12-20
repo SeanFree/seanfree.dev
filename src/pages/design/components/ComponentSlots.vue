@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import SectionHeader from '@/components/app/SectionHeader.vue'
 import type { ComponentApiMember } from '@/types/componentApi'
+
+import SectionHeader from '@/components/app/SectionHeader.vue'
 
 defineProps<{
   name: string

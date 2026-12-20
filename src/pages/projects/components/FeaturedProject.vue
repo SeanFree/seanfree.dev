@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
-import { statusColor } from './utils.ts'
+
 import type { ProjectItem } from '../projects.ts'
+
+import { statusColor } from './utils.ts'
 
 const { project } = defineProps<{
   project: ProjectItem

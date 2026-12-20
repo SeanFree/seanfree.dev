@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Slot } from 'vue'
+
 import {
   CollapsibleContent,
   CollapsibleRoot,
@@ -6,10 +8,9 @@ import {
   type CollapsibleRootProps,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { collapsibleStyles } from './collapsible.styles.ts'
-import Icon from '../Icon/Icon.vue'
 
-import type { Slot } from 'vue'
+import Icon from '../Icon/Icon.vue'
+import { collapsibleStyles } from './collapsible.styles.ts'
 
 defineProps<{
   /** @displayType 'div' | 'span' | 'section' | 'undefined' */

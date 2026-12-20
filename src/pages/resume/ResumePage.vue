@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
-import CvCard from './components/CvCard.vue'
+
 import ContactCard from './components/ContactCard.vue'
-import SkillsCard from './components/SkillsCard.vue'
+import CvCard from './components/CvCard.vue'
 import ExperienceList from './components/ExperienceList.vue'
+import SkillsCard from './components/SkillsCard.vue'
 </script>
 
 <template>
