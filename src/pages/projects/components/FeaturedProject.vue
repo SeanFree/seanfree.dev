@@ -113,7 +113,8 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       <figure
         v-for="(image, i) in images"
         :key="image.url"
-        class="aspect-video overflow-hidden lg:aspect-auto"
+        class="aspect-video overflow-hidden border-2 border-neutral
+          lg:aspect-auto"
         :class="figureLayout[i]"
       >
         <img
