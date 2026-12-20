@@ -13,11 +13,10 @@ import Collapsible from './Collapsible.vue'
       :initial="{
         title: 'Collapsible',
       }"
-      :slots="{
-        default: 'Collapsible Content',
-      }"
       :api
       name="collapsible"
-    />
+    >
+      <div class="p-2">Collapsible Content</div>
+    </ComponentSpecimen>
   </section>
 </template>
