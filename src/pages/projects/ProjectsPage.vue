@@ -25,17 +25,6 @@ import { featuredProject, projects } from './projects.ts'
           <p class="text-base text-contrast sm:text-lg md:text-xl">
             A collection of personal projects and creative coding experiments.
           </p>
-          <button
-            class="mx-auto mt-auto flex self-start px-4 py-3 hazard-tape-danger
-              lg:mx-[initial]"
-          >
-            <span
-              class="flex items-center gap-1.5 bg-ground px-2 py-1 text-danger"
-            >
-              <Icon name="warning" />
-              DANGER: DO NOT CLICK
-            </span>
-          </button>
         </div>
         <CubeAnimation class="shrink" />
       </div>
