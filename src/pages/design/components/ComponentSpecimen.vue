@@ -183,7 +183,7 @@ const setSlot = (slotName: string, value: string) => {
 
     <div
       class="flex min-h-40 items-center justify-center border-2
-        border-neutral-soft checkerboard p-8"
+        border-neutral-soft dot-matrix p-8"
     >
       <component
         :is="component"
