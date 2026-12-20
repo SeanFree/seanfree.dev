@@ -5,17 +5,19 @@ const specimens = import.meta.glob<boolean, string, Component>(
   '@/components/ui/*/*.specimen.vue',
 )
 
-const specimenRoutes: RouteRecordRaw[] = Object.entries(specimens).map(
+export const specimenRoutes: RouteRecordRaw[] = Object.entries(specimens).map(
   ([path, component]) => {
     const folder = path.split('/').at(-2)!
     const slug = folder.toLowerCase()
+    const componentName = folder.toUpperCase()
 
     return {
       path: slug,
       name: `design-components-${slug}`,
       component,
       meta: {
-        title: `DESIGN::${folder.toUpperCase()}`,
+        title: `DESIGN::${componentName}`,
+        label: componentName,
       },
     }
   },

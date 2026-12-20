@@ -1,13 +1,25 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
-import PageNav, { type PageNavGroup } from './components/PageNav.vue'
+import PageNav, {
+  type PageNavGroup,
+  type PageNavItem,
+} from './components/PageNav.vue'
 import { useRoute } from 'vue-router'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import { specimenRoutes } from '@/router/index.ts'
 
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'
 
 const route = useRoute()
+
+const componentItems: PageNavItem[] = specimenRoutes.map(
+  ({ name, meta }) =>
+    ({
+      label: meta!.label,
+      to: { name },
+    }) as PageNavItem,
+)
 
 const sideNavItems: PageNavGroup[] = [
   {
@@ -25,16 +37,7 @@ const sideNavItems: PageNavGroup[] = [
   },
   {
     label: 'COMPONENTS',
-    items: [
-      {
-        label: 'BUTTON',
-        to: { name: 'design-components-button' },
-      },
-      {
-        label: 'CARD',
-        to: { name: 'design-components-card' },
-      },
-    ],
+    items: componentItems,
   },
 ]
 </script>
