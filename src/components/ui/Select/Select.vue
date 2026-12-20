@@ -28,19 +28,21 @@ const {
   options,
   placeholder = '',
   size = selectStyles.defaultVariants.size,
+  variant = selectStyles.defaultVariants.variant,
 } = defineProps<{
   clearable?: boolean
   color?: SelectVariantProps['color']
   options: T[] | SelectOption<T>[]
   placeholder?: string
   size?: SelectVariantProps['size']
+  variant?: SelectVariantProps['variant']
 }>()
 
 defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const styles = computed(() => selectStyles({ clearable, color, size }))
+const styles = computed(() => selectStyles({ clearable, color, size, variant }))
 
 const items = computed(() =>
   options.map((option) =>
