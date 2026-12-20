@@ -21,16 +21,20 @@ export interface SpecimenOverride {
   options?: ComponentApiOption[]
 }
 
-type SlotName = keyof {
-  [K in keyof ComponentInstance<T>['$slots'] as string extends K
+// drop index signatures, which hide the named keys from Omit and keyof
+type NamedOnly<O> = {
+  [K in keyof O as string extends K
     ? never
-    : K]: unknown
-} &
-  string
+    : number extends K
+      ? never
+      : K]: O[K]
+}
+
+type SlotName = keyof NamedOnly<ComponentInstance<T>['$slots']> & string
 
 // the component's own props, without key, ref, class, style etc.
 type OwnProps = Omit<
-  ComponentInstance<T>['$props'],
+  NamedOnly<ComponentInstance<T>['$props']>,
   keyof VNodeProps | keyof AllowedComponentProps
 >
 
