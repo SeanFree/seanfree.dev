@@ -1,4 +1,25 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import type { Component } from 'vue'
+
+const specimens = import.meta.glob<boolean, string, Component>(
+  '@/components/ui/*/*.specimen.vue',
+)
+
+const specimenRoutes: RouteRecordRaw[] = Object.entries(specimens).map(
+  ([path, component]) => {
+    const folder = path.split('/').at(-2)!
+    const slug = folder.toLowerCase()
+
+    return {
+      path: slug,
+      name: `design-components-${slug}`,
+      component,
+      meta: {
+        title: `DESIGN::${folder.toUpperCase()}`,
+      },
+    }
+  },
+)
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -61,25 +82,7 @@ const router = createRouter({
         },
         {
           path: 'components',
-          children: [
-            {
-              path: 'button',
-              name: 'design-components-button',
-              component: () =>
-                import('@/components/ui/Button/Button.specimen.vue'),
-              meta: {
-                title: 'DESIGN::BUTTON',
-              },
-            },
-            {
-              path: 'card',
-              name: 'design-components-card',
-              component: () => import('@/components/ui/Card/card.specimen.vue'),
-              meta: {
-                title: 'DESIGN::CARD',
-              },
-            },
-          ],
+          children: specimenRoutes,
         },
       ],
     },
