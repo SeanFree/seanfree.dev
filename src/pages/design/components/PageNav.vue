@@ -50,7 +50,7 @@ const groups = computed<PageNavGroup[]>(() =>
   <nav>
     <ul
       class="flex gap-2 border-b-2 border-neutral-soft py-2 lg:flex-col lg:gap-0
-        lg:border-t-2 lg:border-b-0 lg:py-0"
+        lg:border-b-0 lg:py-0"
     >
       <template v-if="isLg">
         <Collapsible
@@ -65,7 +65,7 @@ const groups = computed<PageNavGroup[]>(() =>
             :aria-labelledby="
               group.label ? `PageNav-${id}-${group.label}` : undefined
             "
-            class="flex flex-col gap-1 border-b-2 border-b-neutral-soft py-1"
+            class="flex flex-col py-1"
           >
             <li
               v-for="(item, j) in group.items"
