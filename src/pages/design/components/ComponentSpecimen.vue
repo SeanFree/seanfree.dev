@@ -1,0 +1,158 @@
+<script setup lang="ts">
+import type {
+  ComponentApi,
+  ComponentApiOption,
+  ComponentApiProp,
+} from '@/types/componentApi'
+import { computed, reactive, type Component } from 'vue'
+import ComponentEvents from './ComponentEvents.vue'
+import ComponentProps from './ComponentProps.vue'
+import ComponentSlots from './ComponentSlots.vue'
+
+export interface SpecimenOverride {
+  hidden?: boolean
+  options?: ComponentApiOption[]
+}
+
+const {
+  component,
+  api,
+  initial = {},
+  slots = {},
+  overrides = {},
+} = defineProps<{
+  component: Component
+  initial?: Record<string, unknown>
+  api: ComponentApi
+  name: string
+  slots?: Record<string, string>
+  overrides?: Record<string, SpecimenOverride>
+}>()
+
+const parseDefault = (value?: string): unknown => {
+  if (value === undefined) return undefined
+
+  try {
+    return JSON.parse(value)
+  } catch {
+    return undefined
+  }
+}
+
+const visibleProps = computed(() =>
+  api.props.reduce((acc, prop) => {
+    const override = overrides[prop.name]
+
+    if (override?.hidden) return acc
+
+    acc.push(
+      override?.options
+        ? { ...prop, options: override.options, open: false }
+        : prop,
+    )
+    return acc
+  }, [] as ComponentApiProp[]),
+)
+
+const state = reactive<Record<string, unknown>>(
+  api.props.reduce(
+    (acc, prop) => {
+      acc[prop.name] =
+        prop.name in initial ? initial[prop.name] : parseDefault(prop.default)
+
+      return acc
+    },
+    {} as Record<string, unknown>,
+  ),
+)
+
+const slotState = reactive<Record<string, string>>({ ...slots })
+
+const boundProps = computed(() =>
+  Object.entries(state).reduce(
+    (acc, [propName, value]) => {
+      if (value !== undefined) acc[propName] = value
+
+      return acc
+    },
+    {} as Record<string, unknown>,
+  ),
+)
+
+const boundSlots = computed(() =>
+  Object.entries(slotState).reduce(
+    (acc, [slotName, text]) => {
+      if (text) acc[slotName] = text
+
+      return acc
+    },
+    {} as Record<string, string>,
+  ),
+)
+
+type Listeners = {
+  [name: `onUpdate:${string}`]: (value: unknown) => void
+}
+
+const listeners = computed(() =>
+  api.events.reduce((acc, event) => {
+    if (event.name.startsWith('update:')) {
+      acc[`onUpdate:${event.name.slice('update:'.length)}`] = (
+        value: unknown,
+      ) => {
+        state[event.name.slice('update:'.length)] = value
+      }
+    }
+
+    return acc
+  }, {} as Listeners),
+)
+
+const setProp = (propName: string, value: unknown) => {
+  state[propName] = value
+}
+
+const setSlot = (slotName: string, value: string) => {
+  slotState[slotName] = value
+}
+</script>
+
+<template>
+  <div class="flex flex-col gap-4">
+    <p v-if="api.description" class="text-lg text-contrast">
+      {{ api.description }}
+    </p>
+
+    <div
+      class="flex min-h-40 items-center justify-center border-2
+        border-neutral-soft checkerboard p-8"
+    >
+      <component :is="component" v-bind="{ ...boundProps, ...listeners }">
+        <template
+          v-for="(text, slotName) in boundSlots"
+          :key="slotName"
+          #[slotName]
+        >
+          {{ text }}
+        </template>
+      </component>
+    </div>
+
+    <ComponentProps
+      :name
+      :items="visibleProps"
+      :values="state"
+      @update="setProp"
+    />
+
+    <ComponentSlots
+      v-if="api.slots.length"
+      :name
+      :items="api.slots"
+      :values="slotState"
+      @update="setSlot"
+    />
+
+    <ComponentEvents v-if="api.events.length" :name :items="api.events" />
+  </div>
+</template>

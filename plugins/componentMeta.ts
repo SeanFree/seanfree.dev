@@ -61,9 +61,11 @@ const toApiProp = (prop: PropertyMeta): ComponentApiProp => {
     if (type === 'string' || type === 'number') primitives.push(type)
   }
 
+  const displayType = prop.tags.find((tag) => tag.name === 'displayType')?.text
+
   return {
     name: prop.name,
-    type: prop.type,
+    type: displayType ?? prop.type,
     description: prop.description,
     default: prop.default,
     required: prop.required,

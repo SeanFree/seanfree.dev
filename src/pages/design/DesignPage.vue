@@ -25,7 +25,12 @@ const sideNavItems: PageNavGroup[] = [
   },
   {
     label: 'COMPONENTS',
-    items: [],
+    items: [
+      {
+        label: 'BUTTON',
+        to: { name: 'design-components-button' },
+      },
+    ],
   },
 ]
 </script>

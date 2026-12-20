@@ -59,6 +59,20 @@ const router = createRouter({
             },
           ],
         },
+        {
+          path: 'components',
+          children: [
+            {
+              path: 'button',
+              name: 'design-components-button',
+              component: () =>
+                import('@/components/ui/Button/Button.specimen.vue'),
+              meta: {
+                title: 'DESIGN::BUTTON',
+              },
+            },
+          ],
+        },
       ],
     },
   ],
