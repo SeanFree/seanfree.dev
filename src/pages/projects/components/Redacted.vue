@@ -12,7 +12,7 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
         class="flex items-center justify-between gap-2 heading-lg font-display
           text-danger-strong"
       >
-        <div class="mr-2 flex items-center gap-2 wrap-anywhere">
+        <div class="mr-2 flex items-start gap-2 wrap-anywhere">
           <Icon class="size-8 md:size-10" name="warning" />
           4261787465722074686520766f6964
         </div>

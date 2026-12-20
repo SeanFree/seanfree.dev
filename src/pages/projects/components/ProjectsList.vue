@@ -24,7 +24,7 @@ defineProps<{
           class="flex items-center justify-between gap-2 heading-lg font-display
             text-secondary-strong"
         >
-          <div class="flex items-center gap-2">
+          <div class="flex items-start gap-2">
             <Icon
               v-if="project.logo"
               class="size-8 md:size-10"
