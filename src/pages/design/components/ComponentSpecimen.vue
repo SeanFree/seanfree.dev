@@ -22,6 +22,7 @@ const {
   overrides = {},
 } = defineProps<{
   component: Component
+  componentClass?: string
   initial?: Record<string, unknown>
   api: ComponentApi
   name: string
@@ -29,14 +30,22 @@ const {
   overrides?: Record<string, SpecimenOverride>
 }>()
 
-const parseDefault = (value?: string): unknown => {
-  if (value === undefined) return undefined
+type RuntimeProp = { type?: unknown; default?: unknown }
 
-  try {
-    return JSON.parse(value)
-  } catch {
-    return undefined
-  }
+const runtimeProps =
+  (component as { props?: Record<string, RuntimeProp> }).props ?? {}
+
+const resolveDefault = (propName: string): unknown => {
+  const runtimeProp = runtimeProps[propName]
+
+  if (!runtimeProp) return undefined
+
+  const { type, default: value } = runtimeProp
+
+  if (typeof value === 'function' && type !== Function) return value()
+  if (value === undefined && type === Boolean) return false
+
+  return value
 }
 
 const visibleProps = computed(() =>
@@ -58,7 +67,7 @@ const state = reactive<Record<string, unknown>>(
   api.props.reduce(
     (acc, prop) => {
       acc[prop.name] =
-        prop.name in initial ? initial[prop.name] : parseDefault(prop.default)
+        prop.name in initial ? initial[prop.name] : resolveDefault(prop.name)
 
       return acc
     },
@@ -127,7 +136,11 @@ const setSlot = (slotName: string, value: string) => {
       class="flex min-h-40 items-center justify-center border-2
         border-neutral-soft checkerboard p-8"
     >
-      <component :is="component" v-bind="{ ...boundProps, ...listeners }">
+      <component
+        :is="component"
+        v-bind="{ ...boundProps, ...listeners }"
+        :class="componentClass"
+      >
         <template
           v-for="(text, slotName) in boundSlots"
           :key="slotName"
