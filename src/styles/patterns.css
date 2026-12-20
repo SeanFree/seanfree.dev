@@ -57,3 +57,100 @@
     transparent 1px var(--scanline-gap)
   );
 }
+
+@utility blueprint {
+  --grid-size: 16px;
+
+  background-image:
+    linear-gradient(to right, var(--color-neutral-softer) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-neutral-softer) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+@utility blueprint-* {
+  --grid-size: 16px;
+  --grid-color: --value(--color-*, [color]);
+
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+@utility graph-paper {
+  --grid-size: 16px;
+  --grid-major: 4;
+
+  background-image:
+    linear-gradient(to right, var(--color-neutral-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-neutral-soft) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-neutral-softer) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-neutral-softer) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-size) * var(--grid-major))
+      calc(var(--grid-size) * var(--grid-major)),
+    calc(var(--grid-size) * var(--grid-major))
+      calc(var(--grid-size) * var(--grid-major)),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+}
+
+@utility graph-paper-* {
+  --grid-size: 16px;
+  --grid-major: 4;
+  --grid-color: --value(--color-*, [color]);
+  --grid-minor-color: color-mix(in oklch, var(--grid-color) 40%, transparent);
+
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor-color) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-size) * var(--grid-major))
+      calc(var(--grid-size) * var(--grid-major)),
+    calc(var(--grid-size) * var(--grid-major))
+      calc(var(--grid-size) * var(--grid-major)),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+}
+
+@utility dot-matrix {
+  --dot-size: 16px;
+  --dot-major: 4;
+
+  background-image:
+    radial-gradient(circle, var(--color-neutral-soft) 2px, transparent 2.5px),
+    radial-gradient(
+      circle,
+      var(--color-neutral-softer) 1px,
+      transparent 1.5px
+    );
+  background-size:
+    calc(var(--dot-size) * var(--dot-major))
+      calc(var(--dot-size) * var(--dot-major)),
+    var(--dot-size) var(--dot-size);
+  background-position:
+    calc(var(--dot-size) * var(--dot-major) / -2)
+      calc(var(--dot-size) * var(--dot-major) / -2),
+    calc(var(--dot-size) / -2) calc(var(--dot-size) / -2);
+}
+
+@utility dot-matrix-* {
+  --dot-size: 16px;
+  --dot-major: 4;
+  --dot-color: --value(--color-*, [color]);
+  --dot-minor-color: color-mix(in oklch, var(--dot-color) 40%, transparent);
+
+  background-image:
+    radial-gradient(circle, var(--dot-color) 2px, transparent 2.5px),
+    radial-gradient(circle, var(--dot-minor-color) 1px, transparent 1.5px);
+  background-size:
+    calc(var(--dot-size) * var(--dot-major))
+      calc(var(--dot-size) * var(--dot-major)),
+    var(--dot-size) var(--dot-size);
+  background-position:
+    calc(var(--dot-size) * var(--dot-major) / -2)
+      calc(var(--dot-size) * var(--dot-major) / -2),
+    calc(var(--dot-size) / -2) calc(var(--dot-size) / -2);
+}
