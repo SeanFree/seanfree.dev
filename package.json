@@ -33,6 +33,7 @@
     "vue-router": "^5.2.0"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@iconify-json/tdesign": "^1.2.20",
     "@tailwindcss/vite": "^4.3.3",
     "@terrazzo/token-types": "^2.11.0",

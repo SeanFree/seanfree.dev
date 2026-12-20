@@ -1,3 +1,4 @@
+import { cloudflare } from '@cloudflare/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { fileURLToPath, URL } from 'node:url'
@@ -30,6 +31,7 @@ export default defineConfig({
     }),
     tailwindcss(),
     vueDevTools(),
+    cloudflare(),
   ],
   resolve: {
     alias: {
