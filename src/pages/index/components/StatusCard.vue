@@ -17,7 +17,7 @@ import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
     <Link
       as="a"
       class="mt-auto w-full justify-center"
-      color="neutral-inverted"
+      color="inverted"
       to="mailto:seanfree@seanfree.dev"
       variant="outline"
     >
