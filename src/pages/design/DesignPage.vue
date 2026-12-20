@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SectionHeader from '@/components/SectionHeader.vue'
+import SectionHeader from '@/components/app/SectionHeader.vue'
 import PageNav, { type PageNavGroup } from './components/PageNav.vue'
 import { useRoute } from 'vue-router'
 import Icon from '@/components/ui/Icon/Icon.vue'

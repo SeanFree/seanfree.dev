@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SectionHeader from '@/components/SectionHeader.vue'
+import SectionHeader from '@/components/app/SectionHeader.vue'
 
 interface FontFamily {
   name: string

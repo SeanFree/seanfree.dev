@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card/Card.vue'
 import ExperienceCard, { type ExperienceItem } from './ExperienceCard.vue'
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
+import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 
 const items: ExperienceItem[] = [
   {

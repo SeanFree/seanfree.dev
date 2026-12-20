@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Card from '@/components/ui/Card/Card.vue'
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
+import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 
 type SkillItem = {
   label: string

@@ -1,4 +1,4 @@
-import type { ProjectItem } from './ProjectsList.vue'
+import type { ProjectItem } from '../projects'
 
 export const statusColor: Record<ProjectItem['status'], string> = {
   LIVE: 'bg-primary-strong',

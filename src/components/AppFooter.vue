@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
+import ConsoleLabel from './app/ConsoleLabel.vue'
 import pkg from '../../package.json'
 import ThemeSelector from './ThemeSelector.vue'
 import Icon from './ui/Icon/Icon.vue'

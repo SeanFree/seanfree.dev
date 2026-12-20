@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import RoleCard from './RoleCard.vue'
-import SectionHeader from '@/components/SectionHeader.vue'
+import SectionHeader from '@/components/app/SectionHeader.vue'
 </script>
 
 <script setup lang="ts"></script>

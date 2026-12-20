@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ConsoleLabel from '@/components/ui/ConsoleLabel/ConsoleLabel.vue'
+import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
 const cubeCount = 10

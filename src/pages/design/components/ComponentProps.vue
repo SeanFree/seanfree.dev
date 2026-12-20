@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import SectionHeader from '@/components/SectionHeader.vue'
+import SectionHeader from '@/components/app/SectionHeader.vue'
 import Button from '@/components/ui/Button/Button.vue'
 import Select from '@/components/ui/Select/Select.vue'
 import type { ComponentApiOption, ComponentApiProp } from '@/types/componentApi'

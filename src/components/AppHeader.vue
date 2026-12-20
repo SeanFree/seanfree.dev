@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import ConsoleLabel from './ui/ConsoleLabel/ConsoleLabel.vue'
+import ConsoleLabel from './app/ConsoleLabel.vue'
 import Link from './ui/Link/Link.vue'
 import Icon from './ui/Icon/Icon.vue'
 
