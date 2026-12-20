@@ -36,7 +36,7 @@ defineProps<{
         </span>
       </h4>
     </template>
-    <ul class="list-inside list-square pl-2 text-contrast">
+    <ul class="list-inside list-square space-y-2 pl-2 text-contrast">
       <li v-for="(note, i) in item.notes" :key="i">
         {{ note }}
       </li>
