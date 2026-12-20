@@ -3,6 +3,7 @@ import type { VariantProps } from 'tailwind-variants'
 
 export const selectStyles = tv({
   slots: {
+    root: 'relative inline-flex',
     base: 'text-base/5 text-neutral-strongest focus-ring',
     trigger: [
       'group inline-flex h-8 min-w-32 items-center justify-between gap-2 px-3',
@@ -32,8 +33,12 @@ export const selectStyles = tv({
     ],
     itemText: 'truncate',
     itemIndicator: 'absolute right-2 text-(--select-accent)',
+    clear: 'absolute inset-y-0 right-9 my-auto h-fit',
   },
   variants: {
+    clearable: {
+      true: { trigger: 'gap-10' },
+    },
     color: {
       primary: '[--select-accent:var(--color-primary-strong)]',
       secondary: '[--select-accent:var(--color-secondary-strong)]',
@@ -50,6 +55,7 @@ export const selectStyles = tv({
     },
   },
   defaultVariants: {
+    clearable: false,
     color: 'primary',
     size: 'md',
   },

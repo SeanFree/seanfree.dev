@@ -12,6 +12,7 @@ import {
   SelectViewport,
 } from 'reka-ui'
 import { selectStyles, type SelectVariantProps } from './select.styles'
+import Button from '../Button/Button.vue'
 import Icon from '../Icon/Icon.vue'
 
 export interface SelectOption<T = string> {
@@ -21,11 +22,13 @@ export interface SelectOption<T = string> {
 }
 
 const {
+  clearable = false,
   color = selectStyles.defaultVariants.color,
   options,
   placeholder = '',
   size = selectStyles.defaultVariants.size,
 } = defineProps<{
+  clearable?: boolean
   color?: SelectVariantProps['color']
   options: T[] | SelectOption<T>[]
   placeholder?: string
@@ -36,7 +39,7 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const styles = computed(() => selectStyles({ color, size }))
+const styles = computed(() => selectStyles({ clearable, color, size }))
 
 const items = computed(() =>
   options.map((option) =>
@@ -49,10 +52,23 @@ const items = computed(() =>
 
 <template>
   <SelectRoot v-model="model">
-    <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
-      <SelectValue :class="styles.value()" :placeholder />
-      <Icon name="caretDown" :class="styles.icon()" />
-    </SelectTrigger>
+    <div :class="styles.root()">
+      <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
+        <SelectValue :class="styles.value()" :placeholder />
+        <Icon name="caretDown" :class="styles.icon()" />
+      </SelectTrigger>
+
+      <Button
+        v-if="clearable && model !== undefined"
+        :class="styles.clear()"
+        variant="ghost"
+        color="neutral"
+        size="sm"
+        start-icon="close"
+        aria-label="Clear selection"
+        @click="model = undefined"
+      />
+    </div>
 
     <SelectPortal>
       <SelectContent

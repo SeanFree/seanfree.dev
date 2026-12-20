@@ -128,6 +128,8 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
               />
               <Select
                 v-else-if="row.kind === 'select'"
+                clearable
+                class="w-40"
                 size="sm"
                 placeholder="default"
                 :aria-label="row.name"
@@ -152,8 +154,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
 
               <Button
                 v-if="
-                  row.kind !== 'toggle' &&
-                  row.kind !== 'none' &&
+                  (row.kind === 'text' || row.kind === 'number') &&
                   values[row.name] !== undefined
                 "
                 variant="ghost"
