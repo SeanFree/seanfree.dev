@@ -7,15 +7,15 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "deploy": "pnpm build && wrangler deploy",
+    "deploy": "cf deploy",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build",
+    "type-check": "cf workers types && vue-tsc --build",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "lint:stylelint": "stylelint \"src/**/*.css\" --fix --cache",
     "format": "prettier --write --experimental-cli src/",
-    "worker:types": "wrangler types worker/configuration.d.ts"
+    "worker:types": "cf workers types"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
@@ -42,6 +42,7 @@
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.8.1",
+    "cf": "^1.2.0",
     "eslint": "^10.9.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
