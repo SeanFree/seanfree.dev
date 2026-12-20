@@ -7,7 +7,7 @@ export const selectStyles = tv({
     trigger: [
       'group inline-flex h-8 min-w-32 items-center justify-between gap-2 px-3',
       'state-layer-neutral-soft bg-neutral-soft',
-      'cursor-pointer data-placeholder:text-neutral',
+      'cursor-pointer font-mono data-placeholder:text-neutral-strong',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
@@ -25,7 +25,7 @@ export const selectStyles = tv({
     ],
     viewport: 'p-1',
     item: [
-      'flex items-center py-1.5 ps-2 pe-8',
+      'flex items-center py-1.5 ps-2 pe-8 font-mono',
       `state-layer-(color:--select-accent) cursor-pointer outline-hidden
       select-none`,
       'data-disabled:pointer-events-none data-disabled:opacity-50',
