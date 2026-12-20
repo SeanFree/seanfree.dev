@@ -6,7 +6,8 @@ export const selectStyles = tv({
     root: 'relative inline-flex',
     base: 'text-base/5 text-neutral-strongest focus-ring',
     trigger: [
-      'group inline-flex h-8 min-w-32 items-center justify-between gap-2 px-3',
+      `group inline-flex h-8 min-w-32 items-center justify-between gap-2 pr-2
+      pl-3`,
       'state-layer-neutral-soft bg-neutral-soft',
       'cursor-pointer font-mono data-placeholder:text-neutral-strong',
       'focus-ring data-[state=open]:focus-ring',
@@ -33,7 +34,7 @@ export const selectStyles = tv({
     ],
     itemText: 'truncate',
     itemIndicator: 'absolute right-2 text-(--select-accent)',
-    clear: 'absolute inset-y-0 right-9 my-auto h-fit',
+    clear: 'absolute inset-y-0 right-8 my-auto h-fit p-1!',
   },
   variants: {
     clearable: {
