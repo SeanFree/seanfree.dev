@@ -5,7 +5,6 @@ import { type Slot } from 'vue'
 
 const { title } = defineProps<{
   title: string
-  tags?: string[]
 }>()
 
 defineSlots<{
@@ -24,17 +23,8 @@ defineSlots<{
     >
       <Icon name="star" class="text-primary-strong" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
-      <div
-        v-if="tags?.length"
-        class="flex w-full flex-wrap items-center justify-end"
-      >
-        <span
-          v-for="tag in tags"
-          :key="tag"
-          class="gap-1 font-mono text-sm text-contrast"
-        >
-          [{{ tag }}]
-        </span>
+      <div class="flex w-full flex-wrap items-center justify-end">
+        <span class="gap-1 font-mono text-sm text-contrast">[WebGL]</span>
       </div>
     </figcaption>
   </figure>

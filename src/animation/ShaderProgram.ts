@@ -297,7 +297,7 @@ export class ShaderProgram {
     this.gl.deleteProgram(this.program)
   }
 
-  private render() {
+  render() {
     try {
       this.time++
       this.setUniform('uTime', this.time)

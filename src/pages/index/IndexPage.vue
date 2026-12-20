@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import SimplexShader from '@/components/SimplexShader.vue'
+import JuliaFractalShader from '@/components/JuliaFractalShader.vue'
+import MandelbrotFractalShader from '@/components/MandelbrotFractalShader.vue'
 import VoronoiShader from '@/components/VoronoiShader.vue'
 import ShaderFigure from '@/components/ShaderFigure.vue'
 import SectionHeader from '@/components/SectionHeader.vue'
@@ -8,6 +10,38 @@ import StatusCard from './components/StatusCard.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import FeaturedProject from '../projects/components/FeaturedProject.vue'
 import { featuredProject } from '../projects/projects.ts'
+import { rand } from '@/animation/utils.ts'
+import { markRaw, type Component } from 'vue'
+
+const shaders: {
+  title: string
+  component: Component
+}[] = [
+  {
+    title: 'SIMPLEX',
+    component: markRaw(SimplexShader),
+  },
+  {
+    title: 'JULIA',
+    component: markRaw(JuliaFractalShader),
+  },
+  {
+    title: 'MANDELBROT',
+    component: markRaw(MandelbrotFractalShader),
+  },
+  {
+    title: 'VORONOI',
+    component: markRaw(VoronoiShader),
+  },
+]
+
+const shaderIndex1 = Math.floor(rand(shaders.length))
+let shaderIndex2 = Math.floor(rand(shaders.length - 1))
+
+if (shaderIndex2 === shaderIndex1) shaderIndex2++
+
+const shader1 = shaders[shaderIndex1]
+const shader2 = shaders[shaderIndex2]
 </script>
 
 <template>
@@ -71,18 +105,16 @@ import { featuredProject } from '../projects/projects.ts'
       <ShaderFigure
         class="col-span-12 min-h-96 md:col-span-6 lg:col-span-3 lg:row-span-2
           lg:row-start-2"
-        title="SIMPLEX"
-        :tags="['webgl']"
+        :title="shader1!.title"
       >
-        <SimplexShader class="min-h-0 flex-1" />
+        <component :is="shader1!.component" class="min-h-0 flex-1" />
       </ShaderFigure>
       <ShaderFigure
         class="col-span-12 min-h-96 md:col-span-6 lg:col-span-6 lg:row-span-2
           lg:row-start-2"
-        title="VORONOI"
-        :tags="['webgl']"
+        :title="shader2!.title"
       >
-        <VoronoiShader class="min-h-0 flex-1" />
+        <component :is="shader2!.component" class="min-h-0 flex-1" />
       </ShaderFigure>
       <StatusCard
         class="col-span-12 md:col-span-6 lg:col-span-3 lg:col-start-10
