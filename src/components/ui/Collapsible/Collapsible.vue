@@ -12,6 +12,7 @@ import Icon from '../Icon/Icon.vue'
 import type { Slot } from 'vue'
 
 defineProps<{
+  /** @displayType 'div' | 'span' | 'section' | 'undefined' */
   as?: CollapsibleRootProps['as']
   title?: string
   defaultOpen?: boolean
