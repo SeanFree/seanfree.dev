@@ -27,7 +27,7 @@ const options: SelectOption<ThemeName>[] = [
 </script>
 
 <template>
-  <Popover :collision-padding="8">
+  <Popover :collision-padding="8" :padded="false" arrow>
     <template #trigger>
       <Button
         aria-label="Update theme"
@@ -36,7 +36,7 @@ const options: SelectOption<ThemeName>[] = [
         variant="ghost"
       />
     </template>
-    <div class="flex flex-col items-end gap-2 md:gap-4">
+    <div class="flex flex-col items-end gap-2 p-2">
       <label class="flex w-full flex-col gap-1">
         <span class="font-mono text-xs">THEME</span>
         <Select
@@ -53,6 +53,7 @@ const options: SelectOption<ThemeName>[] = [
           type="button"
           aria-label="Dark mode"
           start-icon="dark"
+          size="sm"
           :variant="mode === 'dark' ? 'solid' : 'ghost'"
           @click="setMode('dark')"
         >
@@ -62,6 +63,7 @@ const options: SelectOption<ThemeName>[] = [
           type="button"
           aria-label="Light mode"
           start-icon="light"
+          size="sm"
           :variant="mode === 'light' ? 'solid' : 'ghost'"
           @click="setMode('light')"
         >
@@ -71,6 +73,7 @@ const options: SelectOption<ThemeName>[] = [
           type="button"
           aria-label="Dark mode"
           start-icon="contrast"
+          size="sm"
           :variant="mode === 'auto' ? 'solid' : 'ghost'"
           @click="setMode('auto')"
         >
