@@ -36,13 +36,10 @@ const pickStylesheet = (selector: string) => {
   let src = null
 
   sheets: for (const stylesheet of document.styleSheets) {
-    if (stylesheet.href) continue
+    if (stylesheet.href && new URL(stylesheet.href).origin !== location.origin)
+      continue
     for (const rule of stylesheet.cssRules) {
-      if (
-        'selectorText' in rule &&
-        // oxlint-disable-next-line no-useless-escape
-        rule.selectorText === selector
-      ) {
+      if ('selectorText' in rule && rule.selectorText === selector) {
         src = rule.cssText
         break sheets
       }
