@@ -41,19 +41,19 @@ type OwnProps = Omit<
 >
 
 const {
-  component,
   api,
+  component,
   initial = {},
-  slots = {},
   overrides = {},
+  slots = {},
 } = defineProps<{
+  api: ComponentApi
   component: T
   componentClass?: string
   initial?: Partial<OwnProps>
-  api: ComponentApi
   name: string
-  slots?: Partial<Record<SlotName, string>>
   overrides?: Partial<Record<keyof OwnProps, SpecimenOverride>>
+  slots?: Partial<Record<SlotName, string>>
 }>()
 
 // slots passed to the specimen are forwarded to the component
@@ -62,7 +62,7 @@ const forwardedSlots =
 
 const forwardedSlotNames = Object.keys(forwardedSlots) as SlotName[]
 
-type RuntimeProp = { type?: unknown; default?: unknown }
+type RuntimeProp = { default?: unknown; type?: unknown }
 
 const runtimeProps =
   (component as { props?: Record<string, RuntimeProp> }).props ?? {}
@@ -72,7 +72,7 @@ const resolveDefault = (propName: string): unknown => {
 
   if (!runtimeProp) return undefined
 
-  const { type, default: value } = runtimeProp
+  const { default: value, type } = runtimeProp
 
   if (typeof value === 'function' && type !== Function) return value()
   if (value === undefined && type === Boolean) return false
@@ -92,7 +92,7 @@ const visibleProps = computed(() =>
 
     acc.push(
       override?.options
-        ? { ...prop, options: override.options, open: false }
+        ? { ...prop, open: false, options: override.options }
         : prop,
     )
     return acc
@@ -209,21 +209,21 @@ const setSlot = (slotName: string, value: string) => {
     </div>
 
     <ComponentProps
-      :name
-      :items="visibleProps"
-      :values="state"
       :defaults
+      :items="visibleProps"
+      :name
+      :values="state"
       @update="setProp"
     />
 
     <ComponentSlots
       v-if="api.slots.length"
-      :name
       :items="api.slots"
+      :name
       :values="slotState"
       @update="setSlot"
     />
 
-    <ComponentEvents v-if="api.events.length" :name :items="api.events" />
+    <ComponentEvents v-if="api.events.length" :items="api.events" :name />
   </div>
 </template>

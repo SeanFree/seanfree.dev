@@ -16,24 +16,24 @@ import AppSpecs from './components/AppSpecs.vue'
 import StatusCard from './components/StatusCard.vue'
 
 const shaders: {
-  title: string
   component: Component
+  title: string
 }[] = [
   {
-    title: 'SIMPLEX',
     component: markRaw(SimplexShader),
+    title: 'SIMPLEX',
   },
   {
-    title: 'JULIA',
     component: markRaw(JuliaFractalShader),
+    title: 'JULIA',
   },
   {
-    title: 'MANDELBROT',
     component: markRaw(MandelbrotFractalShader),
+    title: 'MANDELBROT',
   },
   {
-    title: 'VORONOI',
     component: markRaw(VoronoiShader),
+    title: 'VORONOI',
   },
 ]
 
@@ -68,9 +68,9 @@ const shader2 = shaders[shaderIndex2]
 
         <div class="col-span-6 flex flex-col items-end">
           <img
-            src="/sean-free-photo.png"
-            class="size-24 grayscale-100 md:size-32"
             alt="Portrait of Sean Free"
+            class="size-24 grayscale-100 md:size-32"
+            src="/sean-free-photo.png"
           />
           <p
             class="w-full text-right font-wildcard text-4xl text-contrast
@@ -90,8 +90,8 @@ const shader2 = shaders[shaderIndex2]
         </p>
       </div>
       <div
-        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
         aria-hidden="true"
+        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
       />
     </section>
     <section class="grid grid-cols-12 gap-4 lg:grid-rows-[auto_1fr_auto]">
@@ -101,7 +101,7 @@ const shader2 = shaders[shaderIndex2]
         text="dev::SAMPLES"
       >
         <template #end>
-          <Icon name="star" class="text-primary-strong" />
+          <Icon class="text-primary-strong" name="star" />
         </template>
       </SectionHeader>
       <ShaderFigure
@@ -128,7 +128,7 @@ const shader2 = shaders[shaderIndex2]
       />
     </section>
     <section class="flex flex-col gap-4">
-      <SectionHeader text="dev::FEATURED" as="h2" />
+      <SectionHeader as="h2" text="dev::FEATURED" />
       <FeaturedProject :project="featuredProject" />
     </section>
   </div>

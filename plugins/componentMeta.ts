@@ -66,14 +66,14 @@ const toApiProp = (prop: PropertyMeta): ComponentApiProp => {
   const displayType = prop.tags.find((tag) => tag.name === 'displayType')?.text
 
   return {
-    name: prop.name,
-    type: displayType ?? prop.type,
-    description: prop.description,
     default: prop.default,
-    required: prop.required,
+    description: prop.description,
+    name: prop.name,
+    open,
     options: options.length ? options : undefined,
     primitives,
-    open,
+    required: prop.required,
+    type: displayType ?? prop.type,
   }
 }
 
@@ -88,48 +88,8 @@ export const componentMeta = (): Plugin => {
     (checker ??= createChecker(tsconfig, { schema: true }))
 
   return {
-    name: 'component-meta',
     enforce: 'pre',
-
-    async resolveId(id, importer) {
-      if (!id.startsWith(prefix)) return
-
-      const resolved = await this.resolve(id.slice(prefix.length), importer, {
-        skipSelf: true,
-      })
-
-      if (!resolved) return
-
-      return resolvedPrefix + resolved.id + resolvedSuffix
-    },
-
-    load(id) {
-      if (!id.startsWith(resolvedPrefix)) return
-
-      const file = id.slice(resolvedPrefix.length, -resolvedSuffix.length)
-
-      this.addWatchFile(file)
-
-      const meta = getChecker().getComponentMeta(file)
-      const api: ComponentApi = {
-        description: meta.description ?? '',
-        props: meta.props.filter((prop) => !prop.global).map(toApiProp),
-        slots: meta.slots.map(({ name, type, description }) => ({
-          name,
-          type,
-          description,
-        })),
-        events: meta.events.map(({ name, type, description }) => ({
-          name,
-          type,
-          description,
-        })),
-      }
-
-      return `export default ${JSON.stringify(api)}`
-    },
-
-    hotUpdate({ file, read, modules }) {
+    hotUpdate({ file, modules, read }) {
       if (!checker || !/\.(vue|ts)$/.test(file)) return
 
       return (async () => {
@@ -144,6 +104,46 @@ export const componentMeta = (): Plugin => {
 
         return [...modules, ...metaModules]
       })()
+    },
+
+    load(id) {
+      if (!id.startsWith(resolvedPrefix)) return
+
+      const file = id.slice(resolvedPrefix.length, -resolvedSuffix.length)
+
+      this.addWatchFile(file)
+
+      const meta = getChecker().getComponentMeta(file)
+      const api: ComponentApi = {
+        description: meta.description ?? '',
+        events: meta.events.map(({ description, name, type }) => ({
+          description,
+          name,
+          type,
+        })),
+        props: meta.props.filter((prop) => !prop.global).map(toApiProp),
+        slots: meta.slots.map(({ description, name, type }) => ({
+          description,
+          name,
+          type,
+        })),
+      }
+
+      return `export default ${JSON.stringify(api)}`
+    },
+
+    name: 'component-meta',
+
+    async resolveId(id, importer) {
+      if (!id.startsWith(prefix)) return
+
+      const resolved = await this.resolve(id.slice(prefix.length), importer, {
+        skipSelf: true,
+      })
+
+      if (!resolved) return
+
+      return resolvedPrefix + resolved.id + resolvedSuffix
     },
   }
 }

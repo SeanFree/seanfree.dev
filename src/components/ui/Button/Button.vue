@@ -8,26 +8,26 @@ import Icon from '../Icon/Icon.vue'
 import { buttonStyles, type ButtonVariantProps } from './button.styles'
 
 const {
-  variant = buttonStyles.defaultVariants.variant,
   color = buttonStyles.defaultVariants.color,
-  rounded = buttonStyles.defaultVariants.rounded,
-  startIcon,
   endIcon,
+  rounded = buttonStyles.defaultVariants.rounded,
+  size = buttonStyles.defaultVariants.size,
+  startIcon,
   to,
   type = 'button',
-  size = buttonStyles.defaultVariants.size,
+  variant = buttonStyles.defaultVariants.variant,
 } = defineProps<{
-  variant?: ButtonVariantProps['variant']
   color?: ButtonVariantProps['color']
-  rounded?: boolean
-  /** @displayType IconName */
-  startIcon?: IconName
   /** @displayType IconName */
   endIcon?: IconName
+  rounded?: boolean
+  size?: ButtonVariantProps['size']
+  /** @displayType IconName */
+  startIcon?: IconName
   /** @displayType RouteLocationRaw */
   to?: RouterLinkProps['to']
   type?: HTMLButtonElement['type']
-  size?: ButtonVariantProps['size']
+  variant?: ButtonVariantProps['variant']
 }>()
 
 const slots = defineSlots<{
@@ -40,18 +40,18 @@ const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
 
 const styles = computed(() =>
   buttonStyles({
-    variant,
     color,
-    size,
-    rounded,
-    startIcon: !!startIcon || iconOnly.value,
     endIcon: !!endIcon || iconOnly.value,
+    rounded,
+    size,
+    startIcon: !!startIcon || iconOnly.value,
+    variant,
   }),
 )
 </script>
 
 <template>
-  <component :is="tag" :type="to ? undefined : type" :to :class="styles">
+  <component :is="tag" :class="styles" :to :type="to ? undefined : type">
     <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
     <Icon v-if="endIcon" :name="endIcon" :size />

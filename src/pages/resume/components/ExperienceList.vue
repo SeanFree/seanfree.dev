@@ -7,10 +7,8 @@ import ExperienceCard, { type ExperienceItem } from './ExperienceCard.vue'
 const items: ExperienceItem[] = [
   {
     companyName: 'Rialtic',
-    position: 'Senior SWE',
-    dateStart: 'June 2025',
     dateEnd: 'Present',
-    url: 'https://rialtic.io',
+    dateStart: 'June 2025',
     notes: [
       'Maintained pnpm monorepo of Nuxt, Vue, and TypeScript apps and Rialtic’s internal design system',
       'Rebuilt design system tooling with Nuxt UI and TailwindCSS, documented with Nuxt Content, and a custom MCP server',
@@ -23,13 +21,13 @@ const items: ExperienceItem[] = [
       'Shipped weekly behind Unleash and GitLab feature flags using GitLab CI and Cloudflare',
       'Architected an interactive policy engine visualization with VueFlow, collaborating with the engines team',
     ],
+    position: 'Senior SWE',
+    url: 'https://rialtic.io',
   },
   {
     companyName: 'JumpCloud',
-    position: 'SWE III → Senior SWE',
-    dateStart: 'Sep 2021',
     dateEnd: 'May 2025',
-    url: 'https://jumpcloud.com/',
+    dateStart: 'Sep 2021',
     notes: [
       'Lead engineer on a rebuild of the internal design system, partnering with the VP of UX and a staff product',
       'Built a design token library with TailwindCSS and TypeScript, documented with Storybook',
@@ -42,13 +40,13 @@ const items: ExperienceItem[] = [
       'Integrated FullStory into UI apps and configured tracking for my team’s pages',
       'Mentored junior and mid-level engineers, helped with growth plans and objectives, interviewed full-stack candidates',
     ],
+    position: 'SWE III → Senior SWE',
+    url: 'https://jumpcloud.com/',
   },
   {
     companyName: 'Thrive',
-    position: 'Fullstack SWE',
-    dateStart: 'Jun 2021',
     dateEnd: 'Sep 2021',
-    url: 'https://thrivenextgen.com/',
+    dateStart: 'Jun 2021',
     notes: [
       'Built and maintained SharePoint tenants for clients',
       'Delivered custom UI solutions using SharePoint Framework, React, and TypeScript',
@@ -56,13 +54,13 @@ const items: ExperienceItem[] = [
       'Actively gathered client feedback and delivered iterative feature updates',
       'Developed an OKR management app for Microsoft Teams, with real-time streaming updates using WebSockets',
     ],
+    position: 'Fullstack SWE',
+    url: 'https://thrivenextgen.com/',
   },
   {
     companyName: 'Unum',
-    position: 'SWE I → SWE II',
-    dateStart: 'Apr 2019',
     dateEnd: 'Jun 2021',
-    url: 'https://unum.com/',
+    dateStart: 'Apr 2019',
     notes: [
       'Architected a design token library for design system compliance in React and Vue apps',
       'Targeted WCAG AA, fixing audit-team findings and automating basic checks with Pa11y',
@@ -73,13 +71,13 @@ const items: ExperienceItem[] = [
       'Ran A/B tests with Optimizely on consumer-facing apps',
       'Built a Vue employer portal for managing insurance policies, working within HIPAA requirements',
     ],
+    position: 'SWE I → SWE II',
+    url: 'https://unum.com/',
   },
   {
     companyName: 'Sparq (formerly RSI)',
-    position: 'Assoc. Consultant → Consultant',
-    dateStart: 'Feb 2017',
     dateEnd: 'Apr 2019',
-    url: 'https://teamsparq.com/',
+    dateStart: 'Feb 2017',
     notes: [
       'Built and maintained design system component libraries',
       'Built research and listings UI apps (AngularJS, React) for Cars.com and ran Optimizely A/B tests',
@@ -90,19 +88,21 @@ const items: ExperienceItem[] = [
       'Contributed to Java microservices and a Node.js API gateway',
       'Built UI for Enterprise Holdings (AngularJS, Google Maps API), led daily production deployments with Jenkins',
     ],
+    position: 'Assoc. Consultant → Consultant',
+    url: 'https://teamsparq.com/',
   },
   {
     companyName: 'OSLA (formerly Alison South Marketing)',
-    position: 'Web Dev',
-    dateStart: 'Nov 2016',
     dateEnd: 'Feb 2017',
-    url: 'https://oslaagency.com/',
+    dateStart: 'Nov 2016',
     notes: [
       'Maintained web presence for 30 small businesses on WordPress and static HTML, including titles, meta tags, web manifests, and HTTPS certificates',
       'Introduced Google Analytics to client sites and managed it, building on semantic, mobile-first HTML',
       'Developed custom WordPress themes to align with client branding',
       'Designed sites and logos for new clients in Adobe Illustrator and InVision',
     ],
+    position: 'Web Dev',
+    url: 'https://oslaagency.com/',
   },
 ]
 </script>
@@ -112,10 +112,10 @@ const items: ExperienceItem[] = [
     <ExperienceCard
       v-for="(item, i) in items"
       :key="item.companyName"
-      :item
       :index="items.length - i"
+      :item
     />
-    <Card variant="marker" color="primary">
+    <Card color="primary" variant="marker">
       <template #header>
         <ConsoleLabel variant="comment">cv::EDUCATION</ConsoleLabel>
       </template>

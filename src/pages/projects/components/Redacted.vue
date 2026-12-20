@@ -13,14 +13,14 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
           text-danger-strong"
       >
         <div class="mr-2 flex items-center gap-2 wrap-anywhere">
-          <Icon name="warning" class="size-8 md:size-10" />
+          <Icon class="size-8 md:size-10" name="warning" />
           4261787465722074686520766f6964
         </div>
 
         <span class="flex items-center gap-2 font-mono text-sm text-contrast">
           <span
-            class="block size-2 animate-pulse bg-danger"
             aria-hidden="true"
+            class="block size-2 animate-pulse bg-danger"
           />
           [REDACTED]
         </span>
@@ -31,9 +31,9 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
         <span
           v-for="width in redactedLines"
           :key="width"
+          aria-hidden="true"
           class="block h-4 bg-danger"
           :class="width"
-          aria-hidden="true"
         />
       </p>
 
@@ -46,9 +46,9 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
           >
             <span class="sr-only">[REDACTED]</span>
             <span
+              aria-hidden="true"
               class="block h-3 bg-danger"
               :class="width"
-              aria-hidden="true"
             />
           </li>
         </ul>

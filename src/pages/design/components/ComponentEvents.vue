@@ -4,15 +4,15 @@ import type { ComponentApiMember } from '@/types/componentApi'
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
 defineProps<{
-  name: string
   items: ComponentApiMember[]
+  name: string
 }>()
 
 const headings = ['EVENT', 'TYPE']
 </script>
 
 <template>
-  <div class="scroll-x focus-ring" role="region" aria-label="Events">
+  <div aria-label="Events" class="scroll-x focus-ring" role="region">
     <SectionHeader as="h4" :text="`${name}::EVENTS`" />
     <table class="w-full">
       <thead>

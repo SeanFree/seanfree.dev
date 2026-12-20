@@ -7,7 +7,7 @@ import Card from '@/components/ui/Card/Card.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import { useTheme } from '@/composables/useTheme'
 
-const { name: themeName, isDark } = useTheme()
+const { isDark, name: themeName } = useTheme()
 
 const primaryColors = [
   'bg-primary-softer',
@@ -35,27 +35,27 @@ const neutralColors = [
 
 const specs = computed(() => [
   {
-    label: 'STACK',
     description: 'Vue / TS / WebGL',
+    label: 'STACK',
   },
   {
-    label: 'VERSION',
     description: pkg.version,
+    label: 'VERSION',
   },
   {
-    label: 'BUILD DATE',
     description: __BUILD_DATE__,
+    label: 'BUILD DATE',
   },
   {
-    label: 'THEME',
     description: `${themeName.value}${isDark.value ? ' (DARK)' : ''}`,
+    label: 'THEME',
     style: 'text-primary-stronger! uppercase',
   },
 ])
 </script>
 
 <template>
-  <Card variant="outline" color="primary">
+  <Card color="primary" variant="outline">
     <template #header>
       <ConsoleLabel as="h3" variant="comment">SPEC [SEANFREE.DEV]</ConsoleLabel>
     </template>
@@ -89,8 +89,8 @@ const specs = computed(() => [
     <template #footer>
       <div class="flex flex-col items-center gap-2">
         <div
-          class="flex flex-wrap items-center justify-center"
           aria-hidden="true"
+          class="flex flex-wrap items-center justify-center"
         >
           <div
             v-for="(colors, i) in [

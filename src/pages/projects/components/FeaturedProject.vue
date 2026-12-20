@@ -41,8 +41,8 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       >
         <Icon
           v-if="project.logo"
-          :name="project.logo"
           class="size-12 md:size-14 lg:size-16"
+          :name="project.logo"
         />
         {{ project.title }}
       </h3>
@@ -56,9 +56,9 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
           <dt>STATUS</dt>
           <dd class="flex items-center gap-2">
             <span
+              aria-hidden="true"
               class="block size-2 animate-pulse"
               :class="statusColor[project.status]"
-              aria-hidden="true"
             />
             {{ project.status }}
           </dd>
@@ -87,9 +87,9 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
         <Link
           v-if="project.url"
           active
-          :to="project.url"
           rel="noopener noreferrer"
           target="_blank"
+          :to="project.url"
         >
           Visit Live
           <Icon name="arrowUpRight" />
@@ -97,9 +97,9 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
         <Link
           v-if="project.sourceUrl"
           active
-          :to="project.sourceUrl"
           rel="noopener noreferrer"
           target="_blank"
+          :to="project.sourceUrl"
           variant="outline"
         >
           Source
@@ -121,10 +121,10 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
         :class="figureLayout[i]"
       >
         <img
-          class="size-full object-cover"
-          :src="image.url"
           :alt="image.altText"
+          class="size-full object-cover"
           loading="lazy"
+          :src="image.url"
         />
       </figure>
     </div>

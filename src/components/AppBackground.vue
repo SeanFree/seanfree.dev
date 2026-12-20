@@ -31,16 +31,16 @@ const onThemeChange = () => {
 
 const onResize = () => {
   worker.post({
+    height: innerHeight,
     type: 'resize',
     width: innerWidth,
-    height: innerHeight,
   })
 }
 
 const onRouteChange = () => {
   worker.post({
-    type: 'shift',
     direction: 'up',
+    type: 'shift',
   })
 }
 
@@ -89,12 +89,12 @@ onMounted(() => {
 
   worker.post(
     {
-      type: 'start',
       canvas: offscreenCanvas,
-      size: [innerWidth, innerHeight],
-      count: particleCount,
       colors: getColors(),
+      count: particleCount,
       delay: 500,
+      size: [innerWidth, innerHeight],
+      type: 'start',
     },
     {
       transfer: [offscreenCanvas],

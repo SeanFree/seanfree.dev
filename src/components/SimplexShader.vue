@@ -25,7 +25,6 @@ useMutationObserver(document.documentElement, updateColors, {
 
 <template>
   <ShaderPanel
-    :vert-source="vert"
     :frag-source="simplex"
     :uniforms="{
       uColorPrimary: {
@@ -37,5 +36,6 @@ useMutationObserver(document.documentElement, updateColors, {
         value: colorSecondary!,
       },
     }"
+    :vert-source="vert"
   />
 </template>

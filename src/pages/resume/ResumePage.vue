@@ -33,8 +33,8 @@ import SkillsCard from './components/SkillsCard.vue'
         <CvCard class="w-full md:max-w-md md:self-end" />
       </div>
       <div
-        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
         aria-hidden="true"
+        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
       />
     </section>
     <section class="grid grid-cols-12 gap-2 md:gap-4">

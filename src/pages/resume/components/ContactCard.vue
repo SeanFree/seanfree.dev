@@ -7,41 +7,41 @@ import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
 
 type ContactItem = {
-  to: string
   icon: IconName
   label: string
   target?: string
+  to: string
 }
 
 const contactItems: ContactItem[] = [
   {
-    to: 'mailto:seanfree@seanfree.dev',
     icon: 'email',
     label: 'EMAIL',
+    to: 'mailto:seanfree@seanfree.dev',
   },
   {
-    to: 'https://github.com/SeanFree',
     icon: 'github',
     label: 'GITHUB',
     target: '_blank',
+    to: 'https://github.com/SeanFree',
   },
   {
-    to: 'https://linkedin.com/in/sean-free',
     icon: 'linkedin',
     label: 'LINKEDIN',
     target: '_blank',
+    to: 'https://linkedin.com/in/sean-free',
   },
   {
-    to: 'https://ko-fi.com/seanfree',
     icon: 'kofi',
     label: 'KO-FI',
     target: '_blank',
+    to: 'https://ko-fi.com/seanfree',
   },
 ]
 </script>
 
 <template>
-  <Card variant="ghost" color="primary" compact>
+  <Card color="primary" compact variant="ghost">
     <template #header>
       <ConsoleLabel variant="comment">cv::CONTACT</ConsoleLabel>
     </template>
@@ -55,10 +55,10 @@ const contactItems: ContactItem[] = [
           as="a"
           class="mt-auto w-full justify-between!"
           color="primary"
-          :to
           rel="noopener noreferrer"
           size="sm"
           :target
+          :to
           variant="ghost"
         >
           <span class="flex items-center gap-2">

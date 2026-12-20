@@ -23,7 +23,6 @@ useMutationObserver(document.documentElement, updateColor, {
 
 <template>
   <ShaderPanel
-    :vert-source="vert"
     :frag-source="voronoi"
     :uniforms="{
       uColorCell: {
@@ -35,5 +34,6 @@ useMutationObserver(document.documentElement, updateColor, {
         value: colorLines,
       },
     }"
+    :vert-source="vert"
   />
 </template>

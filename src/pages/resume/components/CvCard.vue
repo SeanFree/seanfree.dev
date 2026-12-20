@@ -20,16 +20,16 @@ const idItems = [
 </script>
 
 <template>
-  <Card as="section" variant="outline" color="secondary">
+  <Card as="section" color="secondary" variant="outline">
     <template #header>
       <ConsoleLabel as="h4" variant="comment">cv::SEAN_FREE</ConsoleLabel>
     </template>
 
     <div class="col-span-6 flex items-start gap-2 md:gap-4">
       <img
-        src="/sean-free-photo.png"
-        class="size-38 grayscale-100 md:size-38"
         alt="Portrait of Sean Free"
+        class="size-38 grayscale-100 md:size-38"
+        src="/sean-free-photo.png"
       />
       <div class="flex flex-col gap-2">
         <ul
@@ -50,8 +50,8 @@ const idItems = [
       <Button
         class="w-full"
         color="secondary"
-        start-icon="download"
         size="lg"
+        start-icon="download"
         variant="solid"
       >
         DOWNLOAD FILE

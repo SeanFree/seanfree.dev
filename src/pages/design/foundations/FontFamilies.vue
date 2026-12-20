@@ -2,46 +2,46 @@
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
 interface FontFamily {
-  name: string
-  shortName: string
-  variableWidth: boolean
   example: string
   exampleClass: string
+  name: string
+  shortName: string
   usage: string
+  variableWidth: boolean
 }
 
 const fontFamilies: FontFamily[] = [
   {
-    name: 'BBH Bartle',
-    shortName: 'display',
-    variableWidth: false,
     example: 'SS AA FF 0123456789',
     exampleClass: 'text-4xl',
+    name: 'BBH Bartle',
+    shortName: 'display',
     usage: 'Headings, Hero text',
+    variableWidth: false,
   },
   {
-    name: 'Space Grotesk',
-    shortName: 'sans',
-    variableWidth: true,
     example: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
     exampleClass: '',
+    name: 'Space Grotesk',
+    shortName: 'sans',
     usage: 'Body',
+    variableWidth: true,
   },
   {
-    name: 'Victor Mono',
-    shortName: 'mono',
-    variableWidth: true,
     example: 'const sxf = dev(10);',
     exampleClass: '',
+    name: 'Victor Mono',
+    shortName: 'mono',
     usage: 'Labels, Interactive',
+    variableWidth: true,
   },
   {
-    name: 'Libre Barcode 128 Text',
-    shortName: 'wildcard',
-    variableWidth: false,
     example: 'DS_CATALYST-alpha',
     exampleClass: '',
+    name: 'Libre Barcode 128 Text',
+    shortName: 'wildcard',
     usage: 'Decorative',
+    variableWidth: false,
   },
 ] as const
 
@@ -69,8 +69,8 @@ const headings: {
 </script>
 
 <template>
-  <div class="scroll-x focus-ring" role="region" aria-label="Font families">
-    <SectionHeader text="ds::FAMILIES" as="h4" />
+  <div aria-label="Font families" class="scroll-x focus-ring" role="region">
+    <SectionHeader as="h4" text="ds::FAMILIES" />
 
     <p class="text-lg text-contrast">
       Four distinct font families with dedicated roles:

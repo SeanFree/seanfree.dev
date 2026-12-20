@@ -11,22 +11,22 @@ import Dialog from './Dialog.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Dialog</h3>
     <ComponentSpecimen
+      :api
       :component="Dialog"
-      :slots="{
-        default: 'Dialog Content',
-      }"
       :initial="{
         title: 'Dialog Title',
       }"
-      :api
       name="dialog"
+      :slots="{
+        default: 'Dialog Content',
+      }"
     >
       <template #trigger>
         <Button>OPEN</Button>
       </template>
       <template #footer="{ close }">
         <div class="flex justify-end">
-          <Button variant="outline" size="sm" @click="close">CLOSE</Button>
+          <Button size="sm" variant="outline" @click="close">CLOSE</Button>
         </div>
       </template>
     </ComponentSpecimen>

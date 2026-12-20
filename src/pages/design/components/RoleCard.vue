@@ -16,13 +16,13 @@ const statusRoles = ['danger', 'warning', 'success', 'info']
 
 const isStatusRole = computed(() => statusRoles.includes(roleName))
 
-const { name: themeName, isDark } = useTheme()
+const { isDark, name: themeName } = useTheme()
 
 type Swatch = {
+  oklch: string
   rampLevel: number
   rawVar: string
   shadeIndex: number
-  oklch: string
 }
 
 const swatches = computed(() => {
@@ -37,10 +37,10 @@ const swatches = computed(() => {
         const oklch = rootStyles.getPropertyValue(rawVar)
 
         acc[shadeLevel === roleName ? 'base' : shadeLevel] = {
+          oklch,
           rampLevel: Number(value.match(/\d+/g)![0]),
           rawVar,
           shadeIndex: Object.keys(acc).length - 3,
-          oklch,
         }
       }
 

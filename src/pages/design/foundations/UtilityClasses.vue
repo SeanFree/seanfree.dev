@@ -27,9 +27,9 @@ const getUtilityValues = (className: string) => {
 
 interface UtilityItem {
   className: string
+  example: string
   fontFamily: string
   fontSize: string
-  example: string
 }
 
 const utilities: UtilityItem[] = utilityClasses.map((className) => ({
@@ -62,8 +62,8 @@ const headings: {
 </script>
 
 <template>
-  <div class="scroll-x focus-ring" role="region" aria-label="Font families">
-    <SectionHeader text="ds::UTILITIES" as="h4" />
+  <div aria-label="Font families" class="scroll-x focus-ring" role="region">
+    <SectionHeader as="h4" text="ds::UTILITIES" />
     <p class="text-lg text-contrast">
       Custom utility classes for consistent text styles.
     </p>

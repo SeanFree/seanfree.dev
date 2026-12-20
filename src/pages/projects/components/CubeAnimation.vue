@@ -28,12 +28,12 @@ type Face = {
 }
 
 type Cube = {
+  faces: Face[]
   style: {
     '--cube-duration': string
-    width: string
     height: string
+    width: string
   }
-  faces: Face[]
 }
 
 const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
@@ -42,14 +42,14 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
   const duration = baseDuration / (durationOffset - i)
 
   return {
-    style: {
-      '--cube-duration': `${duration}s`,
-      width: `${size}px`,
-      height: `${size}px`,
-    },
     faces: faceRotations.map((rotation) => ({
       transform: `${rotation} translateZ(${center}px)`,
     })),
+    style: {
+      '--cube-duration': `${duration}s`,
+      height: `${size}px`,
+      width: `${size}px`,
+    },
   }
 })
 </script>
@@ -57,8 +57,8 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 <template>
   <div class="border-2 border-secondary-strong">
     <div
-      class="relative size-56 overflow-hidden graph-paper-primary"
       aria-hidden="true"
+      class="relative size-56 overflow-hidden graph-paper-primary"
     >
       <div
         v-for="(cube, i) in cubes"
@@ -80,7 +80,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
         border-t-secondary-strong bg-neutral-softer p-2"
     >
       <div class="flex items-center gap-2">
-        <Icon name="star" class="text-primary-strong" />
+        <Icon class="text-primary-strong" name="star" />
         <ConsoleLabel variant="comment">CUBOID</ConsoleLabel>
       </div>
       <span class="font-mono text-sm text-contrast">[css]</span>

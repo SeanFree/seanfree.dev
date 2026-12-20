@@ -45,11 +45,11 @@ export interface ShaderProgramCreateResult {
 }
 
 export interface ShaderProgramParams {
-  fragSource: string
-  vertSource: string
+  animate?: boolean
   canvas: HTMLCanvasElement | OffscreenCanvas
-  width?: number
+  fragSource: string
   height?: number
   uniforms?: ShaderProgramUniforms
-  animate?: boolean
+  vertSource: string
+  width?: number
 }

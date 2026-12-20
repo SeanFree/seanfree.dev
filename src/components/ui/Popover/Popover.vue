@@ -66,26 +66,26 @@ const keepOpen = (event: Event) => {
     <PopoverPortal>
       <PopoverContent
         v-bind="$attrs"
-        :collision-padding
-        :class="styles.content()"
-        :side
         :align
-        :side-offset
         :align-offset
+        :class="styles.content()"
+        :collision-padding
         :reference="reference ?? undefined"
+        :side
+        :side-offset
         @interact-outside="keepOpen"
       >
         <slot />
 
         <PopoverClose v-if="showCloseButton" as-child>
           <Button
-            :class="styles.close()"
             aria-label="Close"
+            :class="styles.close()"
             color="primary"
-            variant="ghost"
-            start-icon="close"
-            size="sm"
             rounded
+            size="sm"
+            start-icon="close"
+            variant="ghost"
           />
         </PopoverClose>
 

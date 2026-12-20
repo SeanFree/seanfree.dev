@@ -29,7 +29,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
   <section class="flex flex-col">
     <SectionHeader as="h4" text="RAMPS" />
 
-    <div class="scroll-x focus-ring" role="region" aria-label="Color ramps">
+    <div aria-label="Color ramps" class="scroll-x focus-ring" role="region">
       <table class="mb-8 w-full whitespace-nowrap">
         <thead>
           <tr class="border-b-2 border-b-neutral-soft">
@@ -52,10 +52,10 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
         <tbody>
           <tr>
             <th
-              :colspan="headings.length + rampLevels.length"
-              scope="rowgroup"
               class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
                 text-left font-mono text-xs text-contrast"
+              :colspan="headings.length + rampLevels.length"
+              scope="rowgroup"
             >
               // CHROMATIC
             </th>
@@ -70,10 +70,10 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
         <tbody>
           <tr>
             <th
-              :colspan="headings.length + rampLevels.length"
-              scope="rowgroup"
               class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
                 text-left font-mono text-xs text-contrast"
+              :colspan="headings.length + rampLevels.length"
+              scope="rowgroup"
             >
               // NEUTRAL
             </th>

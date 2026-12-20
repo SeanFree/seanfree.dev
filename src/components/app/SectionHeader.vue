@@ -42,9 +42,9 @@ if (import.meta.env.DEV && !text && !slots.default) {
       class="block h-0.5 w-full bg-neutral"
     />
     <slot name="end">
-      <div class="flex items-center" aria-hidden="true">
+      <div aria-hidden="true" class="flex items-center">
         <div v-for="n in 3" :key="n" class="not-first:-ml-3.5">
-          <Icon name="caretRight" class="size-5 text-primary-strong" />
+          <Icon class="size-5 text-primary-strong" name="caretRight" />
         </div>
       </div>
     </slot>

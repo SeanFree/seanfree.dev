@@ -5,20 +5,20 @@ import type { RouterLinkProps } from 'vue-router'
 import { linkStyles, type LinkVariantProps } from './link.styles'
 
 const {
-  as = 'a',
   active = false,
-  to = '#',
+  as = 'a',
   color = linkStyles.defaultVariants.color,
   rounded = linkStyles.defaultVariants.rounded,
   size = linkStyles.defaultVariants.size,
+  to = '#',
   variant = linkStyles.defaultVariants.variant,
 } = defineProps<{
-  as?: 'a' | 'RouterLink'
   active?: boolean
-  to?: RouterLinkProps['to']
+  as?: 'a' | 'RouterLink'
   color?: LinkVariantProps['color']
   rounded?: boolean
   size?: LinkVariantProps['size']
+  to?: RouterLinkProps['to']
   variant?: LinkVariantProps['variant']
 }>()
 
@@ -30,8 +30,8 @@ defineSlots<{
 <template>
   <component
     :is="as"
-    :data-active="active"
     :class="linkStyles({ color, rounded, size, variant })"
+    :data-active="active"
     v-bind="{ ...(as === 'a' ? { href: to } : { to }), ...$attrs }"
   >
     <slot />

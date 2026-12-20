@@ -6,26 +6,26 @@ import { Attributes } from './Attributes'
 import { fadeInOut, angle, lerp, dist, rand } from './utils'
 
 type ParticlesColorMessage = {
-  type: 'color'
   primary: [number, number, number]
   secondary: [number, number, number]
+  type: 'color'
 }
 type ParticlesStartMessage = {
-  type: 'start'
   canvas: OffscreenCanvas
-  count: number
-  size: [number, number]
   colors: ParticlesColorMessage
+  count: number
   delay?: number
+  size: [number, number]
+  type: 'start'
 }
 type ParticlesResizeMessage = {
+  height: number
   type: 'resize'
   width: number
-  height: number
 }
 type ParticlesShiftMessage = {
-  type: 'shift'
   direction: 'up' | 'down' | 'left' | 'right'
+  type: 'shift'
 }
 type ParticlesStopMessage = {
   type: 'stop'
@@ -296,10 +296,10 @@ let particles: Particles
 
 const start = ({
   canvas,
-  count,
   colors,
-  size,
+  count,
   delay = 0,
+  size,
 }: ParticlesStartMessage) => {
   particles = new Particles(canvas, count)
   particles.resize(...size)
@@ -316,7 +316,7 @@ const setColors = ({ primary, secondary }: ParticlesColorMessage) => {
   particles.setSecondaryColor(secondary)
 }
 
-const resize = ({ width, height }: ParticlesResizeMessage) => {
+const resize = ({ height, width }: ParticlesResizeMessage) => {
   particles.resize(width, height)
 }
 

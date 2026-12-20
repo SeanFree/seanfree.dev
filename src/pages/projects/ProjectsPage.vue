@@ -30,14 +30,14 @@ import { featuredProject, projects } from './projects.ts'
         <CubeAnimation class="shrink" />
       </div>
       <div
-        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
         aria-hidden="true"
+        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
       />
     </section>
     <section class="flex flex-col gap-2 md:gap-4">
       <SectionHeader as="h2" text="prj::FEATURED">
         <template #end>
-          <Icon name="star" class="text-primary-strong" />
+          <Icon class="text-primary-strong" name="star" />
         </template>
       </SectionHeader>
       <FeaturedProject :project="featuredProject" />

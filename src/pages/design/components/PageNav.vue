@@ -17,18 +17,18 @@ export interface PageNavItem {
 }
 
 export interface PageNavGroup {
-  label: string
   items: PageNavItem[]
+  label: string
 }
 
 const {
   as = 'a',
-  items,
   color = 'secondary',
+  items,
 } = defineProps<{
   as?: 'a' | 'RouterLink'
-  items: PageNavItem[] | PageNavGroup[]
   color?: LinkVariantProps['color']
+  items: PageNavItem[] | PageNavGroup[]
 }>()
 
 const { lg: isLg } = useScreenSize()
@@ -44,7 +44,7 @@ const isGroup = (item: PageNavItem | PageNavGroup): item is PageNavGroup =>
 const groups = computed<PageNavGroup[]>(() =>
   items.length && isGroup(items[0]!)
     ? (items as PageNavGroup[])
-    : [{ label: '00', items: items as PageNavItem[] }],
+    : [{ items: items as PageNavItem[], label: '00' }],
 )
 </script>
 
@@ -75,11 +75,11 @@ const groups = computed<PageNavGroup[]>(() =>
               class="w-full"
             >
               <Link
+                :active="isActive(item)"
                 :as="as"
                 class="w-full justify-start"
                 :color
                 :to="item.to"
-                :active="isActive(item)"
                 variant="marker"
               >
                 <span class="pl-1">{{ item.label }}</span>
@@ -97,14 +97,14 @@ const groups = computed<PageNavGroup[]>(() =>
           <Popover :padded="false">
             <template #trigger>
               <Button
-                variant="ghost"
                 class="group data-[state=open]:text-primary-strong"
+                variant="ghost"
               >
                 {{ group.label }}
                 <Icon
-                  name="caretDown"
                   class="transition-transform group-data-[state=open]:rotate-180
                     motion-reduce:transition-none"
+                  name="caretDown"
                 />
               </Button>
             </template>
@@ -120,11 +120,11 @@ const groups = computed<PageNavGroup[]>(() =>
                 class="w-full"
               >
                 <Link
+                  :active="isActive(item)"
                   :as="as"
                   class="w-full justify-start"
                   :color
                   :to="item.to"
-                  :active="isActive(item)"
                   variant="marker"
                 >
                   {{ item.label }}

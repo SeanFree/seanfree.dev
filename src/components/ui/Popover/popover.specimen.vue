@@ -11,12 +11,12 @@ import Popover from './Popover.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Popover</h3>
     <ComponentSpecimen
+      :api
       :component="Popover"
+      name="popover"
       :slots="{
         default: 'Popover Content',
       }"
-      :api
-      name="popover"
     >
       <template #trigger>
         <Button>OPEN</Button>

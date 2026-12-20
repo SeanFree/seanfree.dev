@@ -3,11 +3,11 @@ import Card from '@/components/ui/Card/Card.vue'
 
 export interface ExperienceItem {
   companyName: string
-  position: string
-  dateStart: string
   dateEnd: string
-  url: string
+  dateStart: string
   notes: string[]
+  position: string
+  url: string
 }
 
 defineProps<{
@@ -17,7 +17,7 @@ defineProps<{
 </script>
 
 <template>
-  <Card as="section" variant="marker" color="primary">
+  <Card as="section" color="primary" variant="marker">
     <template #header>
       <h4 class="flex flex-col items-start justify-between gap-1 heading-sm">
         <span

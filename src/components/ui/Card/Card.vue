@@ -7,22 +7,22 @@ const {
   as = 'div',
   color = cardStyles.defaultVariants.color,
   compact = cardStyles.defaultVariants.compact,
-  headerDivider = cardStyles.defaultVariants.withHeaderDivider,
   footerDivider = cardStyles.defaultVariants.withFooterDivider,
+  headerDivider = cardStyles.defaultVariants.withHeaderDivider,
   variant = cardStyles.defaultVariants.variant,
 } = defineProps<{
   as?: 'div' | 'article' | 'figure' | 'section'
   color?: CardVariantProps['color']
   compact?: boolean
-  headerDivider?: boolean
   footerDivider?: boolean
+  headerDivider?: boolean
   variant?: CardVariantProps['variant']
 }>()
 
 defineSlots<{
-  header: Slot
   default: Slot
   footer: Slot
+  header: Slot
 }>()
 
 const styles = computed(() =>
@@ -30,8 +30,8 @@ const styles = computed(() =>
     color,
     compact,
     variant,
-    withHeaderDivider: headerDivider,
     withFooterDivider: footerDivider,
+    withHeaderDivider: headerDivider,
   }),
 )
 </script>

@@ -10,12 +10,12 @@ import Select from './Select.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Select</h3>
     <ComponentSpecimen
+      :api
       :component="Select"
       :initial="{
         options: ['Option 1', 'Option 2', 'Option 3'],
         placeholder: 'Select',
       }"
-      :api
       name="select"
     />
   </section>

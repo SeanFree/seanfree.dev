@@ -16,21 +16,21 @@ import Button from '../Button/Button.vue'
 import { dialogStyles } from './dialog.styles'
 
 const { persistent = false } = defineProps<{
-  title?: string
   description?: string
   persistent?: boolean
+  title?: string
 }>()
 
 defineSlots<{
   default?: Slot
-  trigger?: Slot
-  title?: Slot
   footer?: Slot<{ close: () => void }>
+  title?: Slot
+  trigger?: Slot
 }>()
 
 defineEmits<{
-  openAutoFocus: [event: Event]
   closeAutoFocus: [event: Event]
+  openAutoFocus: [event: Event]
 }>()
 
 const open = defineModel<boolean>('open', { default: false })
@@ -58,9 +58,9 @@ const preventIfPersistent = (event: Event) => {
       <DialogContent
         as="div"
         :class="styles.content()"
-        @open-auto-focus="$emit('openAutoFocus', $event)"
         @close-auto-focus="$emit('closeAutoFocus', $event)"
         @escape-key-down="preventIfPersistent"
+        @open-auto-focus="$emit('openAutoFocus', $event)"
         @pointer-down-outside="preventIfPersistent"
       >
         <div :class="styles.header()">
@@ -72,9 +72,9 @@ const preventIfPersistent = (event: Event) => {
             <Button
               aria-label="Close"
               color="primary"
-              variant="ghost"
-              start-icon="close"
               size="sm"
+              start-icon="close"
+              variant="ghost"
             />
           </DialogClose>
         </div>
@@ -84,7 +84,7 @@ const preventIfPersistent = (event: Event) => {
         </DialogDescription>
 
         <div v-if="$slots.footer" :class="styles.footer()">
-          <slot name="footer" :close />
+          <slot :close name="footer" />
         </div>
       </DialogContent>
     </DialogPortal>

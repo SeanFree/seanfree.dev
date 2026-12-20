@@ -25,7 +25,7 @@ useMutationObserver(document.documentElement, updateColors, {
 
 <template>
   <ShaderPanel
-    :vert-source="vert"
+    :animate="false"
     :frag-source="mandelbrot"
     :uniforms="{
       uColorPrimary: {
@@ -37,6 +37,6 @@ useMutationObserver(document.documentElement, updateColors, {
         value: colorSecondary!,
       },
     }"
-    :animate="false"
+    :vert-source="vert"
   />
 </template>

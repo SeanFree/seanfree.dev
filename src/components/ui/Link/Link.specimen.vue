@@ -10,15 +10,15 @@ import Link from './Link.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Link</h3>
     <ComponentSpecimen
+      :api
       :component="Link"
       :initial="{
         to: '#',
       }"
+      name="link"
       :slots="{
         default: 'Link',
       }"
-      :api
-      name="link"
     />
   </section>
 </template>

@@ -4,14 +4,14 @@ import { computed } from 'vue'
 import { iconStyles, type IconVariantProps } from './icon.styles'
 import { icons, type IconName } from './icons'
 
-const { size = iconStyles.defaultVariants.size, name } = defineProps<{
-  size?: IconVariantProps['size']
+const { name, size = iconStyles.defaultVariants.size } = defineProps<{
   name: IconName
+  size?: IconVariantProps['size']
 }>()
 
 const styles = computed(() => iconStyles({ size }))
 </script>
 
 <template>
-  <component :is="icons[name]" :class="styles" aria-hidden="true" />
+  <component :is="icons[name]" aria-hidden="true" :class="styles" />
 </template>

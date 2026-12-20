@@ -53,10 +53,10 @@ const pickStylesheet = (selector: string) => {
 }
 
 export const statusVars = {
+  dark: readThemeVars(pickStylesheet(`[data-theme$=\"dark\"]`)!),
   light: readThemeVars(
     pickStylesheet(`[data-theme]:not([data-theme$=\"dark\"])`)!,
   ),
-  dark: readThemeVars(pickStylesheet(`[data-theme$=\"dark\"]`)!),
 }
 
 export const themeVars = {

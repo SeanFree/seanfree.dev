@@ -13,11 +13,11 @@ interface PropRow extends ComponentApiProp {
   kind: ControlKind
 }
 
-const { items, defaults } = defineProps<{
-  name: string
-  items: ComponentApiProp[]
-  values: Record<string, unknown>
+const { defaults, items } = defineProps<{
   defaults: Record<string, unknown>
+  items: ComponentApiProp[]
+  name: string
+  values: Record<string, unknown>
 }>()
 
 const emit = defineEmits<{
@@ -25,8 +25,8 @@ const emit = defineEmits<{
 }>()
 
 const getKind = ({
-  options,
   open,
+  options,
   primitives,
 }: ComponentApiProp): ControlKind => {
   if (options && !open) {
@@ -77,7 +77,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
 </script>
 
 <template>
-  <div class="scroll-x focus-ring" role="region" aria-label="Props">
+  <div aria-label="Props" class="scroll-x focus-ring" role="region">
     <SectionHeader as="h4" :text="`${name}::PROPS`" />
     <table class="w-full">
       <thead>
@@ -126,33 +126,33 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
             <div class="flex items-center gap-2">
               <input
                 v-if="row.kind === 'toggle'"
-                type="checkbox"
-                class="size-4 cursor-pointer accent-primary-strong focus-ring"
                 :aria-label="row.name"
                 :checked="values[row.name] === true"
+                class="size-4 cursor-pointer accent-primary-strong focus-ring"
+                type="checkbox"
                 @change="setFromCheckbox(row, $event)"
               />
               <Select
                 v-else-if="row.kind === 'select'"
-                clearable
-                class="w-40"
-                size="sm"
-                placeholder="default"
                 :aria-label="row.name"
-                :options="toSelectOptions(row.options)"
+                class="w-40"
+                clearable
                 :model-value="
                   values[row.name] === undefined
                     ? undefined
                     : String(values[row.name])
                 "
+                :options="toSelectOptions(row.options)"
+                placeholder="default"
+                size="sm"
                 @update:model-value="setFromSelect(row, $event)"
               />
               <input
                 v-else-if="row.kind === 'text' || row.kind === 'number'"
-                :type="row.kind"
+                :aria-label="row.name"
                 class="h-8 w-40 bg-neutral-soft px-3 text-sm
                   text-neutral-strongest focus-ring"
-                :aria-label="row.name"
+                :type="row.kind"
                 :value="values[row.name] ?? ''"
                 @input="setFromInput(row, $event)"
               />
@@ -163,11 +163,11 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
                   (row.kind === 'text' || row.kind === 'number') &&
                   values[row.name] !== undefined
                 "
-                variant="ghost"
+                :aria-label="`Reset ${row.name}`"
                 color="neutral"
                 size="sm"
                 start-icon="close"
-                :aria-label="`Reset ${row.name}`"
+                variant="ghost"
                 @click="emit('update', row.name, undefined)"
               />
             </div>

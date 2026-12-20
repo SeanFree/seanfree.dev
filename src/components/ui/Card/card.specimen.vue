@@ -10,9 +10,9 @@ import Card from './Card.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Card</h3>
     <ComponentSpecimen
+      :api
       :component="Card"
       component-class="min-w-96"
-      :api
       name="card"
       :slots="{
         header: 'Card Header',

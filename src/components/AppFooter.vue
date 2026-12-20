@@ -9,26 +9,26 @@ import Icon from './ui/Icon/Icon.vue'
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
 type SocialLink = {
+  icon: IconName
   name: string
   to: string
-  icon: IconName
 }
 
 const socialLinks: SocialLink[] = [
   {
+    icon: 'github',
     name: 'GitHub',
     to: 'https://github.com/seanfree',
-    icon: 'github',
   },
   {
+    icon: 'linkedin',
     name: 'LinkedIn',
     to: 'https://linkedin.com/in/sean-free',
-    icon: 'linkedin',
   },
   {
+    icon: 'codepen',
     name: 'CodePen',
     to: 'https://codepen.io/seanfree',
-    icon: 'codepen',
   },
 ]
 </script>
@@ -50,7 +50,7 @@ const socialLinks: SocialLink[] = [
             'text-secondary-strong': status === 'DEV',
           }"
         >
-          <span class="size-2 animate-pulse bg-current" aria-hidden="true" />
+          <span aria-hidden="true" class="size-2 animate-pulse bg-current" />
           {{ status }}
         </p>
       </span>
@@ -61,13 +61,13 @@ const socialLinks: SocialLink[] = [
       >
         <li v-for="{ name, to, icon } in socialLinks" :key="name" class="flex">
           <a
-            :href="to"
             :aria-label="name"
+            class="p-1 focus-ring"
+            :href="to"
             rel="noopener noreferrer"
             target="_blank"
-            class="p-1 focus-ring"
           >
-            <Icon :name="icon" class="text-primary-strong" size="lg" />
+            <Icon class="text-primary-strong" :name="icon" size="lg" />
           </a>
         </li>
       </ul>

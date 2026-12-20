@@ -10,12 +10,12 @@ import Collapsible from './Collapsible.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Collapsible</h3>
     <ComponentSpecimen
+      :api
       :component="Collapsible"
       component-class="min-w-72"
       :initial="{
         title: 'Collapsible',
       }"
-      :api
       name="collapsible"
     >
       <div class="p-2">Collapsible Content</div>

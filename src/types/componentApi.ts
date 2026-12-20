@@ -3,25 +3,25 @@ export type ComponentApiOption = string | number | boolean
 export type ComponentApiPrimitive = 'string' | 'number'
 
 export interface ComponentApiProp {
-  name: string
-  type: string
-  description: string
   default?: string
-  required: boolean
+  description: string
+  name: string
+  open: boolean
   options?: ComponentApiOption[]
   primitives: ComponentApiPrimitive[]
-  open: boolean
+  required: boolean
+  type: string
 }
 
 export interface ComponentApiMember {
+  description: string
   name: string
   type: string
-  description: string
 }
 
 export interface ComponentApi {
   description: string
+  events: ComponentApiMember[]
   props: ComponentApiProp[]
   slots: ComponentApiMember[]
-  events: ComponentApiMember[]
 }

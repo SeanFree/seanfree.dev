@@ -14,15 +14,15 @@ import type { ShaderProgramUniforms } from '@/types'
 import { ShaderProgram } from '@/animation/ShaderProgram'
 
 const {
-  fragSource,
-  vertSource,
-  uniforms = {},
   animate = true,
+  fragSource,
+  uniforms = {},
+  vertSource,
 } = defineProps<{
-  fragSource: string
-  vertSource: string
-  uniforms?: ShaderProgramUniforms
   animate?: boolean
+  fragSource: string
+  uniforms?: ShaderProgramUniforms
+  vertSource: string
 }>()
 
 const wrapper = useTemplateRef('wrapper')
@@ -46,17 +46,17 @@ watch(
 
 onMounted(() => {
   program = new ShaderProgram({
-    canvas: canvas.value!,
-    width: canvas.value!.width,
-    height: canvas.value!.height,
-    fragSource,
-    vertSource,
-    uniforms,
     animate: shouldAnimate.value,
+    canvas: canvas.value!,
+    fragSource,
+    height: canvas.value!.height,
+    uniforms,
+    vertSource,
+    width: canvas.value!.width,
   })
 
   resizeObserver.value = new ResizeObserver(([entry]) => {
-    const { inlineSize, blockSize } = entry!.contentBoxSize[0]!
+    const { blockSize, inlineSize } = entry!.contentBoxSize[0]!
 
     program?.resize(Math.round(inlineSize), Math.round(blockSize))
   })

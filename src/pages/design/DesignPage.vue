@@ -16,7 +16,7 @@ const CATALYST_VERSION = 'alpha'
 const route = useRoute()
 
 const componentItems: PageNavItem[] = specimenRoutes.map(
-  ({ name, meta }) =>
+  ({ meta, name }) =>
     ({
       label: meta!.label,
       to: { name },
@@ -25,7 +25,6 @@ const componentItems: PageNavItem[] = specimenRoutes.map(
 
 const sideNavItems: PageNavGroup[] = [
   {
-    label: 'FOUNDATIONS',
     items: [
       {
         label: 'COLOR',
@@ -36,10 +35,11 @@ const sideNavItems: PageNavGroup[] = [
         to: { name: 'design-foundations-typography' },
       },
     ],
+    label: 'FOUNDATIONS',
   },
   {
-    label: 'COMPONENTS',
     items: componentItems,
+    label: 'COMPONENTS',
   },
 ]
 </script>
@@ -121,20 +121,20 @@ const sideNavItems: PageNavGroup[] = [
         </div>
       </div>
       <div
-        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
         aria-hidden="true"
+        class="h-2 w-full hazard-tape-secondary-strong md:h-4"
       />
     </section>
 
     <section
       class="grid grid-cols-1 gap-2 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8"
     >
-      <SectionHeader as="h2" class="sr-only" text="DOCS" aria-hidden="true" />
+      <SectionHeader aria-hidden="true" as="h2" class="sr-only" text="DOCS" />
       <PageNav
         as="RouterLink"
         class="sticky top-0 z-10 self-start bg-ground lg:top-4 lg:block"
-        :items="sideNavItems"
         color="primary"
+        :items="sideNavItems"
       />
       <RouterView v-slot="{ Component }">
         <component :is="Component" :key="route.name" />

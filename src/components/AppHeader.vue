@@ -9,20 +9,20 @@ const route = useRoute()
 
 const navLinks = [
   {
-    to: '/',
     label: '01 INDEX',
+    to: '/',
   },
   {
-    to: '/resume',
     label: '02 RESUME',
+    to: '/resume',
   },
   {
-    to: '/projects',
     label: '03 PROJECTS',
+    to: '/projects',
   },
   {
-    to: '/design',
     label: '04 DESIGN',
+    to: '/design',
   },
 ]
 </script>
@@ -39,7 +39,7 @@ const navLinks = [
           class="mr-2 size-8 fill-primary-strong md:size-10"
           name="seanfree"
         />
-        <ConsoleLabel class="text-xs md:text-sm" as="span" variant="comment">
+        <ConsoleLabel as="span" class="text-xs md:text-sm" variant="comment">
           {{ route.meta.title }}
         </ConsoleLabel>
       </h1>
@@ -47,11 +47,11 @@ const navLinks = [
         <ul class="flex items-center gap-2">
           <li v-for="{ to, label } in navLinks" :key="to">
             <Link
-              as="RouterLink"
               :active="route.matched.some(({ path }) => path === to)"
-              :to
+              as="RouterLink"
               color="primary"
               size="sm"
+              :to
             >
               {{ label }}
             </Link>

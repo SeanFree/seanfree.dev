@@ -17,9 +17,9 @@ import Icon from '../Icon/Icon.vue'
 import { selectStyles, type SelectVariantProps } from './select.styles'
 
 export interface SelectOption<T = string> {
+  className?: string
   label: string
   value: T
-  className?: string
 }
 
 const {
@@ -58,17 +58,17 @@ const items = computed(() =>
     <div :class="styles.root()">
       <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
         <SelectValue :class="styles.value()" :placeholder />
-        <Icon name="caretDown" :class="styles.icon()" :size />
+        <Icon :class="styles.icon()" name="caretDown" :size />
       </SelectTrigger>
 
       <Button
         v-if="clearable && model !== undefined"
+        aria-label="Clear selection"
         :class="styles.clear()"
-        variant="ghost"
         color="neutral"
         :size
         start-icon="close"
-        aria-label="Clear selection"
+        variant="ghost"
         @click="model = undefined"
       />
     </div>

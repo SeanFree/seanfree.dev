@@ -10,8 +10,8 @@ import Button from './Button.vue'
   <section class="flex flex-col gap-2">
     <h3 class="heading-xl text-contrast">Button</h3>
     <ComponentSpecimen
-      :component="Button"
       :api
+      :component="Button"
       name="button"
       :slots="{ default: 'BUTTON' }"
     />

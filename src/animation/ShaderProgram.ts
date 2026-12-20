@@ -30,13 +30,13 @@ export class ShaderProgram {
   readonly uniforms: ShaderProgramUniforms
 
   constructor({
-    fragSource,
-    vertSource,
+    animate = true,
     canvas,
-    width = 500,
+    fragSource,
     height = 500,
     uniforms = {},
-    animate = true,
+    vertSource,
+    width = 500,
   }: ShaderProgramParams) {
     this.width = width
     this.height = height
@@ -118,9 +118,9 @@ export class ShaderProgram {
     gl.useProgram(program)
 
     return {
+      frag,
       program,
       vert,
-      frag,
     }
   }
 

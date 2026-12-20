@@ -27,19 +27,19 @@ defineProps<{
           <div class="flex items-center gap-2">
             <Icon
               v-if="project.logo"
-              :name="project.logo"
               class="size-8 md:size-10"
               :class="{
                 'text-primary-strong': project.logo === 'seanfree',
               }"
+              :name="project.logo"
             />
             {{ project.title }}
           </div>
           <span class="flex items-center gap-2 font-mono text-sm text-contrast">
             <span
+              aria-hidden="true"
               class="block size-2 animate-pulse"
               :class="statusColor[project.status]"
-              aria-hidden="true"
             />
             {{ project.status }}
           </span>
@@ -62,22 +62,22 @@ defineProps<{
           <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
             <Link
               v-if="project.url"
-              size="sm"
               active
-              :to="project.url"
               rel="noopener noreferrer"
+              size="sm"
               target="_blank"
+              :to="project.url"
             >
               Visit Live
               <Icon name="arrowUpRight" />
             </Link>
             <Link
               v-if="project.sourceUrl"
-              size="sm"
               active
-              :to="project.sourceUrl"
               rel="noopener noreferrer"
+              size="sm"
               target="_blank"
+              :to="project.sourceUrl"
               variant="outline"
             >
               Source

@@ -15,8 +15,8 @@ import { collapsibleStyles } from './collapsible.styles.ts'
 defineProps<{
   /** @displayType 'div' | 'span' | 'section' | 'undefined' */
   as?: CollapsibleRootProps['as']
-  title?: string
   defaultOpen?: boolean
+  title?: string
 }>()
 
 defineSlots<{
@@ -31,7 +31,7 @@ const styles = computed(() => collapsibleStyles())
   <CollapsibleRoot :as :default-open="defaultOpen">
     <CollapsibleTrigger :class="styles.trigger()">
       <slot name="title">{{ title }}</slot>
-      <Icon name="caretDown" :class="styles.icon()" />
+      <Icon :class="styles.icon()" name="caretDown" />
     </CollapsibleTrigger>
     <CollapsibleContent :class="styles.content()">
       <slot />

@@ -73,12 +73,12 @@ export const useTheme = createSharedComposable(() => {
   })
 
   return {
-    name,
-    mode,
-    theme,
     isDark,
-    setTheme,
+    mode,
+    name,
     setMode,
+    setTheme,
+    theme,
     toggleDark,
   }
 })

@@ -4,8 +4,8 @@ import type { ComponentApiMember } from '@/types/componentApi'
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
 defineProps<{
-  name: string
   items: ComponentApiMember[]
+  name: string
   values: Record<string, string>
 }>()
 
@@ -21,7 +21,7 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
 </script>
 
 <template>
-  <div class="scroll-x focus-ring" role="region" aria-label="Slots">
+  <div aria-label="Slots" class="scroll-x focus-ring" role="region">
     <SectionHeader as="h4" :text="`${name}::SLOTS`" />
     <table class="w-full">
       <thead>
@@ -59,10 +59,10 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
           <td class="px-4 py-3 align-top">
             <input
               v-if="slot.name in values"
-              type="text"
+              :aria-label="`${slot.name} slot`"
               class="h-8 w-40 bg-neutral-soft px-3 text-sm
                 text-neutral-strongest focus-ring"
-              :aria-label="`${slot.name} slot`"
+              type="text"
               :value="values[slot.name]"
               @input="setFromInput(slot.name, $event)"
             />
