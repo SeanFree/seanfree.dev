@@ -97,13 +97,22 @@ const visibleProps = computed(() =>
   }, [] as ComponentApiProp[]),
 )
 
+const defaults = api.props.reduce(
+  (acc, prop) => {
+    acc[prop.name] = resolveDefault(prop.name)
+
+    return acc
+  },
+  {} as Record<string, unknown>,
+)
+
 const state = reactive<Record<string, unknown>>(
   api.props.reduce(
     (acc, prop) => {
       acc[prop.name] =
         prop.name in initialValues
           ? initialValues[prop.name]
-          : resolveDefault(prop.name)
+          : defaults[prop.name]
 
       return acc
     },
@@ -201,6 +210,7 @@ const setSlot = (slotName: string, value: string) => {
       :name
       :items="visibleProps"
       :values="state"
+      :defaults
       @update="setProp"
     />
 

@@ -11,10 +11,11 @@ interface PropRow extends ComponentApiProp {
   kind: ControlKind
 }
 
-const { items } = defineProps<{
+const { items, defaults } = defineProps<{
   name: string
   items: ComponentApiProp[]
   values: Record<string, unknown>
+  defaults: Record<string, unknown>
 }>()
 
 const emit = defineEmits<{
@@ -67,6 +68,9 @@ const setFromInput = (row: PropRow, event: Event) => {
   else emit('update', row.name, row.kind === 'number' ? Number(value) : value)
 }
 
+const formatDefault = (row: PropRow) =>
+  JSON.stringify(defaults[row.name]) ?? row.default ?? '—'
+
 const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
 </script>
 
@@ -114,7 +118,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
             </code>
           </td>
           <td class="px-4 py-3 align-top text-xs text-neutral-strongest">
-            <code class="wrap-break-word">{{ row.default ?? '—' }}</code>
+            <code class="wrap-break-word">{{ formatDefault(row) }}</code>
           </td>
           <td class="px-4 py-3 align-top">
             <div class="flex items-center gap-2">
