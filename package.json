@@ -7,13 +7,15 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
+    "deploy": "pnpm build && wrangler deploy",
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "lint:stylelint": "stylelint \"src/**/*.css\" --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "worker:types": "wrangler types worker/configuration.d.ts"
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",
@@ -66,7 +68,8 @@
     "vite-plugin-glsl": "^1.6.4",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue-component-meta": "^3.4.3",
-    "vue-tsc": "^3.3.11"
+    "vue-tsc": "^3.3.11",
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
