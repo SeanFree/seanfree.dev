@@ -54,6 +54,12 @@ const {
   overrides?: Partial<Record<keyof OwnProps, SpecimenOverride>>
 }>()
 
+// slots passed to the specimen are forwarded to the component
+const forwardedSlots =
+  defineSlots<Partial<NamedOnly<ComponentInstance<T>['$slots']>>>()
+
+const forwardedSlotNames = Object.keys(forwardedSlots) as SlotName[]
+
 type RuntimeProp = { type?: unknown; default?: unknown }
 
 const runtimeProps =
@@ -123,7 +129,7 @@ const boundProps = computed(() =>
 const boundSlots = computed(() =>
   Object.entries(slotState).reduce(
     (acc, [slotName, text]) => {
-      if (text) acc[slotName] = text
+      if (text && !(slotName in forwardedSlots)) acc[slotName] = text
 
       return acc
     },
@@ -179,6 +185,14 @@ const setSlot = (slotName: string, value: string) => {
           #[slotName]
         >
           {{ text }}
+        </template>
+
+        <template
+          v-for="slotName in forwardedSlotNames"
+          :key="slotName"
+          #[slotName]="slotProps"
+        >
+          <slot :name="slotName" v-bind="slotProps ?? {}" />
         </template>
       </component>
     </div>
