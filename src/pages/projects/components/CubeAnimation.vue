@@ -57,7 +57,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 <template>
   <div class="border-2 border-secondary-strong">
     <div
-      class="relative size-56 overflow-hidden graph-paper-primary-softest"
+      class="relative size-56 overflow-hidden graph-paper-primary"
       aria-hidden="true"
     >
       <div
