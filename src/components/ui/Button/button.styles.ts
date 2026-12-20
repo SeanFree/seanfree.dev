@@ -2,21 +2,27 @@ import { tv, type VariantProps } from 'tailwind-variants'
 
 export const buttonStyles = tv({
   base: [
-    'flex items-center justify-center',
-    'bg-transparent font-mono font-bold text-neutral-stronger',
-    'uppercase focus-ring',
+    'inline-flex items-center justify-center',
+    'px-(--button-px) py-(--button-py)',
+    'bg-transparent font-mono font-bold text-neutral-stronger uppercase',
+    'cursor-pointer focus-ring',
+    'disabled:pointer-events-none disabled:opacity-50',
   ],
   variants: {
     variant: {
-      solid: 'bg-(--button-accent) text-ground active:bg-(--button-accent)/80',
+      solid: 'state-layer-ground bg-(--button-accent) text-ground',
       outline: [
         'text-(--button-accent) inset-ring-2 inset-ring-(--button-accent)',
-        'hover:bg-(--button-accent)/25 active:bg-(--button-accent)/40',
+        'state-layer-(color:--button-accent)',
       ],
       ghost: [
-        'hover:text-(--button-accent) active:bg-(--button-accent)/25',
+        'state-layer-(color:--button-accent) hover:text-(--button-accent)',
         `data-[active="true"]:bg-(--button-accent)
         data-[active="true"]:text-ground`,
+      ],
+      link: [
+        'text-(--button-accent) underline-offset-2',
+        'hover:underline active:no-underline',
       ],
     },
     color: {
@@ -30,22 +36,29 @@ export const buttonStyles = tv({
       inverted: '[--button-accent:var(--color-ground)]',
     },
     size: {
-      sm: 'text-xs: gap-1 px-3 py-1.5 md:text-sm',
-      md: 'gap-2 px-3.5 py-2 text-sm md:text-base',
-      lg: 'gap-3 px-4 py-2.5 text-base md:text-lg',
+      sm: [
+        '[--button-px:--spacing(3)] [--button-py:--spacing(1.5)]',
+        'gap-1 text-xs md:text-sm',
+      ],
+      md: [
+        '[--button-px:--spacing(3.5)] [--button-py:--spacing(2)]',
+        'gap-2 text-sm md:text-base',
+      ],
+      lg: [
+        '[--button-px:--spacing(4)] [--button-py:--spacing(2.5)]',
+        'gap-3 text-base md:text-lg',
+      ],
     },
     rounded: {
       true: 'rounded-full',
     },
-    iconOnly: {
-      true: '',
+    startIcon: {
+      true: 'ps-(--button-py)',
+    },
+    endIcon: {
+      true: 'pe-(--button-py)',
     },
   },
-  compoundVariants: [
-    { size: 'sm', iconOnly: true, class: 'p-1.5' },
-    { size: 'md', iconOnly: true, class: 'p-2' },
-    { size: 'lg', iconOnly: true, class: 'p-2.5' },
-  ],
   defaultVariants: {
     variant: 'solid',
     color: 'primary',

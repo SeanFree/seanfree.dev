@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, type Slot } from 'vue'
+import { RouterLink, type RouterLinkProps } from 'vue-router'
 import Icon from '../Icon/Icon.vue'
 import type { IconName } from '../Icon/icons'
 import { buttonStyles, type ButtonVariantProps } from './button.styles'
@@ -10,7 +11,7 @@ const {
   rounded = buttonStyles.defaultVariants.rounded,
   startIcon,
   endIcon,
-  href,
+  to,
   type = 'button',
   size = buttonStyles.defaultVariants.size,
 } = defineProps<{
@@ -19,7 +20,7 @@ const {
   rounded?: boolean
   startIcon?: IconName
   endIcon?: IconName
-  href?: string
+  to?: RouterLinkProps['to']
   type?: HTMLButtonElement['type']
   size?: ButtonVariantProps['size']
 }>()
@@ -28,17 +29,24 @@ const slots = defineSlots<{
   default?: Slot
 }>()
 
-const tag = computed(() => (href ? 'a' : 'button'))
+const tag = computed(() => (to ? RouterLink : 'button'))
 
 const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
 
 const styles = computed(() =>
-  buttonStyles({ variant, color, size, rounded, iconOnly: iconOnly.value }),
+  buttonStyles({
+    variant,
+    color,
+    size,
+    rounded,
+    startIcon: !!startIcon || iconOnly.value,
+    endIcon: !!endIcon || iconOnly.value,
+  }),
 )
 </script>
 
 <template>
-  <component :is="tag" :type="href ? undefined : type" :href :class="styles">
+  <component :is="tag" :type="to ? undefined : type" :to :class="styles">
     <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
     <Icon v-if="endIcon" :name="endIcon" :size />
