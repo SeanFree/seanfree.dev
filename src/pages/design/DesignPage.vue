@@ -43,7 +43,7 @@ const sideNavItems: PageNavGroup[] = [
 </script>
 
 <template>
-  <div class="flex flex-col gap-4 py-2 lg:gap-8 lg:py-4">
+  <div class="flex flex-col py-2 lg:gap-8 lg:py-4">
     <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" text="ds::DOCS" />
       <div class="grid w-full grid-cols-12 justify-between pb-2">
