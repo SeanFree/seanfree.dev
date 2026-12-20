@@ -3,6 +3,7 @@
 @import './typography.css';
 @import './utilities.css';
 @import './animations.css';
+@import './patterns.css';
 
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
