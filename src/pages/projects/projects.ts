@@ -1,8 +1,11 @@
-import type { GalleryImage } from './components/ImageGalleryDialog.vue'
-
 import fractoidPreviewControls from '/fractoid/fractoid-controls.webp?url'
 import fractoidPreviewEq from '/fractoid/fractoid-eq.webp?url'
 import fractoidPreviewPlaylist from '/fractoid/fractoid-playlist.webp?url'
+
+export interface GalleryImage {
+  altText: string
+  url: string
+}
 
 export interface ProjectItem {
   description: string
