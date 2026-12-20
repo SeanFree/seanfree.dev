@@ -8,7 +8,7 @@ export const selectStyles = tv({
     base: 'text-neutral-strongest focus-ring',
     trigger: [
       'group inline-flex min-w-32 items-center justify-between',
-      'state-layer-neutral-soft bg-neutral-soft',
+      'state-layer-neutral-soft',
       'cursor-pointer font-mono data-placeholder:text-neutral-strong',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -37,6 +37,16 @@ export const selectStyles = tv({
     clear: 'absolute inset-y-0 right-8 my-auto h-fit p-1!',
   },
   variants: {
+    variant: {
+      filled: { trigger: 'bg-neutral-soft' },
+      outline: {
+        trigger: [
+          'inset-ring-2 inset-ring-neutral-soft',
+          'data-[state=open]:inset-ring-(--select-accent)',
+        ],
+      },
+      ghost: { trigger: 'bg-transparent' },
+    },
     color: {
       primary: '[--select-accent:var(--color-primary-strong)]',
       secondary: '[--select-accent:var(--color-secondary-strong)]',
@@ -66,6 +76,7 @@ export const selectStyles = tv({
     },
   },
   defaultVariants: {
+    variant: 'filled',
     clearable: false,
     color: 'primary',
     size: 'md',

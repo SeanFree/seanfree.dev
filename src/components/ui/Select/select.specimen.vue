@@ -16,7 +16,7 @@ import Select from './Select.vue'
         placeholder: 'Select',
       }"
       :api
-      name="Select"
+      name="select"
     />
   </section>
 </template>
