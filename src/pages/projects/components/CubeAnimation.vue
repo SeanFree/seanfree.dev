@@ -58,7 +58,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
   <div class="border-2 border-secondary-strong">
     <div
       aria-hidden="true"
-      class="relative size-56 overflow-hidden graph-paper-primary"
+      class="relative size-56 overflow-hidden graph-paper-success"
     >
       <div
         v-for="(cube, i) in cubes"
