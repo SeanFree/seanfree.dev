@@ -5,10 +5,9 @@ import { tv } from 'tailwind-variants'
 export const selectStyles = tv({
   slots: {
     root: 'relative inline-flex',
-    base: 'text-base/5 text-neutral-strongest focus-ring',
+    base: 'text-neutral-strongest focus-ring',
     trigger: [
-      `group inline-flex h-8 min-w-32 items-center justify-between gap-2 pr-2
-      pl-3`,
+      'group inline-flex min-w-32 items-center justify-between',
       'state-layer-neutral-soft bg-neutral-soft',
       'cursor-pointer font-mono data-placeholder:text-neutral-strong',
       'focus-ring data-[state=open]:focus-ring',
@@ -38,9 +37,6 @@ export const selectStyles = tv({
     clear: 'absolute inset-y-0 right-8 my-auto h-fit p-1!',
   },
   variants: {
-    clearable: {
-      true: { trigger: 'gap-10' },
-    },
     color: {
       primary: '[--select-accent:var(--color-primary-strong)]',
       secondary: '[--select-accent:var(--color-secondary-strong)]',
@@ -51,9 +47,22 @@ export const selectStyles = tv({
       info: '[--select-accent:var(--color-info-strong)]',
     },
     size: {
-      sm: 'text-xs md:text-sm',
-      md: 'text-sm md:text-base',
-      lg: 'text-base md:text-lg',
+      sm: {
+        base: 'text-xs md:text-sm',
+        trigger: 'gap-1 py-1.5 ps-3 pe-1.5',
+      },
+      md: {
+        base: 'text-sm md:text-base',
+        trigger: 'gap-2 py-2 ps-3.5 pe-2',
+      },
+      lg: {
+        base: 'text-base md:text-lg',
+        trigger: 'gap-3 py-2.5 ps-4 pe-2.5',
+      },
+    },
+    // after size so its gap wins the merge
+    clearable: {
+      true: { trigger: 'gap-10' },
     },
   },
   defaultVariants: {
