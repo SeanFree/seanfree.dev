@@ -18,7 +18,7 @@ import Link from './Link.vue'
         default: 'Link',
       }"
       :api
-      name="Link"
+      name="link"
     />
   </section>
 </template>

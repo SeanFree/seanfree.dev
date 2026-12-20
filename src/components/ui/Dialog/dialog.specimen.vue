@@ -19,7 +19,7 @@ import Dialog from './Dialog.vue'
         title: 'Dialog Title',
       }"
       :api
-      name="Dialog"
+      name="dialog"
     >
       <template #trigger>
         <Button>OPEN</Button>
