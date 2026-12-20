@@ -1,11 +1,7 @@
 import { tv, type VariantProps } from 'tailwind-variants'
 
 export const linkStyles = tv({
-  base: [
-    'inline-flex items-center justify-center gap-2 font-bold',
-    'font-mono whitespace-nowrap text-contrast',
-    'focus-ring hover:text-(--link-strong)',
-  ],
+  base: 'font-mono font-bold text-contrast focus-ring',
   variants: {
     variant: {
       ghost: [
@@ -16,14 +12,16 @@ export const linkStyles = tv({
         aria-[current="page"]:text-ground`,
       ],
       outline: [
-        'inset-ring-2 inset-ring-(--link-strong)',
-        'px-4 py-3 text-(--link-strong)!',
+        'text-(--link-strong) inset-ring-2 inset-ring-(--link-strong)',
         'hover:bg-(--link-strong)/25',
       ],
-      inline: 'p-0 hover:text-(--link-strong) hover:underline',
+      inline: [
+        'text-(--link-strong) underline underline-offset-2',
+        'hover:decoration-2',
+      ],
       marker: [
-        'bg-neutral-softest px-4 py-3 hover:text-contrast',
-        'hover:bg-neutral-softer data-[active="true"]:bg-neutral-softer',
+        'bg-neutral-softest hover:bg-neutral-softer',
+        'data-[active="true"]:bg-neutral-softer',
         'aria-[current="page"]:bg-neutral-softer',
         'border-l-2 border-l-(--link-strong)/45',
         'data-[active="true"]:border-l-(--link-strong)',
@@ -34,17 +32,42 @@ export const linkStyles = tv({
       primary: '[--link-strong:var(--color-primary-strong)]',
       secondary: '[--link-strong:var(--color-secondary-strong)]',
       neutral: '[--link-strong:var(--color-neutral-strongest)]',
-      'neutral-inverted': '[--link-strong:var(--color-ground)]',
+      danger: '[--link-strong:var(--color-danger-strong)]',
+      success: '[--link-strong:var(--color-success-strong)]',
+      warning: '[--link-strong:var(--color-warning-strong)]',
+      info: '[--link-strong:var(--color-info-strong)]',
+      inverted: '[--link-strong:var(--color-ground)]',
     },
     size: {
-      sm: 'gap-1 px-3 py-1.5 text-xs lg:text-sm',
-      md: 'gap-2 px-3.5 py-2 text-sm lg:text-base',
-      lg: 'gap-3 px-4 py-2.5 text-base lg:text-lg',
+      sm: '',
+      md: '',
+      lg: '',
     },
     rounded: {
       true: 'rounded-full',
     },
   },
+  compoundVariants: [
+    {
+      variant: ['ghost', 'outline', 'marker'],
+      class: 'inline-flex items-center justify-center whitespace-nowrap',
+    },
+    {
+      variant: ['ghost', 'outline', 'marker'],
+      size: 'sm',
+      class: 'gap-1 px-3 py-1.5 text-xs md:text-sm',
+    },
+    {
+      variant: ['ghost', 'outline', 'marker'],
+      size: 'md',
+      class: 'gap-2 px-3.5 py-2 text-sm md:text-base',
+    },
+    {
+      variant: ['ghost', 'outline', 'marker'],
+      size: 'lg',
+      class: 'gap-3 px-4 py-2.5 text-base md:text-lg',
+    },
+  ],
   defaultVariants: {
     variant: 'ghost',
     color: 'secondary',
