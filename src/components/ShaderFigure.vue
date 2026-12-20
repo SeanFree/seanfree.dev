@@ -18,8 +18,8 @@ defineSlots<{
   >
     <slot />
     <figcaption
-      class="flex items-center gap-2 border-t-2 border-t-secondary-strong p-2
-        font-mono"
+      class="flex items-center gap-2 border-t-2 border-t-secondary-strong
+        bg-neutral-softer p-2 font-mono"
     >
       <Icon name="star" class="text-primary-strong" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
