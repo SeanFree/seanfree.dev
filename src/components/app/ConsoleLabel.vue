@@ -10,10 +10,9 @@ const separator = computed(() => {
   switch (variant) {
     case 'comment':
       return '//'
-    case 'prompt':
-      return '>'
     case 'scope':
       return '::'
+    case 'prompt':
     default:
       return '>'
   }
