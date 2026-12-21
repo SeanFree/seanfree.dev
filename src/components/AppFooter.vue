@@ -4,7 +4,6 @@ import type { IconName } from './ui/Icon/icons.ts'
 import pkg from '../../package.json'
 import ConsoleLabel from './app/ConsoleLabel.vue'
 import ThemeSelector from './ThemeSelector.vue'
-import Icon from './ui/Icon/Icon.vue'
 import Link from './ui/Link/Link.vue'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
@@ -64,14 +63,14 @@ const socialLinks: SocialLink[] = [
           <!-- eslint-disable-next-line vuejs-accessibility/aria-unsupported-elements -->
           <Link
             :aria-label="name"
-            class="p-2! focus-ring"
+            color="primary"
             :href="to"
             rel="noopener noreferrer"
+            size="lg"
+            :start-icon="icon"
             target="_blank"
             variant="ghost"
-          >
-            <Icon class="text-primary-strong" :name="icon" size="lg" />
-          </Link>
+          />
         </li>
       </ul>
 
