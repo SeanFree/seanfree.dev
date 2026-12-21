@@ -14,7 +14,7 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
       >
         <div class="mr-2 flex items-start gap-2 wrap-anywhere">
           <Icon class="size-8 md:size-10" name="warning" />
-          4261787465722074686520766f6964
+          426178746572
         </div>
 
         <span class="flex items-center gap-2 font-mono text-sm text-contrast">
@@ -54,7 +54,7 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
         </ul>
 
         <button
-          class="flex self-end px-4 py-3 focus-ring hazard-tape-danger
+          class="flex self-end p-2 focus-ring hazard-tape-danger
             hover:hazard-tape-danger-soft active:scale-95 lg:mx-[initial]"
         >
           <span
