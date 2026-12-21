@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue'
+import { reactive, ref, useTemplateRef, watch } from 'vue'
 
 import Button from '@/components/ui/Button/Button.vue'
 import Dialog from '@/components/ui/Dialog/Dialog.vue'
@@ -7,6 +7,8 @@ import Field from '@/components/ui/Field/Field.vue'
 import Form from '@/components/ui/Form/Form.vue'
 import Input from '@/components/ui/Input/Input.vue'
 import Textarea from '@/components/ui/Textarea/Textarea.vue'
+import { useTheme } from '@/composables/useTheme'
+import { loadTurnstile } from '@/turnstile'
 
 const contactEndpoint = '/api/contact'
 const formId = 'contact-form'
@@ -15,11 +17,56 @@ const messageMaxLength = 2000
 const initialForm = { company: '', email: '', message: '', name: '' }
 
 const open = ref(false)
+const turnstileEl = useTemplateRef('turnstileEl')
 const form = reactive({ ...initialForm })
 
 const honeypot = ref('')
 const status = ref<'error' | 'idle' | 'sending' | 'sent'>('idle')
 const serverErrors = ref<Record<string, string>>({})
+
+const { isDark } = useTheme()
+const turnstileToken = ref('')
+let turnstileId: string | null | undefined
+
+const resetTurnstile = () => {
+  turnstileToken.value = ''
+  if (turnstileId) turnstile.reset(turnstileId)
+}
+
+watch(turnstileEl, async (el, _, onCleanup) => {
+  if (!el) return
+
+  let mounted = true
+
+  onCleanup(() => {
+    mounted = false
+    if (turnstileId) turnstile.remove(turnstileId)
+    turnstileId = undefined
+    turnstileToken.value = ''
+  })
+
+  try {
+    if (typeof turnstile === 'undefined') await loadTurnstile()
+  } catch {
+    status.value = 'error'
+    return
+  }
+
+  if (!mounted) return
+
+  turnstileId = turnstile.render(el, {
+    callback: (token) => (turnstileToken.value = token),
+    'error-callback': () => {
+      turnstileToken.value = ''
+    },
+    'expired-callback': () => {
+      turnstileToken.value = ''
+    },
+    sitekey: import.meta.env.VITE_TURNSTILE_SITE_KEY,
+    size: 'flexible',
+    theme: isDark.value ? 'dark' : 'light',
+  })
+})
 
 const send = async () => {
   status.value = 'sending'
@@ -27,7 +74,11 @@ const send = async () => {
 
   try {
     const response = await fetch(contactEndpoint, {
-      body: JSON.stringify({ ...form, website: honeypot.value }),
+      body: JSON.stringify({
+        ...form,
+        turnstileToken: turnstileToken.value,
+        website: honeypot.value,
+      }),
       headers: { 'Content-Type': 'application/json' },
       method: 'POST',
     })
@@ -37,7 +88,6 @@ const send = async () => {
       return
     }
 
-    // the Worker returns field errors keyed by name on a 422
     if (response.status === 422) {
       const { errors } = (await response.json()) as {
         errors?: Record<string, string>
@@ -47,8 +97,10 @@ const send = async () => {
       return
     }
 
+    resetTurnstile()
     status.value = 'error'
   } catch {
+    resetTurnstile()
     status.value = 'error'
   }
 }
@@ -78,6 +130,7 @@ watch(open, (isOpen) => {
         end-icon="email"
         variant="outline"
         v-bind="$attrs"
+        @click="loadTurnstile().catch(() => {})"
       >
         GET IN TOUCH
       </Button>
@@ -134,6 +187,8 @@ watch(open, (isOpen) => {
         />
       </label>
 
+      <div ref="turnstileEl" />
+
       <p
         v-if="status === 'error'"
         aria-live="polite"
@@ -149,7 +204,7 @@ watch(open, (isOpen) => {
         <template v-else>
           <Button variant="outline" @click="close">CANCEL</Button>
           <Button
-            :disabled="status === 'sending'"
+            :disabled="status === 'sending' || !turnstileToken"
             end-icon="email"
             :form="formId"
             type="submit"
