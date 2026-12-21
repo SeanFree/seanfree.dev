@@ -73,7 +73,12 @@ watch(open, (isOpen) => {
     title="Get in touch"
   >
     <template #trigger>
-      <Button color="inverted" end-icon="email" variant="outline">
+      <Button
+        color="inverted"
+        end-icon="email"
+        variant="outline"
+        v-bind="$attrs"
+      >
         GET IN TOUCH
       </Button>
     </template>

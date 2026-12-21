@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
+import ContactDialog from '../index/components/ContactDialog.vue'
 import ContactCard from './components/ContactCard.vue'
 import CvCard from './components/CvCard.vue'
 import ExperienceList from './components/ExperienceList.vue'
@@ -44,13 +45,15 @@ import SkillsCard from './components/SkillsCard.vue'
           lg:col-span-3 lg:grid-rows-none lg:content-start"
       >
         <ContactCard class="col-span-12 md:col-span-4 lg:col-span-12" />
-        <p
-          class="col-span-12 mb-0 gap-2 bg-primary-strong p-2 text-center
-            text-3xl md:col-span-4 md:col-start-1 md:row-start-2 md:gap-4 md:p-4
-            md:text-left lg:col-span-12 lg:text-4xl xl:text-4xl"
+        <div
+          class="col-span-12 bg-primary-strong p-2 md:col-span-4 md:col-start-1
+            md:row-start-2 md:p-4 lg:col-span-12"
         >
-          <span class="font-display text-black">OPEN TO WORK</span>
-        </p>
+          <p class="text-center text-3xl md:text-left lg:text-4xl xl:text-4xl">
+            <span class="font-display text-black">OPEN TO WORK</span>
+          </p>
+          <ContactDialog class="w-full" />
+        </div>
         <SkillsCard
           class="col-span-12 md:col-span-8 md:row-span-2 md:row-start-1
             lg:col-span-12 lg:row-start-3 lg:[@media(min-height:56rem)]:sticky
