@@ -36,8 +36,8 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
   >
     <div class="flex flex-col gap-2 md:gap-4 lg:order-2 lg:basis-2/3">
       <h3
-        class="text-display flex items-center gap-2 heading-2xl
-          text-primary-strong"
+        class="text-display flex items-center gap-2 heading-xl
+          text-primary-strong md:heading-2xl"
       >
         <Icon
           v-if="project.logo"
