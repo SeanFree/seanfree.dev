@@ -1,11 +1,17 @@
 <script setup lang="ts">
+import { rand } from '@/animation/utils.ts'
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
 import CubeAnimation from './components/CubeAnimation.vue'
 import FeaturedProject from './components/FeaturedProject.vue'
+import ParticleGridAnimation from './components/ParticleGridAnimation.vue'
 import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'
+
+const demos = [CubeAnimation, ParticleGridAnimation]
+
+const selectedDemo = demos[Math.floor(rand(demos.length))]
 </script>
 
 <template>
@@ -27,7 +33,7 @@ import { featuredProject, projects } from './projects.ts'
             A collection of personal projects and creative coding experiments.
           </p>
         </div>
-        <CubeAnimation class="shrink" />
+        <component :is="selectedDemo" class="shrink" />
       </div>
       <div
         aria-hidden="true"
