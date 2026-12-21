@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
-import Button from '@/components/ui/Button/Button.vue'
 import Card from '@/components/ui/Card/Card.vue'
+import Link from '@/components/ui/Link/Link.vue'
 
 const resumeFilePath = '/documents/Sean-Free-Resume-2026'
 
@@ -51,7 +51,7 @@ const idItems = [
     <template #footer>
       <div class="flex flex-wrap items-center gap-2">
         <p class="mb-0 basis-full font-mono">RESUME</p>
-        <Button
+        <Link
           class="flex-1"
           color="secondary"
           download
@@ -60,9 +60,9 @@ const idItems = [
           variant="solid"
         >
           DOWNLOAD PDF
-        </Button>
+        </Link>
 
-        <Button
+        <Link
           class="flex-1"
           color="secondary"
           download
@@ -71,7 +71,7 @@ const idItems = [
           variant="outline"
         >
           DOWNLOAD DOCX
-        </Button>
+        </Link>
       </div>
     </template>
   </Card>
