@@ -3,7 +3,6 @@ import type { IconName } from '@/components/ui/Icon/icons'
 
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
 import Card from '@/components/ui/Card/Card.vue'
-import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
 
 type ContactItem = {
@@ -14,11 +13,6 @@ type ContactItem = {
 }
 
 const contactItems: ContactItem[] = [
-  {
-    icon: 'email',
-    label: 'EMAIL',
-    to: 'mailto:seanfree@seanfree.dev',
-  },
   {
     icon: 'github',
     label: 'GITHUB',
@@ -32,6 +26,12 @@ const contactItems: ContactItem[] = [
     to: 'https://linkedin.com/in/sean-free',
   },
   {
+    icon: 'codepen',
+    label: 'CODEPEN',
+    target: '_blank',
+    to: 'https://codepen.io/seanfree',
+  },
+  {
     icon: 'kofi',
     label: 'KO-FI',
     target: '_blank',
@@ -43,7 +43,7 @@ const contactItems: ContactItem[] = [
 <template>
   <Card color="primary" compact variant="ghost">
     <template #header>
-      <ConsoleLabel variant="comment">cv::CONTACT</ConsoleLabel>
+      <ConsoleLabel variant="comment">cv::LINKS</ConsoleLabel>
     </template>
     <ul class="flex flex-col gap-2">
       <li
@@ -53,19 +53,17 @@ const contactItems: ContactItem[] = [
       >
         <Link
           as="a"
-          class="mt-auto w-full justify-between!"
+          class="mt-auto w-full gap-2"
           color="primary"
+          end-icon="arrowUpRight"
           rel="noopener noreferrer"
           size="sm"
+          :start-icon="icon"
           :target
           :to
           variant="ghost"
         >
-          <span class="flex items-center gap-2">
-            <Icon :name="icon" />
-            {{ label }}
-          </span>
-          <Icon name="arrowUpRight" />
+          <span class="me-auto">{{ label }}</span>
         </Link>
       </li>
     </ul>
