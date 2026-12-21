@@ -49,7 +49,7 @@ const idItems = [
       </div>
     </div>
     <template #footer>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 md:gap-4">
         <p class="mb-0 basis-full font-mono">RESUME</p>
         <Link
           class="flex-1"
