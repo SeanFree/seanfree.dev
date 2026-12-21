@@ -22,7 +22,7 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
     <SectionHeader as="h4" :text="`${name}::SLOTS`" />
     <table class="w-full">
       <thead>
-        <tr class="border-b border-b-neutral-soft">
+        <tr class="border-b-2 border-b-neutral-soft">
           <th
             v-for="label in headings"
             :key="label"
