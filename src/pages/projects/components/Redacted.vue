@@ -54,7 +54,7 @@ const redactedTags = ['w-12', 'w-20', 'w-16', 'w-24']
         </ul>
 
         <button
-          class="mx-auto mt-auto flex self-end px-4 py-3 hazard-tape-danger
+          class="flex self-end px-4 py-3 focus-ring hazard-tape-danger
             hover:hazard-tape-danger-soft active:scale-95 lg:mx-[initial]"
         >
           <span
