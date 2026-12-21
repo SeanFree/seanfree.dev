@@ -5,7 +5,7 @@ import ContactDialog from './ContactDialog.vue'
 </script>
 
 <template>
-  <div class="flex flex-1/3 flex-col gap-4 bg-primary-strong p-4">
+  <div class="flex flex-col gap-4 bg-primary-strong p-4 md:justify-between">
     <ConsoleLabel as="h2" class="*:text-ground" variant="comment">
       STATUS
     </ConsoleLabel>
