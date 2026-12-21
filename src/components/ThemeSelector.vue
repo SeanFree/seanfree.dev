@@ -31,7 +31,6 @@ const options: SelectOption<ThemeName>[] = [
     <template #trigger>
       <Button
         aria-label="Update theme"
-        rounded
         size="sm"
         start-icon="color"
         variant="ghost"
