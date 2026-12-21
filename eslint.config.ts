@@ -61,6 +61,13 @@ export default defineConfigWithVueTs(
       ],
       'vue/multi-word-component-names': 'off',
       'vue/require-default-prop': 'off',
+      'vuejs-accessibility/form-control-has-label': [
+        'error',
+        {
+          controlComponents: ['Input', 'Select', 'Textarea'],
+          labelComponents: ['Field'],
+        },
+      ],
       'vuejs-accessibility/label-has-for': [
         'error',
         {
@@ -68,6 +75,15 @@ export default defineConfigWithVueTs(
           required: { some: ['nesting', 'id'] },
         },
       ],
+    },
+  },
+
+  {
+    files: ['src/components/ui/{Input,Textarea}/*.vue'],
+    name: 'app/form-control-wrappers',
+    rules: {
+      // the label comes from Field or the consumer's attrs, not the wrapper
+      'vuejs-accessibility/form-control-has-label': 'off',
     },
   },
 )
