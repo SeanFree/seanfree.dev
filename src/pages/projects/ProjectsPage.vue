@@ -1,17 +1,22 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
+
 import { rand } from '@/animation/utils.ts'
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
-import CubeAnimation from './components/CubeAnimation.vue'
 import FeaturedProject from './components/FeaturedProject.vue'
-import ParticleGridAnimation from './components/ParticleGridAnimation.vue'
 import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'
 
-const demos = [CubeAnimation, ParticleGridAnimation]
+const demos = [
+  () => import('./components/CubeAnimation.vue'),
+  () => import('./components/ParticleGridAnimation.vue'),
+]
 
-const selectedDemo = demos[Math.floor(rand(demos.length))]
+const selectedDemo = defineAsyncComponent(
+  demos[Math.floor(rand(demos.length))]!,
+)
 </script>
 
 <template>
