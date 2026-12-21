@@ -49,6 +49,7 @@ const {
 } = defineProps<{
   api: ComponentApi
   component: T
+  componentAttrs?: Record<string, unknown>
   componentClass?: string
   initial?: Partial<OwnProps>
   name: string
@@ -187,7 +188,7 @@ const setSlot = (slotName: string, value: string) => {
     >
       <component
         :is="component"
-        v-bind="{ ...boundProps, ...listeners }"
+        v-bind="{ ...boundProps, ...listeners, ...componentAttrs }"
         :class="componentClass"
       >
         <template
