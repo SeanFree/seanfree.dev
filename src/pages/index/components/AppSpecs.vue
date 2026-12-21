@@ -61,11 +61,12 @@ const specs = computed(() => [
     </template>
 
     <div
-      class="flex items-center justify-center p-4 hazard-tape-primary-strong"
+      class="flex items-center justify-center p-4 hazard-tape-primary-strong
+        [--stripes-bg:var(--color-neutral-softer)]"
     >
       <span
-        class="inline-flex items-center justify-center gap-2 bg-ground p-2
-          text-center font-mono text-primary-strong"
+        class="inline-flex items-center justify-center gap-2 bg-neutral-softer
+          p-2 text-center font-mono text-primary-strong"
       >
         <Icon name="terminalRectangle" size="lg" />
         WORK IN PROGRESS
