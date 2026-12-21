@@ -102,13 +102,13 @@ const sideNavItems: PageNavGroup[] = [
             sm:justify-self-end"
         >
           <div
-            class="flex justify-center px-1 py-4 hazard-tape-primary-strong
+            class="mx-auto flex justify-center p-2 hazard-tape-primary-strong
               md:p-4"
           >
             <span
-              class="inline-flex items-center justify-center gap-1 bg-ground
-                px-1 py-2 font-mono text-xs whitespace-nowrap
-                text-primary-strong md:gap-2 md:p-2"
+              class="inline-flex items-center justify-center gap-1 bg-ground p-2
+                font-mono text-xs whitespace-nowrap text-primary-strong md:gap-2
+                md:p-2"
             >
               <Icon name="terminalRectangle" size="lg" />
               WORK IN PROGRESS
