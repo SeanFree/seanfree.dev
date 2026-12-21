@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import type { ComponentApiOption, ComponentApiProp } from '@/types/componentApi'
 
 import SectionHeader from '@/components/app/SectionHeader.vue'
-import Button from '@/components/ui/Button/Button.vue'
+import Input from '@/components/ui/Input/Input.vue'
 import Select from '@/components/ui/Select/Select.vue'
 
 type ControlKind = 'toggle' | 'select' | 'text' | 'number' | 'none'
@@ -63,10 +63,8 @@ const setFromCheckbox = (row: PropRow, event: Event) => {
   emit('update', row.name, (event.target as HTMLInputElement).checked)
 }
 
-const setFromInput = (row: PropRow, event: Event) => {
-  const { value } = event.target as HTMLInputElement
-
-  if (value === '') emit('update', row.name, undefined)
+const setFromInput = (row: PropRow, value: string | undefined) => {
+  if (!value) emit('update', row.name, undefined)
   else emit('update', row.name, row.kind === 'number' ? Number(value) : value)
 }
 
@@ -147,29 +145,22 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
                 size="sm"
                 @update:model-value="setFromSelect(row, $event)"
               />
-              <input
+              <Input
                 v-else-if="row.kind === 'text' || row.kind === 'number'"
                 :aria-label="row.name"
-                class="h-8 w-40 bg-neutral-soft px-3 text-sm
-                  text-neutral-strongest focus-ring"
+                class="w-40"
+                clearable
+                :model-value="
+                  values[row.name] === undefined
+                    ? undefined
+                    : String(values[row.name])
+                "
+                placeholder="default"
+                size="sm"
                 :type="row.kind"
-                :value="values[row.name] ?? ''"
-                @input="setFromInput(row, $event)"
+                @update:model-value="setFromInput(row, $event)"
               />
               <span v-else class="text-xs text-neutral-strong">—</span>
-
-              <Button
-                v-if="
-                  (row.kind === 'text' || row.kind === 'number') &&
-                  values[row.name] !== undefined
-                "
-                :aria-label="`Reset ${row.name}`"
-                color="neutral"
-                size="sm"
-                start-icon="close"
-                variant="ghost"
-                @click="emit('update', row.name, undefined)"
-              />
             </div>
           </td>
         </tr>

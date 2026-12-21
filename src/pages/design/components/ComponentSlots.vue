@@ -2,6 +2,7 @@
 import type { ComponentApiMember } from '@/types/componentApi'
 
 import SectionHeader from '@/components/app/SectionHeader.vue'
+import Input from '@/components/ui/Input/Input.vue'
 
 defineProps<{
   items: ComponentApiMember[]
@@ -12,10 +13,6 @@ defineProps<{
 const emit = defineEmits<{
   update: [name: string, value: string]
 }>()
-
-const setFromInput = (slotName: string, event: Event) => {
-  emit('update', slotName, (event.target as HTMLInputElement).value)
-}
 
 const headings = ['SLOT', 'TYPE', 'CONTROL']
 </script>
@@ -57,14 +54,14 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
             </code>
           </td>
           <td class="px-4 py-3 align-top">
-            <input
+            <Input
               v-if="slot.name in values"
               :aria-label="`${slot.name} slot`"
-              class="h-8 w-40 bg-neutral-soft px-3 text-sm
-                text-neutral-strongest focus-ring"
-              type="text"
-              :value="values[slot.name]"
-              @input="setFromInput(slot.name, $event)"
+              class="w-40"
+              clearable
+              :model-value="values[slot.name]"
+              size="sm"
+              @update:model-value="emit('update', slot.name, $event ?? '')"
             />
             <span v-else class="text-xs text-neutral-strong">—</span>
           </td>
