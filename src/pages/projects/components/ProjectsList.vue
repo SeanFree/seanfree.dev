@@ -62,11 +62,11 @@ defineProps<{
           <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
             <Link
               v-if="project.url"
-              active
               rel="noopener noreferrer"
               size="sm"
               target="_blank"
               :to="project.url"
+              variant="solid"
             >
               Visit Live
               <Icon name="arrowUpRight" />
