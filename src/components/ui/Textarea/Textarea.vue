@@ -19,7 +19,5 @@ const styles = computed(() => textareaStyles({ color, size, variant }))
 </script>
 
 <template>
-  <!-- the consumer provides the label through id or aria-label -->
-  <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label -->
   <textarea v-model="model" :class="styles" />
 </template>
