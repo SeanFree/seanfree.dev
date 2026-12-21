@@ -120,9 +120,11 @@ onUnmounted(() => {
   document.body.removeEventListener('theme-change', onThemeChange)
   document.body.removeEventListener('route-change', onRouteChange)
   document.body.removeEventListener('mouseenter', onMouseEnter)
+  document.body.removeEventListener('touchstart', onTouchStart)
   document.body.removeEventListener('mousemove', onMouseMove)
+  document.body.removeEventListener('touchmove', onTouchMove)
   document.body.removeEventListener('mouseleave', onMouseLeave)
-  document.body.removeEventListener('touchleave', onMouseLeave)
+  document.body.removeEventListener('touchend', onMouseLeave)
 })
 </script>
 
