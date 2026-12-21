@@ -5,7 +5,8 @@ import Icon from '@/components/ui/Icon/Icon.vue'
 
 import ConsoleLabel from './ConsoleLabel.vue'
 
-const { title } = defineProps<{
+const { graphPaper = true, title } = defineProps<{
+  graphPaper?: boolean
   tag?: string
   title: string
 }>()
@@ -20,8 +21,10 @@ defineSlots<{
     class="relative flex h-full flex-col border-2 border-secondary-strong"
   >
     <div
-      class="relative flex min-h-0 flex-1 flex-col overflow-hidden
-        graph-paper-success"
+      class="relative flex min-h-0 flex-1 flex-col overflow-hidden"
+      :class="{
+        'graph-paper-success': graphPaper,
+      }"
     >
       <slot />
     </div>
