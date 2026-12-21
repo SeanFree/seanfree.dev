@@ -5,22 +5,22 @@ export const linkStyles = tv({
   compoundVariants: [
     {
       class: 'inline-flex items-center justify-center whitespace-nowrap',
-      variant: ['ghost', 'outline', 'marker'],
+      variant: ['ghost', 'outline', 'marker', 'solid'],
     },
     {
       class: 'gap-1 px-3 py-1.5 text-xs md:text-sm',
       size: 'sm',
-      variant: ['ghost', 'outline', 'marker'],
+      variant: ['ghost', 'outline', 'marker', 'solid'],
     },
     {
       class: 'gap-2 px-3.5 py-2 text-sm md:text-base',
       size: 'md',
-      variant: ['ghost', 'outline', 'marker'],
+      variant: ['ghost', 'outline', 'marker', 'solid'],
     },
     {
       class: 'gap-3 px-4 py-2.5 text-base md:text-lg',
       size: 'lg',
-      variant: ['ghost', 'outline', 'marker'],
+      variant: ['ghost', 'outline', 'marker', 'solid'],
     },
   ],
   defaultVariants: {
@@ -72,6 +72,8 @@ export const linkStyles = tv({
         'text-(--link-strong) inset-ring-2 inset-ring-(--link-strong)',
         'hover:bg-(--link-strong)/25',
       ],
+      // matches Button's solid
+      solid: 'state-layer-ground bg-(--link-strong) text-ground',
     },
   },
 })
