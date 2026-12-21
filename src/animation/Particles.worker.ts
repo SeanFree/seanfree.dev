@@ -71,7 +71,6 @@ export class Particles {
   private repelTarget: [number, number] = [0, 0]
   private renderPadding = 100
   private repelThreshold = 200
-  private $animate: () => void
   private primaryColor: [number, number, number] = [0, 0, 0]
   private secondaryColor: [number, number, number] = [0, 0, 0]
 
@@ -96,8 +95,6 @@ export class Particles {
       't',
       'd',
     ])
-
-    this.$animate = this.animate.bind(this)
   }
 
   get canvasSize(): [number, number] {
@@ -173,8 +170,8 @@ export class Particles {
     this.ctx.restore()
   }
 
-  private animate() {
-    this.frameId = requestAnimationFrame(this.$animate)
+  private animate = () => {
+    this.frameId = requestAnimationFrame(this.animate)
 
     this.tick++
 
@@ -277,7 +274,7 @@ export class Particles {
   start() {
     if (!this.isRunning) {
       this.reset()
-      this.$animate()
+      this.animate()
     }
   }
 
