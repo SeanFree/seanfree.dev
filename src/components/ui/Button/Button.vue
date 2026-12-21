@@ -38,24 +38,24 @@ const slots = defineSlots<{
 
 const tag = computed(() => (href ? 'a' : to ? RouterLink : 'button'))
 
-const iconOnly = computed(() => !slots.default && !!(endIcon || startIcon))
+const styles = () => {
+  const iconOnly = !slots.default && !!(endIcon || startIcon)
 
-const styles = computed(() =>
-  buttonStyles({
+  return buttonStyles({
     color,
-    endIcon: !!endIcon || iconOnly.value,
+    endIcon: !!endIcon || iconOnly,
     rounded,
     size,
-    startIcon: !!startIcon || iconOnly.value,
+    startIcon: !!startIcon || iconOnly,
     variant,
-  }),
-)
+  })
+}
 </script>
 
 <template>
   <component
     :is="tag"
-    :class="styles"
+    :class="styles()"
     :href
     :to
     :type="href || to ? undefined : type"
