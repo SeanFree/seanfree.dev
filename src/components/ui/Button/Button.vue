@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, type Slot } from 'vue'
-import { RouterLink, type RouterLinkProps } from 'vue-router'
+import { type Slot } from 'vue'
+import { type RouterLinkProps } from 'vue-router'
 
 import type { IconName } from '../Icon/icons'
 
@@ -10,11 +10,9 @@ import { buttonStyles, type ButtonVariantProps } from './button.styles'
 const {
   color = buttonStyles.defaultVariants.color,
   endIcon,
-  href,
   rounded = buttonStyles.defaultVariants.rounded,
   size = buttonStyles.defaultVariants.size,
   startIcon,
-  to,
   type = 'button',
   variant = buttonStyles.defaultVariants.variant,
 } = defineProps<{
@@ -36,8 +34,6 @@ const slots = defineSlots<{
   default?: Slot
 }>()
 
-const tag = computed(() => (href ? 'a' : to ? RouterLink : 'button'))
-
 const styles = () => {
   const iconOnly = !slots.default && !!(endIcon || startIcon)
 
@@ -53,15 +49,9 @@ const styles = () => {
 </script>
 
 <template>
-  <component
-    :is="tag"
-    :class="styles()"
-    :href
-    :to
-    :type="href || to ? undefined : type"
-  >
+  <button :class="styles()" :href :to :type="href || to ? undefined : type">
     <Icon v-if="startIcon" :name="startIcon" :size />
     <slot />
     <Icon v-if="endIcon" :name="endIcon" :size />
-  </component>
+  </button>
 </template>
