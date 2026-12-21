@@ -47,13 +47,17 @@ export class ShaderProgram {
     this.uniforms = {}
 
     this.canvas = canvas
-    this.gl = this.canvas.getContext('webgl2')!
 
-    const { program } = this.createProgram(
-      this.gl,
-      vertSource,
-      fragSource,
-    ) as ShaderProgramCreateResult
+    const gl = this.canvas.getContext('webgl2')
+    if (!(gl instanceof WebGL2RenderingContext)) {
+      throw new Error(
+        '[ShaderProgram] Failed to initialize WebGL2RenderingContext',
+      )
+    }
+
+    this.gl = gl
+
+    const { program } = this.createProgram(this.gl, vertSource, fragSource)
 
     this.program = program
 
@@ -74,20 +78,18 @@ export class ShaderProgram {
       | WebGL2RenderingContext['FRAGMENT_SHADER']
       | WebGL2RenderingContext['VERTEX_SHADER'],
     source: string,
-  ): WebGLShader | null {
-    const shader = gl.createShader(type) as WebGLShader
+  ): WebGLShader {
+    const shader = gl.createShader(type)
+    if (!shader) throw new Error('[ShaderProgram] Failed to create shader')
 
     gl.shaderSource(shader, source)
     gl.compileShader(shader)
 
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      console.error(
-        'An error occurred compiling the shader:',
-        gl.getShaderInfoLog(shader),
-      )
+      const log = gl.getShaderInfoLog(shader)
       gl.deleteShader(shader)
 
-      return null
+      throw new Error(`[ShaderProgram] Failed to compile shader: ${log}`)
     }
 
     return shader
@@ -97,22 +99,25 @@ export class ShaderProgram {
     gl: WebGL2RenderingContext,
     vs: string,
     fs: string,
-  ): ShaderProgramCreateResult | null {
-    const program = this.gl.createProgram() as WebGLProgram
-    const vert = this.createShader(gl, gl.VERTEX_SHADER, vs) as WebGLShader
-    const frag = this.createShader(gl, gl.FRAGMENT_SHADER, fs) as WebGLShader
+  ): ShaderProgramCreateResult {
+    const program = this.gl.createProgram()
+    if (!program) throw new Error('[ShaderProgram] Failed to create program')
+
+    const vert = this.createShader(gl, gl.VERTEX_SHADER, vs)
+    const frag = this.createShader(gl, gl.FRAGMENT_SHADER, fs)
 
     gl.attachShader(program, vert)
     gl.attachShader(program, frag)
     gl.linkProgram(program)
 
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      console.error(
-        'Unable to initialize the shader program',
-        gl.getProgramInfoLog(program),
-      )
+      const log = gl.getProgramInfoLog(program)
 
-      return null
+      gl.deleteProgram(program)
+      gl.deleteShader(vert)
+      gl.deleteShader(frag)
+
+      throw new Error(`[ShaderProgram] Failed to link program: ${log}`)
     }
 
     gl.useProgram(program)
