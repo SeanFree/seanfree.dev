@@ -130,19 +130,19 @@ const sideNavItems: PageNavGroup[] = [
             COMING SOON:
           </h4>
           <p
-            class="mb-0 inline-flex cursor-help items-center gap-2 border-2
-              border-dashed border-secondary-strong px-3 py-2 font-mono text-xs
-              font-bold whitespace-nowrap"
+            class="mb-0 inline-flex cursor-help items-center gap-2 px-3 py-2
+              font-mono text-xs font-bold whitespace-nowrap outline-2
+              -outline-offset-2 outline-secondary-strong outline-dashed"
           >
-            <Icon name="figma" />
+            <Icon name="figma" size="sm" />
             FIGMA UI KIT
           </p>
           <p
-            class="mb-0 inline-flex cursor-help items-center gap-2 border-2
-              border-dashed border-secondary-strong px-3 py-2 font-mono text-xs
-              font-bold whitespace-nowrap"
+            class="mb-0 inline-flex cursor-help items-center gap-2 px-3 py-2
+              font-mono text-xs font-bold whitespace-nowrap outline-2
+              -outline-offset-2 outline-secondary-strong outline-dashed"
           >
-            <Icon name="npm" />
+            <Icon name="npm" size="sm" />
             NPM PACKAGE(S)
           </p>
         </div>
