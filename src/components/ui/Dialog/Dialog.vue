@@ -23,6 +23,7 @@ const { persistent = false } = defineProps<{
 
 defineSlots<{
   default?: Slot
+  description?: Slot
   footer?: Slot<{ close: () => void }>
   title?: Slot
   trigger?: Slot
@@ -79,9 +80,16 @@ const preventIfPersistent = (event: Event) => {
           </DialogClose>
         </div>
 
-        <DialogDescription :class="styles.description()">
-          <slot>{{ description }}</slot>
-        </DialogDescription>
+        <div :class="styles.body()">
+          <DialogDescription
+            v-if="description || $slots.description"
+            :class="styles.description()"
+          >
+            <slot name="description">{{ description }}</slot>
+          </DialogDescription>
+
+          <slot />
+        </div>
 
         <div v-if="$slots.footer" :class="styles.footer()">
           <slot :close name="footer" />

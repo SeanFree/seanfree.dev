@@ -2,6 +2,7 @@ import { tv } from 'tailwind-variants'
 
 export const dialogStyles = tv({
   slots: {
+    body: 'flex min-h-0 flex-col gap-2 overflow-y-auto p-2 md:gap-4 md:p-4',
     content: [
       'fixed inset-0 z-50 m-auto flex size-fit flex-col',
       'max-h-[calc(100dvh-2rem)]',
@@ -11,7 +12,7 @@ export const dialogStyles = tv({
       'motion-safe:animate-fade-scale-in',
       'motion-safe:data-[state=closed]:animate-fade-scale-out',
     ],
-    description: 'min-h-0 overflow-y-auto p-2 md:p-4',
+    description: 'text-neutral-strongest',
     footer: 'border-t-2 border-t-neutral-soft p-2 md:p-4',
     header: [
       'flex shrink-0 items-center justify-between gap-4 p-2 md:p-4',

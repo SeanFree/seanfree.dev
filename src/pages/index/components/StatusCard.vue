@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
-import Icon from '@/components/ui/Icon/Icon.vue'
-import Link from '@/components/ui/Link/Link.vue'
+
+import ContactDialog from './ContactDialog.vue'
 </script>
 
 <template>
@@ -14,15 +14,6 @@ import Link from '@/components/ui/Link/Link.vue'
       <span>TO</span>
       <span>WORK</span>
     </p>
-    <Link
-      as="a"
-      class="mt-auto w-full justify-center"
-      color="inverted"
-      to="mailto:seanfree@seanfree.dev"
-      variant="outline"
-    >
-      GET IN TOUCH
-      <Icon name="email" />
-    </Link>
+    <ContactDialog />
   </div>
 </template>
