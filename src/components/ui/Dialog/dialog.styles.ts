@@ -19,7 +19,7 @@ export const dialogStyles = tv({
       'border-b-2 border-b-neutral-soft',
     ],
     overlay: [
-      'fixed inset-0 z-50 bg-ground/80',
+      'fixed inset-0 z-50 bg-ground/80 scanlines',
       'motion-safe:animate-fade-in',
       'motion-safe:data-[state=closed]:animate-fade-out',
     ],
