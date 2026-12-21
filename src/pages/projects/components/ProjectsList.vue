@@ -62,6 +62,7 @@ defineProps<{
           <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
             <Link
               v-if="project.url"
+              end-icon="arrowUpRight"
               rel="noopener noreferrer"
               size="sm"
               target="_blank"
@@ -69,11 +70,12 @@ defineProps<{
               variant="solid"
             >
               Visit Live
-              <Icon name="arrowUpRight" />
             </Link>
             <Link
               v-if="project.sourceUrl"
               active
+              class="pr-2"
+              end-icon="github"
               rel="noopener noreferrer"
               size="sm"
               target="_blank"
@@ -81,7 +83,6 @@ defineProps<{
               variant="outline"
             >
               Source
-              <Icon name="github" />
             </Link>
           </div>
         </div>
