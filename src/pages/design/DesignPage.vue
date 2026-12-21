@@ -3,6 +3,7 @@ import { useRoute } from 'vue-router'
 
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
+import Link from '@/components/ui/Link/Link.vue'
 import { specimenRoutes } from '@/router/index.ts'
 
 import PageNav, {
@@ -10,10 +11,16 @@ import PageNav, {
   type PageNavItem,
 } from './components/PageNav.vue'
 
+const route = useRoute()
+
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'
 
-const route = useRoute()
+const builtWith = [
+  { label: 'REKA UI', url: 'https://reka-ui.com' },
+  { label: 'TAILWIND CSS v4', url: 'https://tailwindcss.com' },
+  { label: 'TAILWIND VARIANTS', url: 'https://www.tailwind-variants.org' },
+]
 
 const componentItems: PageNavItem[] = specimenRoutes.map(
   ({ meta, name }) =>
@@ -50,7 +57,7 @@ const sideNavItems: PageNavGroup[] = [
       <SectionHeader as="h2" class="col-span-full" text="ds::DOCS" />
       <div class="grid w-full grid-cols-12 justify-between pb-2">
         <div
-          class="col-span-full mb-2 flex flex-col sm:col-span-6 md:row-span-2"
+          class="col-span-full mb-2 flex flex-col sm:col-span-6 sm:row-span-2"
         >
           <h3
             class="text-center font-display text-5xl text-primary-strong
@@ -64,6 +71,26 @@ const sideNavItems: PageNavGroup[] = [
           >
             <p>Tokens, components and patterns behind seanfree.dev.</p>
             <p>Inspired by Neo-Brutalism and Acid Graphics.</p>
+          </div>
+          <div
+            class="mt-3 flex flex-wrap items-center justify-center gap-2
+              sm:justify-start"
+          >
+            <h4 class="basis-full font-mono text-xs text-contrast">
+              BUILT WITH:
+            </h4>
+            <Link
+              v-for="{ label, url } in builtWith"
+              :key="label"
+              rel="noopener noreferrer"
+              size="sm"
+              target="_blank"
+              :to="url"
+              variant="outline"
+            >
+              {{ label }}
+              <Icon name="arrowUpRight" />
+            </Link>
           </div>
         </div>
 
@@ -94,7 +121,7 @@ const sideNavItems: PageNavGroup[] = [
 
         <div
           class="col-span-full my-2 flex flex-wrap items-center justify-center
-            gap-2 sm:justify-end md:col-span-6 md:mt-0 md:gap-4 md:self-end"
+            gap-2 sm:col-span-6 sm:justify-end sm:self-end md:mt-0 md:gap-4"
         >
           <h4
             class="basis-full text-center font-mono text-xs text-contrast
