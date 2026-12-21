@@ -74,9 +74,12 @@ const sideNavItems: PageNavGroup[] = [
           </div>
           <div
             class="mt-3 flex flex-wrap items-center justify-center gap-2
-              sm:justify-start"
+              sm:justify-start lg:gap-4"
           >
-            <h4 class="basis-full font-mono text-xs text-contrast">
+            <h4
+              class="basis-full text-center font-mono text-xs text-contrast
+                sm:text-left"
+            >
               BUILT WITH:
             </h4>
             <Link
@@ -121,7 +124,7 @@ const sideNavItems: PageNavGroup[] = [
 
         <div
           class="col-span-full my-2 flex flex-wrap items-center justify-center
-            gap-2 sm:col-span-6 sm:justify-end sm:self-end md:mt-0 md:gap-4"
+            gap-2 sm:col-span-6 sm:justify-end sm:self-end md:mt-0 lg:gap-4"
         >
           <h4
             class="basis-full text-center font-mono text-xs text-contrast
