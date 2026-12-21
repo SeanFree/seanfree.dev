@@ -85,6 +85,7 @@ const sideNavItems: PageNavGroup[] = [
             <Link
               v-for="{ label, url } in builtWith"
               :key="label"
+              end-icon="arrowUpRight"
               rel="noopener noreferrer"
               size="sm"
               target="_blank"
@@ -92,7 +93,6 @@ const sideNavItems: PageNavGroup[] = [
               variant="outline"
             >
               {{ label }}
-              <Icon name="arrowUpRight" />
             </Link>
           </div>
         </div>
