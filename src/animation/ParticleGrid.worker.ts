@@ -1,58 +1,44 @@
 /// <reference lib="webworker" />
 
 import { Attributes } from './Attributes'
+import {
+  Canvas2DWorker,
+  type CanvasCreateMessage,
+  type CanvasMessage,
+  type WorkerMessage,
+} from './Canvas2DWorker'
 import { angle, dist, lerp } from './utils'
 
-type ParticleGridColorMessage = {
-  color: [number, number, number]
-  type: 'color'
-}
-type ParticleGridStartMessage = {
-  canvas: OffscreenCanvas
-  color: ParticleGridColorMessage['color']
-  size: [number, number]
-  type: 'start'
-}
-type ParticleGridResizeMessage = {
-  height: number
-  type: 'resize'
-  width: number
-}
-type ParticleGridStopMessage = {
-  type: 'stop'
-}
+type RGB = [number, number, number]
 
-type MouseEnterMessage = {
-  type: 'mouseenter'
-  x: number
-  y: number
-}
-type MouseMoveMessage = {
-  type: 'mousemove'
-  x: number
-  y: number
-}
-type MouseLeaveMessage = {
-  type: 'mouseleave'
-}
+type ParticleGridCreateMessage = Required<
+  WorkerMessage<'create', CanvasCreateMessage['payload'] & { color: RGB }>
+>
+type ParticleGridColorMessage = Required<WorkerMessage<'color', { color: RGB }>>
+type MouseEnterMessage = Required<
+  WorkerMessage<'mouseenter', { x: number; y: number }>
+>
+type MouseMoveMessage = Required<
+  WorkerMessage<'mousemove', { x: number; y: number }>
+>
+type MouseLeaveMessage = WorkerMessage<'mouseleave'>
 
-type ParticleGridMessage =
+export type ParticleGridMessage =
+  | Exclude<CanvasMessage, CanvasCreateMessage>
+  | ParticleGridCreateMessage
   | ParticleGridColorMessage
-  | ParticleGridStartMessage
-  | ParticleGridResizeMessage
-  | ParticleGridStopMessage
   | MouseEnterMessage
   | MouseMoveMessage
   | MouseLeaveMessage
 
-export class ParticleGrid {
+const particleKeys = ['x', 'y', 'vx', 'vy', 'bx', 'by']
+
+class ParticleGrid extends Canvas2DWorker {
   mouseEntered = false
 
-  private ctx: OffscreenCanvasRenderingContext2D
-  private buffer: OffscreenCanvasRenderingContext2D
-  private imageBuffer: ImageData
-  private particles: Attributes
-  private frameId: number = -1
+  private buffer = new OffscreenCanvas(1, 1).getContext('2d')!
+  private imageBuffer = new ImageData(1, 1)
+  private particles = new Attributes(0, particleKeys)
   private mouse: [number, number] = [0, 0]
   private repelTarget: [number, number] = [0, 0]
   private mouseLerpAmt = 0.25
@@ -61,27 +47,35 @@ export class ParticleGrid {
   private velocityLerpAmt = 0.1
   private color: [number, number, number, number] = [0, 0, 0, 255]
 
-  constructor(canvas: OffscreenCanvas) {
-    this.ctx = canvas.getContext('2d')!
-    this.buffer = new OffscreenCanvas(
-      this.ctx.canvas.width,
-      this.ctx.canvas.height,
-    ).getContext('2d')!
-    this.imageBuffer = this.buffer.createImageData(...this.canvasSize)
-    this.mouse = [canvas.height * 0.5, canvas.width * 0.5]
-    this.repelTarget = [canvas.height * 0.5, canvas.width * 0.5]
-    this.particles = this.mapParticles()
+  constructor() {
+    super({ clearColor: 'black' })
+
+    addEventListener(
+      'message',
+      ({ data }: MessageEvent<ParticleGridMessage>) => {
+        switch (data.type) {
+          case 'create':
+          case 'color':
+            this.setColor(data.payload.color)
+            break
+          case 'mouseenter':
+            this.mouseEntered = true
+            this.mouse = [data.payload.x, data.payload.y]
+            break
+          case 'mousemove':
+            this.mouse = [data.payload.x, data.payload.y]
+            break
+          case 'mouseleave':
+            this.mouseEntered = false
+            break
+          default:
+            break
+        }
+      },
+    )
   }
 
-  get canvasSize(): [number, number] {
-    return [this.ctx.canvas.width, this.ctx.canvas.height]
-  }
-
-  get isRunning() {
-    return this.frameId !== -1
-  }
-
-  setColor([r, g, b]: [number, number, number]) {
+  private setColor([r, g, b]: RGB) {
     this.color = [r, g, b, 255]
   }
 
@@ -96,14 +90,7 @@ export class ParticleGrid {
       grid.push(x, y, 0, 0, x, y)
     }
 
-    const particles = new Attributes(grid.length / 6, [
-      'x',
-      'y',
-      'vx',
-      'vy',
-      'bx',
-      'by',
-    ])
+    const particles = new Attributes(grid.length / 6, particleKeys)
     particles.set(grid, 0)
 
     return particles
@@ -170,108 +157,41 @@ export class ParticleGrid {
   }
 
   private composite() {
-    this.ctx.save()
+    const ctx = this.context
 
-    this.ctx.filter = 'blur(4px) saturate(200%)'
-    this.ctx.drawImage(this.buffer.canvas, 0, 0)
+    ctx.save()
 
-    this.ctx.filter = 'blur(0)'
-    this.ctx.globalCompositeOperation = 'lighter'
-    this.ctx.drawImage(this.buffer.canvas, 0, 0)
+    ctx.filter = 'blur(4px) saturate(200%)'
+    ctx.drawImage(this.buffer.canvas, 0, 0)
 
-    this.ctx.restore()
+    ctx.filter = 'blur(0)'
+    ctx.globalCompositeOperation = 'lighter'
+    ctx.drawImage(this.buffer.canvas, 0, 0)
+
+    ctx.restore()
   }
 
-  private animate = () => {
-    this.frameId = requestAnimationFrame(this.animate)
-
-    try {
-      const [width, height] = this.canvasSize
-
-      this.update()
-
-      this.buffer.clearRect(0, 0, width, height)
-      this.ctx.clearRect(0, 0, width, height)
-
-      this.ctx.fillStyle = 'black'
-      this.ctx.fillRect(0, 0, width, height)
-
-      this.drawParticles()
-      this.composite()
-    } catch (e) {
-      console.error(e)
-
-      this.stop()
-    }
-  }
-
-  mouseenter(x: number, y: number) {
-    this.mouseEntered = true
-    this.mouse = [x, y]
-  }
-
-  mousemove(x: number, y: number) {
-    this.mouse = [x, y]
-  }
-
-  resize(width: number, height: number) {
-    this.buffer.canvas.height = height
+  protected onResize(width: number, height: number) {
     this.buffer.canvas.width = width
-
-    this.ctx.canvas.height = height
-    this.ctx.canvas.width = width
+    this.buffer.canvas.height = height
 
     this.imageBuffer = this.buffer.createImageData(width, height)
     this.particles = this.mapParticles()
+    this.repelTarget = [width * 0.5, height * 0.5]
   }
 
-  start() {
-    if (!this.isRunning) {
-      this.animate()
-    }
-  }
+  protected draw() {
+    const [width, height] = this.canvasSize
 
-  stop() {
-    cancelAnimationFrame(this.frameId)
+    this.update()
 
-    this.frameId = -1
-  }
+    this.buffer.clearRect(0, 0, width, height)
+    this.clear(0, 0, width, height)
 
-  destroy() {
-    this.stop()
+    this.drawParticles()
+    this.composite()
   }
 }
 
-let particleGrid: ParticleGrid
-
-const start = ({ canvas, color, size }: ParticleGridStartMessage) => {
-  particleGrid = new ParticleGrid(canvas)
-  particleGrid.resize(...size)
-  particleGrid.setColor(color)
-
-  particleGrid.start()
-}
-
-addEventListener('message', (e: MessageEvent<ParticleGridMessage>) => {
-  if (e.data.type === 'start') {
-    start(e.data)
-  }
-  if (e.data.type === 'color') {
-    particleGrid.setColor(e.data.color)
-  }
-  if (e.data.type === 'resize') {
-    particleGrid.resize(e.data.width, e.data.height)
-  }
-  if (e.data.type === 'stop') {
-    particleGrid.stop()
-  }
-  if (e.data.type === 'mouseenter') {
-    particleGrid.mouseenter(e.data.x, e.data.y)
-  }
-  if (e.data.type === 'mousemove') {
-    particleGrid.mousemove(e.data.x, e.data.y)
-  }
-  if (e.data.type === 'mouseleave') {
-    particleGrid.mouseEntered = false
-  }
-})
+// oxlint-disable-next-line no-new
+new ParticleGrid()

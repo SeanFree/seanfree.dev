@@ -3,11 +3,18 @@ import { useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
+import type { ParticleGridMessage } from '@/animation/ParticleGrid.worker'
+
 import ParticleGridWorker from '@/animation/ParticleGrid.worker?worker'
 import DemoFigure from '@/components/app/DemoFigure.vue'
 
 const canvas = useTemplateRef('canvas')
 const worker = useWebWorker(new ParticleGridWorker())
+
+const post = (
+  message: ParticleGridMessage,
+  options?: StructuredSerializeOptions,
+) => worker.post(message, options)
 
 const getColor = () => {
   const style = getComputedStyle(document.body)
@@ -15,12 +22,12 @@ const getColor = () => {
   return new Color(style.getPropertyValue('--color-primary'))
     .to('srgb')
     .toGamut()
-    .coords.map((c) => Math.round(c! * 255))
+    .coords.map((c) => Math.round(c! * 255)) as [number, number, number]
 }
 
 const onThemeChange = () => {
-  worker.post({
-    color: getColor(),
+  post({
+    payload: { color: getColor() },
     type: 'color',
   })
 }
@@ -28,67 +35,58 @@ const onThemeChange = () => {
 const toCanvasCoords = ({ clientX, clientY }: MouseEvent | Touch) => {
   const { left, top } = canvas.value!.getBoundingClientRect()
 
-  return [clientX - left, clientY - top]
+  return { x: clientX - left, y: clientY - top }
 }
 
 const onMouseEnter = (e: MouseEvent) => {
-  const [x, y] = toCanvasCoords(e)
-
-  worker.post({
+  post({
+    payload: toCanvasCoords(e),
     type: 'mouseenter',
-    x,
-    y,
   })
 }
 
 const onTouchStart = ({ touches }: TouchEvent) => {
-  const [x, y] = toCanvasCoords(touches[0]!)
-
-  worker.post({
+  post({
+    payload: toCanvasCoords(touches[0]!),
     type: 'mouseenter',
-    x,
-    y,
   })
 }
 
 const onMouseMove = (e: MouseEvent) => {
-  const [x, y] = toCanvasCoords(e)
-
-  worker.post({
+  post({
+    payload: toCanvasCoords(e),
     type: 'mousemove',
-    x,
-    y,
   })
 }
 
 const onTouchMove = ({ touches }: TouchEvent) => {
-  const [x, y] = toCanvasCoords(touches[0]!)
-
-  worker.post({
+  post({
+    payload: toCanvasCoords(touches[0]!),
     type: 'mouseenter',
-    x,
-    y,
   })
 }
 
 const onMouseLeave = () => {
-  worker.post({ type: 'mouseleave' })
+  post({ type: 'mouseleave' })
 }
 
 onMounted(() => {
   const offscreenCanvas = canvas.value!.transferControlToOffscreen()
 
-  worker.post(
+  post(
     {
-      canvas: offscreenCanvas,
-      color: getColor(),
-      size: [canvas.value!.clientWidth, canvas.value!.clientHeight],
-      type: 'start',
+      payload: {
+        canvas: offscreenCanvas,
+        color: getColor(),
+        size: [canvas.value!.clientWidth, canvas.value!.clientHeight],
+      },
+      type: 'create',
     },
     {
       transfer: [offscreenCanvas],
     },
   )
+  post({ type: 'start' })
 
   document.body.addEventListener('theme-change', onThemeChange)
   canvas.value!.addEventListener('mouseenter', onMouseEnter)
@@ -100,7 +98,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
-  worker.post({ type: 'stop' })
+  post({ type: 'pause' })
 
   document.body.removeEventListener('theme-change', onThemeChange)
   canvas.value!.removeEventListener('mouseenter', onMouseEnter)

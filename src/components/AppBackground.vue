@@ -3,103 +3,116 @@ import { useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
 import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 
+import type { ParticlesMessage } from '@/animation/Particles.worker'
+
 import ParticlesWorker from '@/animation/Particles.worker?worker'
 
 const particleCount = 750
+const startDelay = 500
 
 const canvas = useTemplateRef('canvas')
 const resizeObserver = ref<ResizeObserver>()
 const worker = useWebWorker(new ParticlesWorker())
+
+const post = (
+  message: ParticlesMessage,
+  options?: StructuredSerializeOptions,
+) => worker.post(message, options)
 
 const getColors = () => {
   const style = getComputedStyle(document.body)
   const primary = style.getPropertyValue('--color-primary')
   const secondary = style.getPropertyValue('--color-secondary')
 
+  const toHsl = (value: string) =>
+    [...new Color(value).hsl.values()].map((c) => c ?? 0) as [
+      number,
+      number,
+      number,
+    ]
+
   return {
-    primary: [...new Color(primary).hsl.values()],
-    secondary: [...new Color(secondary).hsl.values()],
+    primary: toHsl(primary),
+    secondary: toHsl(secondary),
   }
 }
 
 const onThemeChange = () => {
-  worker.post({
+  post({
+    payload: getColors(),
     type: 'color',
-    ...getColors(),
   })
 }
 
 const onResize = () => {
-  worker.post({
-    height: innerHeight,
+  post({
+    payload: { height: innerHeight, width: innerWidth },
     type: 'resize',
-    width: innerWidth,
   })
 }
 
 const onRouteChange = () => {
-  worker.post({
-    direction: 'up',
+  post({
+    payload: { direction: 'up' },
     type: 'shift',
   })
 }
 
 const onMouseEnter = ({ clientX, clientY }: MouseEvent) => {
-  worker.post({
+  post({
+    payload: { x: clientX, y: clientY },
     type: 'mouseenter',
-    x: clientX,
-    y: clientY,
   })
 }
 
 const onTouchStart = ({ touches }: TouchEvent) => {
   const { clientX, clientY } = touches[0]!
 
-  worker.post({
+  post({
+    payload: { x: clientX, y: clientY },
     type: 'mouseenter',
-    x: clientX,
-    y: clientY,
   })
 }
 
 const onMouseMove = ({ clientX, clientY }: MouseEvent) => {
-  worker.post({
+  post({
+    payload: { x: clientX, y: clientY },
     type: 'mousemove',
-    x: clientX,
-    y: clientY,
   })
 }
 
 const onTouchMove = ({ touches }: TouchEvent) => {
   const { clientX, clientY } = touches[0]!
 
-  worker.post({
+  post({
+    payload: { x: clientX, y: clientY },
     type: 'mouseenter',
-    x: clientX,
-    y: clientY,
   })
 }
 
 const onMouseLeave = () => {
-  worker.post({ type: 'mouseleave' })
+  post({ type: 'mouseleave' })
 }
 
 onMounted(() => {
   const offscreenCanvas = canvas.value!.transferControlToOffscreen()!
 
-  worker.post(
+  post(
     {
-      canvas: offscreenCanvas,
-      colors: getColors(),
-      count: particleCount,
-      delay: 500,
-      size: [innerWidth, innerHeight],
-      type: 'start',
+      payload: {
+        canvas: offscreenCanvas,
+        colors: getColors(),
+        count: particleCount,
+        size: [innerWidth, innerHeight],
+      },
+      type: 'create',
     },
     {
       transfer: [offscreenCanvas],
     },
   )
+
+  setTimeout(() => post({ type: 'start' }), startDelay)
 
   resizeObserver.value = new ResizeObserver(onResize)
   resizeObserver.value.observe(canvas.value!)
@@ -115,7 +128,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  worker.post({ type: 'stop' })
+  post({ type: 'pause' })
 
   document.body.removeEventListener('theme-change', onThemeChange)
   document.body.removeEventListener('route-change', onRouteChange)
