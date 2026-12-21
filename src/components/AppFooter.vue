@@ -5,6 +5,7 @@ import pkg from '../../package.json'
 import ConsoleLabel from './app/ConsoleLabel.vue'
 import ThemeSelector from './ThemeSelector.vue'
 import Icon from './ui/Icon/Icon.vue'
+import Link from './ui/Link/Link.vue'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
 
@@ -60,15 +61,17 @@ const socialLinks: SocialLink[] = [
           md:justify-center md:gap-6"
       >
         <li v-for="{ name, to, icon } in socialLinks" :key="name" class="flex">
-          <a
+          <!-- eslint-disable-next-line vuejs-accessibility/aria-unsupported-elements -->
+          <Link
             :aria-label="name"
-            class="p-1 focus-ring"
+            class="p-2! focus-ring"
             :href="to"
             rel="noopener noreferrer"
             target="_blank"
+            variant="ghost"
           >
             <Icon class="text-primary-strong" :name="icon" size="lg" />
-          </a>
+          </Link>
         </li>
       </ul>
 
