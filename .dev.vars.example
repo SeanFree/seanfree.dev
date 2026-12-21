@@ -1,0 +1,7 @@
+# copy to .dev.vars for local development (gitignored)
+
+# the inbox contact form messages are sent to
+CONTACT_TO="you@example.com"
+
+# Cloudflare's test secret that always passes; use 2x...AA to test failures
+TURNSTILE_SECRET_KEY="1x0000000000000000000000000000000AA"

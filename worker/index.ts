@@ -1,6 +1,12 @@
+import { handleContact } from './contact'
+
 export default {
   async fetch(request, env) {
-    const key = decodeURIComponent(new URL(request.url).pathname.slice(1))
+    const { pathname } = new URL(request.url)
+
+    if (pathname === '/api/contact') return handleContact(request, env)
+
+    const key = decodeURIComponent(pathname.slice(1))
 
     // only serve the public prefixes, never arbitrary bucket keys
     if (!/^(documents|images)\//.test(key)) {
