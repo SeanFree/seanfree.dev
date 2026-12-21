@@ -13,6 +13,7 @@ import {
 import { computed } from 'vue'
 
 import Button from '../Button/Button.vue'
+import { useField } from '../Field/useField'
 import Icon from '../Icon/Icon.vue'
 import { selectStyles, type SelectVariantProps } from './select.styles'
 
@@ -27,7 +28,7 @@ const {
   color = selectStyles.defaultVariants.color,
   options,
   placeholder = '',
-  size = selectStyles.defaultVariants.size,
+  size,
   variant = selectStyles.defaultVariants.variant,
 } = defineProps<{
   clearable?: boolean
@@ -42,7 +43,20 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const styles = computed(() => selectStyles({ clearable, color, size, variant }))
+const field = useField()
+
+const currentSize = computed(
+  () => size ?? field.size.value ?? selectStyles.defaultVariants.size,
+)
+
+const styles = computed(() =>
+  selectStyles({
+    clearable,
+    color: field.invalid.value ? 'danger' : color,
+    size: currentSize.value,
+    variant,
+  }),
+)
 
 const items = computed(() =>
   options.map((option) =>
@@ -56,9 +70,12 @@ const items = computed(() =>
 <template>
   <SelectRoot v-model="model">
     <div :class="styles.root()">
-      <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
+      <SelectTrigger
+        v-bind="{ ...field.attrs.value, ...$attrs }"
+        :class="[styles.base(), styles.trigger()]"
+      >
         <SelectValue :class="styles.value()" :placeholder />
-        <Icon :class="styles.icon()" name="caretDown" :size />
+        <Icon :class="styles.icon()" name="caretDown" :size="currentSize" />
       </SelectTrigger>
 
       <Button
@@ -66,7 +83,7 @@ const items = computed(() =>
         aria-label="Clear selection"
         :class="styles.clear()"
         color="neutral"
-        :size
+        :size="currentSize"
         start-icon="close"
         variant="ghost"
         @click="model = undefined"

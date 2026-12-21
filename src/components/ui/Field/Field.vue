@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { cloneVNode, computed, isVNode, useId, type VNode } from 'vue'
+import { computed, useId } from 'vue'
 
 import { fieldStyles, type FieldVariantProps } from './field.styles'
+import { provideField } from './useField'
 
 const {
   description,
@@ -24,7 +25,7 @@ const {
 }>()
 
 const slots = defineSlots<{
-  default(props: { error: boolean | string | undefined }): VNode[]
+  default(props: { error: boolean | string | undefined }): unknown
   description?(): unknown
   error?(props: { error: boolean | string | undefined }): unknown
   help?(): unknown
@@ -45,7 +46,8 @@ const ids = computed(() => ({
 }))
 
 const visible = computed(() => {
-  const hasError = Boolean(error) && (typeof error === 'string' || !!slots.error)
+  const hasError =
+    Boolean(error) && (typeof error === 'string' || !!slots.error)
 
   return {
     description: Boolean(description) || !!slots.description,
@@ -68,29 +70,19 @@ const describedBy = computed(
       .join(' ') || undefined,
 )
 
-const controlAttrs = computed(() => ({
-  'aria-describedby': describedBy.value,
-  'aria-invalid': error ? true : undefined,
-  id: fieldId.value,
-  ...(error && { color: 'danger' }),
-  ...(size && { size }),
-}))
-
-// adds the field's id, aria and error state to the slotted input
-const Control = () =>
-  (slots.default({ error }) ?? []).map((vnode) =>
-    isVNode(vnode) && typeof vnode.type !== 'symbol'
-      ? cloneVNode(vnode, controlAttrs.value)
-      : vnode,
-  )
+provideField(
+  computed(() => ({
+    describedBy: describedBy.value,
+    id: fieldId.value,
+    invalid: Boolean(error),
+    size,
+  })),
+)
 </script>
 
 <template>
   <div :class="styles.root()">
-    <div
-      v-if="visible.label || visible.hint"
-      :class="styles.labelWrapper()"
-    >
+    <div v-if="visible.label || visible.hint" :class="styles.labelWrapper()">
       <label v-if="visible.label" :class="styles.label()" :for="fieldId">
         <slot name="label">{{ label }}</slot>
         <span v-if="required" aria-hidden="true" :class="styles.required()">
@@ -110,7 +102,7 @@ const Control = () =>
       <slot name="description">{{ description }}</slot>
     </p>
 
-    <Control />
+    <slot :error />
 
     <p v-if="visible.error" :id="ids.error" :class="styles.error()">
       <slot :error name="error">{{ error }}</slot>
