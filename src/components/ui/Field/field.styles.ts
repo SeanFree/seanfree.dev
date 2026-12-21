@@ -8,7 +8,8 @@ export const fieldStyles = tv({
   },
   slots: {
     description: 'text-neutral-strong',
-    error: 'font-mono text-danger-strong',
+    // an invalid field with no message renders an empty error
+    error: 'font-mono text-danger-strong empty:hidden',
     help: 'text-neutral-strong',
     hint: 'font-mono text-neutral-strong',
     label: 'font-mono font-bold text-neutral-strongest',

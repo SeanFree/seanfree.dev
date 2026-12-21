@@ -21,7 +21,6 @@ import Field from './Field.vue'
         required: true,
       }"
       name="field"
-      :overrides="{ id: { hidden: true } }"
     >
       <!-- rendered inside Field at runtime, which the linter can't see -->
       <!-- eslint-disable-next-line vuejs-accessibility/form-control-has-label -->

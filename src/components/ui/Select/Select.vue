@@ -13,7 +13,7 @@ import {
 import { computed } from 'vue'
 
 import Button from '../Button/Button.vue'
-import { useField } from '../Field/useField'
+import { useFieldSize } from '../Field/useFieldSize'
 import Icon from '../Icon/Icon.vue'
 import { selectStyles, type SelectVariantProps } from './select.styles'
 
@@ -43,16 +43,16 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const field = useField()
+const fieldSize = useFieldSize()
 
 const currentSize = computed(
-  () => size ?? field.size.value ?? selectStyles.defaultVariants.size,
+  () => size ?? fieldSize.value ?? selectStyles.defaultVariants.size,
 )
 
 const styles = computed(() =>
   selectStyles({
     clearable,
-    color: field.invalid.value ? 'danger' : color,
+    color,
     size: currentSize.value,
     variant,
   }),
@@ -70,10 +70,7 @@ const items = computed(() =>
 <template>
   <SelectRoot v-model="model">
     <div :class="styles.root()">
-      <SelectTrigger
-        v-bind="{ ...field.attrs.value, ...$attrs }"
-        :class="[styles.base(), styles.trigger()]"
-      >
+      <SelectTrigger v-bind="$attrs" :class="[styles.base(), styles.trigger()]">
         <SelectValue :class="styles.value()" :placeholder />
         <Icon :class="styles.icon()" name="caretDown" :size="currentSize" />
       </SelectTrigger>

@@ -6,6 +6,8 @@ export const textareaStyles = tv({
   base: [
     'block min-w-32 resize-y font-mono text-neutral-strongest',
     'caret-(--textarea-accent) placeholder:text-neutral-strong',
+    // Reka's FieldControl sets data-invalid inside an invalid Field
+    'data-invalid:[--textarea-accent:var(--color-danger-strong)]',
     'state-layer-neutral-soft focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],

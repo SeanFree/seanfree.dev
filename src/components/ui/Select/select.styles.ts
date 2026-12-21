@@ -35,6 +35,8 @@ export const selectStyles = tv({
     trigger: [
       'group inline-flex min-w-32 items-center justify-between',
       'state-layer-neutral-soft',
+      // Reka's SelectTrigger sets data-invalid inside an invalid Field
+      'data-invalid:[--select-accent:var(--color-danger-strong)]',
       'cursor-pointer font-mono data-placeholder:text-neutral-strong',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',

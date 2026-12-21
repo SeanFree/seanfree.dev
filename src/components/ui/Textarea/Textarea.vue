@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { FieldControl, injectFieldRootContext } from 'reka-ui'
 import { computed } from 'vue'
 
-import { useField } from '../Field/useField'
+import { useFieldSize } from '../Field/useFieldSize'
 import { textareaStyles, type TextareaVariantProps } from './textarea.styles'
 
 const {
@@ -14,20 +15,30 @@ const {
   variant?: TextareaVariantProps['variant']
 }>()
 
+defineOptions({ inheritAttrs: false })
+
 const model = defineModel<string>()
 
-const field = useField()
+// inside a Field, FieldControl wires up the id, aria and validation
+const fieldContext = injectFieldRootContext(null)
+const fieldSize = useFieldSize()
 
 const styles = computed(() =>
   textareaStyles({
-    color: field.invalid.value ? 'danger' : color,
-    size: size ?? field.size.value ?? textareaStyles.defaultVariants.size,
+    color,
+    size: size ?? fieldSize.value ?? textareaStyles.defaultVariants.size,
     variant,
   }),
 )
 </script>
 
 <template>
-  <!-- fallthrough attrs apply after these, so the consumer's win -->
-  <textarea v-bind="field.attrs.value" v-model="model" :class="styles" />
+  <FieldControl
+    v-if="fieldContext"
+    v-bind="$attrs"
+    v-model="model"
+    as="textarea"
+    :class="styles"
+  />
+  <textarea v-else v-bind="$attrs" v-model="model" :class="styles" />
 </template>

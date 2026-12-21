@@ -15,6 +15,7 @@ export const inputStyles = tv({
     base: [
       'min-w-32 font-mono text-neutral-strongest',
       'caret-(--input-accent) placeholder:text-neutral-strong',
+      'data-invalid:[--input-accent:var(--color-danger-strong)]',
       'state-layer-neutral-soft focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],

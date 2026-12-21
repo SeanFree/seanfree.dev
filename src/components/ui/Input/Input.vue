@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { FieldControl, injectFieldRootContext } from 'reka-ui'
 import { computed } from 'vue'
 
 import Button from '../Button/Button.vue'
-import { useField } from '../Field/useField'
+import { useFieldSize } from '../Field/useFieldSize'
 import { inputStyles, type InputVariantProps } from './input.styles'
 
 const {
@@ -21,29 +22,28 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<string>()
 
-const field = useField()
+// inside a Field, FieldControl wires up the id, aria and validation
+const fieldContext = injectFieldRootContext(null)
+const fieldSize = useFieldSize()
 
 const currentSize = computed(
-  () => size ?? field.size.value ?? inputStyles.defaultVariants.size,
+  () => size ?? fieldSize.value ?? inputStyles.defaultVariants.size,
 )
 
 const styles = computed(() =>
-  inputStyles({
-    clearable,
-    color: field.invalid.value ? 'danger' : color,
-    size: currentSize.value,
-    variant,
-  }),
+  inputStyles({ clearable, color, size: currentSize.value, variant }),
 )
 </script>
 
 <template>
   <div :class="styles.root()">
-    <input
-      v-bind="{ ...field.attrs.value, ...$attrs }"
+    <FieldControl
+      v-if="fieldContext"
+      v-bind="$attrs"
       v-model="model"
       :class="styles.base()"
     />
+    <input v-else v-bind="$attrs" v-model="model" :class="styles.base()" />
 
     <Button
       v-if="clearable && model"
