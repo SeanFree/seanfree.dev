@@ -86,24 +86,25 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
         <Link
           v-if="project.url"
+          end-icon="arrowUpRight"
           rel="noopener noreferrer"
           target="_blank"
           :to="project.url"
           variant="solid"
         >
           Visit Live
-          <Icon name="arrowUpRight" />
         </Link>
         <Link
           v-if="project.sourceUrl"
           active
+          class="pr-2"
+          end-icon="github"
           rel="noopener noreferrer"
           target="_blank"
           :to="project.sourceUrl"
           variant="outline"
         >
           Source
-          <Icon name="github" />
         </Link>
       </div>
     </div>
