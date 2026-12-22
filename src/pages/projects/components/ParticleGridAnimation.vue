@@ -112,6 +112,6 @@ onBeforeUnmount(() => {
 
 <template>
   <DemoFigure :graph-paper="false" tag="canvas" title="DISPLACE">
-    <canvas v-once ref="canvas" class="size-56" />
+    <canvas v-once ref="canvas" class="size-60" />
   </DemoFigure>
 </template>

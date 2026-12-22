@@ -55,7 +55,7 @@ const cubes: Cube[] = Array.from({ length: cubeCount }, (_, i) => {
 
 <template>
   <DemoFigure tag="css" title="CUBOID">
-    <div class="relative size-56">
+    <div class="relative size-60">
       <div
         v-for="(cube, i) in cubes"
         :key="i"

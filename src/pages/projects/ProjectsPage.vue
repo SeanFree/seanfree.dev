@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, type AsyncComponentLoader } from 'vue'
 
 import { rand } from '@/animation/utils.ts'
 import SectionHeader from '@/components/app/SectionHeader.vue'
@@ -9,9 +9,10 @@ import FeaturedProject from './components/FeaturedProject.vue'
 import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'
 
-const demos = [
+const demos: AsyncComponentLoader[] = [
   () => import('./components/CubeAnimation.vue'),
   () => import('./components/ParticleGridAnimation.vue'),
+  () => import('./components/PipelineAnimation.vue'),
 ]
 
 const selectedDemo = defineAsyncComponent(
