@@ -55,7 +55,7 @@ const particleKeys = [
 ] as const
 
 export class Pipeline extends Canvas2DWorker {
-  private particleCount = 50
+  private particleCount = 100
   private particles = new Attributes(this.particleCount, particleKeys)
   private branchCount = 6
   private baseHue = 0
@@ -100,13 +100,13 @@ export class Pipeline extends Canvas2DWorker {
     const [width, height] = this.canvasSize
 
     this.particles.map((_, i) => [
-      0.5 * width + randSigned(20), // x
-      0.5 * height + randSigned(20), // y
+      0.5 * width + randSigned(width * 0.25), // x
+      0.5 * height + randSigned(height * 0.25), // y
       rand(0.5) + 0.1, // velocity
       toRadians(Math.floor(rand(this.branchCount)) * (360 / this.branchCount)), // angle
       rand(2) + 2, // radius
       0, // time
-      rand(500) + 200, // duration
+      rand(800) + 200, // duration
       Math.round(rand(50)) + 100, // turn rate
       randSigned(10) + this.baseHue, // hue
       (i / this.particleCount) * 50 + 20, // saturation
