@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { useMutationObserver } from '@vueuse/core'
 import { ref } from 'vue'
 
 import { readThemeColor } from '@/animation/utils.ts'
+import { useTheme } from '@/composables/useTheme.ts'
 import vert from '@/shaders/main.vert'
 import voronoi from '@/shaders/voronoi.frag'
 
 import ShaderPanel from './ShaderPanel.vue'
+
+const { onThemeChange } = useTheme()
 
 const colorLines = ref<[number, number, number]>()
 
@@ -16,9 +18,7 @@ const updateColor = () => {
 
 updateColor()
 
-useMutationObserver(document.documentElement, updateColor, {
-  attributeFilter: ['data-theme'],
-})
+onThemeChange(() => updateColor())
 </script>
 
 <template>

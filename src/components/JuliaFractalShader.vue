@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { useMutationObserver } from '@vueuse/core'
 import { ref } from 'vue'
 
 import { readThemeColor } from '@/animation/utils.ts'
+import { useTheme } from '@/composables/useTheme.ts'
 import julia from '@/shaders/julia.frag'
 import vert from '@/shaders/main.vert'
 
 import ShaderPanel from './ShaderPanel.vue'
+
+const { onThemeChange } = useTheme()
 
 const colorPrimary = ref<[number, number, number]>()
 const colorSecondary = ref<[number, number, number]>()
@@ -18,9 +20,7 @@ const updateColors = () => {
 
 updateColors()
 
-useMutationObserver(document.documentElement, updateColors, {
-  attributeFilter: ['data-theme'],
-})
+onThemeChange(() => updateColors())
 </script>
 
 <template>

@@ -6,6 +6,7 @@ import { onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 import type { ParticlesMessage } from '@/animation/Particles.worker'
 
 import ParticlesWorker from '@/animation/Particles.worker?worker'
+import { useTheme } from '@/composables/useTheme'
 
 const particleCount = 750
 const startDelay = 500
@@ -13,6 +14,7 @@ const startDelay = 500
 const canvas = useTemplateRef('canvas')
 const resizeObserver = ref<ResizeObserver>()
 const worker = useWebWorker(new ParticlesWorker())
+const { onThemeChange } = useTheme()
 
 const post = (
   message: ParticlesMessage,
@@ -37,12 +39,12 @@ const getColors = () => {
   }
 }
 
-const onThemeChange = () => {
+onThemeChange(() => {
   post({
     payload: getColors(),
     type: 'color',
   })
-}
+})
 
 const onResize = () => {
   post({
@@ -117,7 +119,6 @@ onMounted(() => {
   resizeObserver.value = new ResizeObserver(onResize)
   resizeObserver.value.observe(canvas.value!)
 
-  document.body.addEventListener('theme-change', onThemeChange)
   document.body.addEventListener('route-change', onRouteChange)
   document.body.addEventListener('mouseenter', onMouseEnter)
   document.body.addEventListener('touchstart', onTouchStart)
@@ -130,7 +131,6 @@ onMounted(() => {
 onUnmounted(() => {
   post({ type: 'pause' })
 
-  document.body.removeEventListener('theme-change', onThemeChange)
   document.body.removeEventListener('route-change', onRouteChange)
   document.body.removeEventListener('mouseenter', onMouseEnter)
   document.body.removeEventListener('touchstart', onTouchStart)

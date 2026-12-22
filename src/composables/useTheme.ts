@@ -1,4 +1,5 @@
 import {
+  createEventHook,
   createSharedComposable,
   useLocalStorage,
   usePreferredDark,
@@ -46,6 +47,7 @@ export const useTheme = createSharedComposable(() => {
   const storedName = useLocalStorage<ThemeName>(THEME_KEY, defaultTheme)
   const storedMode = useLocalStorage<ThemeMode>(MODE_KEY, defaultMode)
   const prefersDark = usePreferredDark()
+  const themeChange = createEventHook<ThemeValue>()
 
   const name = computed<ThemeName>(() =>
     isThemeName(storedName.value) ? storedName.value : defaultTheme,
@@ -62,13 +64,13 @@ export const useTheme = createSharedComposable(() => {
   )
 
   const setTheme = (themeName: ThemeName) => (storedName.value = themeName)
-  const setMode = (value: ThemeMode) => (storedMode.value = value)
+  const setMode = (themeMode: ThemeMode) => (storedMode.value = themeMode)
 
   const toggleDark = () => setMode(isDark.value ? 'light' : 'dark')
 
   watchEffect(() => {
     document.documentElement.dataset.theme = theme.value
-    document.body.dispatchEvent(new Event('theme-change'))
+    themeChange.trigger(theme.value)
     syncFavicon()
   })
 
@@ -76,6 +78,7 @@ export const useTheme = createSharedComposable(() => {
     isDark,
     mode,
     name,
+    onThemeChange: themeChange.on,
     setMode,
     setTheme,
     theme,

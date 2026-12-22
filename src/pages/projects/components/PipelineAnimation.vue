@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { usePreferredReducedMotion, useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
-import { onMounted, onUnmounted, useTemplateRef } from 'vue'
+import { onMounted, useTemplateRef } from 'vue'
 
 import type { PipelineMessage } from '@/animation/Pipeline.worker'
 
 import PipelineWorker from '@/animation/Pipeline.worker?worker'
 import DemoFigure from '@/components/app/DemoFigure.vue'
+import { useTheme } from '@/composables/useTheme'
 
 const canvas = useTemplateRef('canvas')
 const worker = useWebWorker(new PipelineWorker())
 const prefersReducedMotion = usePreferredReducedMotion()
+const { onThemeChange } = useTheme()
 
 const post = (message: PipelineMessage, options?: StructuredSerializeOptions) =>
   worker.post(message, options)
@@ -22,12 +24,12 @@ const getHue = (): number => {
   return [...new Color(primary).hsl.values()][0]!
 }
 
-const onThemeChange = () => {
+onThemeChange(() => {
   post({
     payload: { baseHue: getHue() },
     type: 'hue',
   })
-}
+})
 
 const reset = () => {
   post({ type: 'reset' })
@@ -50,12 +52,6 @@ onMounted(() => {
       transfer: [offscreenCanvas],
     },
   )
-
-  document.body.addEventListener('theme-change', onThemeChange)
-})
-
-onUnmounted(() => {
-  document.body.removeEventListener('theme-change', onThemeChange)
 })
 </script>
 

@@ -7,10 +7,12 @@ import type { ParticleGridMessage } from '@/animation/ParticleGrid.worker'
 
 import ParticleGridWorker from '@/animation/ParticleGrid.worker?worker'
 import DemoFigure from '@/components/app/DemoFigure.vue'
+import { useTheme } from '@/composables/useTheme'
 
 const canvas = useTemplateRef('canvas')
 const worker = useWebWorker(new ParticleGridWorker())
 const prefersReducedMotion = usePreferredReducedMotion()
+const { onThemeChange } = useTheme()
 
 const post = (
   message: ParticleGridMessage,
@@ -26,12 +28,12 @@ const getColor = () => {
     .coords.map((c) => Math.round(c! * 255)) as [number, number, number]
 }
 
-const onThemeChange = () => {
+onThemeChange(() => {
   post({
     payload: { color: getColor() },
     type: 'color',
   })
-}
+})
 
 const toCanvasCoords = ({ clientX, clientY }: MouseEvent | Touch) => {
   const { left, top } = canvas.value!.getBoundingClientRect()
@@ -90,8 +92,6 @@ onMounted(() => {
     },
   )
 
-  document.body.addEventListener('theme-change', onThemeChange)
-
   if (reducedMotion) return
 
   post({ type: 'start' })
@@ -107,7 +107,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   post({ type: 'pause' })
 
-  document.body.removeEventListener('theme-change', onThemeChange)
   canvas.value!.removeEventListener('mouseenter', onMouseEnter)
   canvas.value!.removeEventListener('touchstart', onTouchStart)
   canvas.value!.removeEventListener('mousemove', onMouseMove)
