@@ -1,5 +1,7 @@
 /// <reference lib="webworker" />
 
+import { TAU } from './utils'
+
 export type WorkerMessage<
   T extends string,
   D extends Record<string | number, unknown> = never,
@@ -33,13 +35,30 @@ export type FillColor = CanvasFillStrokeStyles['fillStyle']
 
 export type StrokeColor = CanvasFillStrokeStyles['strokeStyle']
 
-export type DrawSegmentsArgs = {
+export type DrawOptions = {
+  buffer?: boolean
+  preserveContext?: boolean
+}
+
+export type SegmentsArgs = DrawOptions & {
   color: StrokeColor
   lineWidth: number
   points: [number, number][]
 }
 
-export type FillArgs = {
+export type ArcArgs = DrawOptions & {
+  counterClockwise?: boolean
+  endAngle?: number
+  fillColor?: FillColor
+  lineWidth?: number
+  radius: number
+  startAngle?: number
+  strokeColor?: StrokeColor
+  x: number
+  y: number
+}
+
+export type FillArgs = DrawOptions & {
   color: FillColor
   x1: number
   x2: number
@@ -48,6 +67,7 @@ export type FillArgs = {
 }
 
 export type CanvasWorkerOptions = {
+  buffer?: boolean
   canvas?: OffscreenCanvas
   clearColor?: FillColor
 }
@@ -61,6 +81,7 @@ export type CanvasMessage =
 export abstract class Canvas2DWorker {
   private frameId: number = -1
 
+  protected buffer = new OffscreenCanvas(1, 1).getContext('2d')!
   protected ctx: OffscreenCanvasRenderingContext2D | null = null
   protected abstract draw(time: number): void
 
@@ -131,9 +152,10 @@ export abstract class Canvas2DWorker {
 
   resize(width: number, height: number) {
     const { canvas } = this.context
+    const { canvas: bufferCanvas } = this.buffer
 
-    canvas.width = width
-    canvas.height = height
+    canvas.width = bufferCanvas.width = width
+    canvas.height = bufferCanvas.height = height
 
     this.onResize(width, height)
   }
@@ -155,21 +177,58 @@ export abstract class Canvas2DWorker {
     this.context.clearRect(x1, y1, x2, y2)
 
     if (this.options.clearColor) {
-      this.fill(
-        {
-          color: this.options.clearColor,
-          x1,
-          x2,
-          y1,
-          y2,
-        },
-        true,
-      )
+      this.fill({
+        color: this.options.clearColor,
+        preserveContext: true,
+        x1,
+        x2,
+        y1,
+        y2,
+      })
     }
   }
 
-  fill({ color, x1, x2, y1, y2 }: FillArgs, preserveContext = false) {
-    const ctx = this.context
+  arc({
+    buffer,
+    counterClockwise,
+    endAngle = TAU,
+    fillColor,
+    lineWidth,
+    preserveContext,
+    radius,
+    startAngle = 0,
+    strokeColor,
+    x,
+    y,
+  }: ArcArgs) {
+    const ctx = buffer ? this.buffer : this.context
+
+    if (preserveContext) ctx.save()
+
+    if (!fillColor && !strokeColor)
+      console.warn('Canvas2DWorker: no stroke or fill color provided for arc()')
+
+    ctx.beginPath()
+
+    ctx.arc(x, y, radius, startAngle, endAngle, counterClockwise)
+
+    if (fillColor) {
+      ctx.fillStyle = fillColor
+      ctx.fill()
+    }
+    if (lineWidth) ctx.lineWidth = lineWidth
+    if (strokeColor) {
+      ctx.strokeStyle = strokeColor
+      ctx.stroke()
+    }
+
+    ctx.closePath()
+
+    if (preserveContext) ctx.restore()
+  }
+
+  fill({ buffer, color, preserveContext, x1, x2, y1, y2 }: FillArgs) {
+    const ctx = buffer ? this.buffer : this.context
 
     if (preserveContext) ctx.save()
 
@@ -179,11 +238,14 @@ export abstract class Canvas2DWorker {
     if (preserveContext) ctx.restore()
   }
 
-  drawSegments(
-    { color, lineWidth, points }: DrawSegmentsArgs,
-    preserveContext = false,
-  ) {
-    const ctx = this.context
+  segments({
+    buffer,
+    color,
+    lineWidth,
+    points,
+    preserveContext,
+  }: SegmentsArgs) {
+    const ctx = buffer ? this.buffer : this.context
 
     if (preserveContext) ctx.save()
 
