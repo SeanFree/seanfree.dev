@@ -14,14 +14,12 @@ const { rampName } = defineProps<{
   rampName: UiRampName
 }>()
 
-const vars = computed(
-  () => rampVars.filter(({ name }) => name?.includes(rampName)),
+const vars = computed(() =>
+  rampVars.filter(({ name }) => name?.includes(rampName)),
 )
 
 const hueRange = computed(() => {
-  const hues = vars.value.map(({ value }) =>
-    Number(toComponents(value).at(-1)),
-  )
+  const hues = vars.value.map(({ value }) => Number(toComponents(value).at(-1)))
 
   return `${hues.at(0)}° - ${hues.at(-1)}°`
 })
