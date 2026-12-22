@@ -12,7 +12,13 @@ import { angle, dist, lerp } from './utils'
 type RGB = [number, number, number]
 
 type ParticleGridCreateMessage = Required<
-  WorkerMessage<'create', CanvasCreateMessage['payload'] & { color: RGB }>
+  WorkerMessage<
+    'create',
+    CanvasCreateMessage['payload'] & {
+      color: RGB
+      reducedMotion: boolean
+    }
+  >
 >
 type ParticleGridColorMessage = Required<WorkerMessage<'color', { color: RGB }>>
 type MouseEnterMessage = Required<
@@ -44,6 +50,7 @@ class ParticleGrid extends Canvas2DWorker {
   private repelThreshold = 60
   private positionLerpAmt = 0.25
   private velocityLerpAmt = 0.1
+  private settleFrames = 200
   private color: [number, number, number, number] = [0, 0, 0, 255]
 
   constructor() {
@@ -54,8 +61,12 @@ class ParticleGrid extends Canvas2DWorker {
       ({ data }: MessageEvent<ParticleGridMessage>) => {
         switch (data.type) {
           case 'create':
+            this.setColor(data.payload.color)
+            if (data.payload.reducedMotion) this.drawSettled()
+            break
           case 'color':
             this.setColor(data.payload.color)
+            if (!this.isRunning) this.draw()
             break
           case 'mouseenter':
             this.mouseEntered = true
@@ -168,6 +179,12 @@ class ParticleGrid extends Canvas2DWorker {
     ctx.drawImage(this.buffer.canvas, 0, 0)
 
     ctx.restore()
+  }
+
+  private drawSettled() {
+    for (let i = 0; i < this.settleFrames; i++) this.drawParticles()
+
+    this.draw()
   }
 
   protected onResize(width: number, height: number) {

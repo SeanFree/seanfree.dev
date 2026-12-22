@@ -14,7 +14,13 @@ export interface PipelineOptions {
 }
 
 type PipelineCreateMessage = Required<
-  WorkerMessage<'create', CanvasCreateMessage['payload'] & { baseHue: number }>
+  WorkerMessage<
+    'create',
+    CanvasCreateMessage['payload'] & {
+      baseHue: number
+      reducedMotion: boolean
+    }
+  >
 >
 
 type PipelineHueMessage = Required<
@@ -53,6 +59,7 @@ export class Pipeline extends Canvas2DWorker {
   private particles = new Attributes(this.particleCount, particleKeys)
   private branchCount = 6
   private baseHue = 0
+  private reducedMotion = false
 
   constructor() {
     super()
@@ -60,6 +67,10 @@ export class Pipeline extends Canvas2DWorker {
     addEventListener('message', ({ data }: MessageEvent<PipelineMessage>) => {
       switch (data.type) {
         case 'create':
+          this.baseHue = data.payload.baseHue
+          this.reducedMotion = data.payload.reducedMotion
+          this.restart()
+          break
         case 'hue':
           this.baseHue = data.payload.baseHue
           this.restart()
@@ -77,7 +88,12 @@ export class Pipeline extends Canvas2DWorker {
     this.branchCount = Math.round(randBetween(4, 6))
     this.clear(0, 0, ...this.canvasSize)
     this.resetParticles()
-    this.start()
+
+    if (this.reducedMotion) {
+      while (this.step() > 0);
+    } else {
+      this.start()
+    }
   }
 
   private resetParticles() {
@@ -98,7 +114,7 @@ export class Pipeline extends Canvas2DWorker {
     ])
   }
 
-  protected draw() {
+  private step() {
     let liveCount = 0
 
     this.particles.map(([x, y, v, a, r, t, d, tr, h, s, l]) => {
@@ -125,7 +141,11 @@ export class Pipeline extends Canvas2DWorker {
       return [x, y, v, a, r, t, d, tr, h, s, l]
     })
 
-    if (liveCount === 0) this.pause()
+    return liveCount
+  }
+
+  protected draw() {
+    if (this.step() === 0) this.pause()
   }
 }
 

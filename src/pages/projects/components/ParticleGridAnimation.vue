@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useWebWorker } from '@vueuse/core'
+import { usePreferredReducedMotion, useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
@@ -10,6 +10,7 @@ import DemoFigure from '@/components/app/DemoFigure.vue'
 
 const canvas = useTemplateRef('canvas')
 const worker = useWebWorker(new ParticleGridWorker())
+const prefersReducedMotion = usePreferredReducedMotion()
 
 const post = (
   message: ParticleGridMessage,
@@ -72,12 +73,14 @@ const onMouseLeave = () => {
 
 onMounted(() => {
   const offscreenCanvas = canvas.value!.transferControlToOffscreen()
+  const reducedMotion = prefersReducedMotion.value === 'reduce'
 
   post(
     {
       payload: {
         canvas: offscreenCanvas,
         color: getColor(),
+        reducedMotion,
         size: [canvas.value!.clientWidth, canvas.value!.clientHeight],
       },
       type: 'create',
@@ -86,9 +89,13 @@ onMounted(() => {
       transfer: [offscreenCanvas],
     },
   )
-  post({ type: 'start' })
 
   document.body.addEventListener('theme-change', onThemeChange)
+
+  if (reducedMotion) return
+
+  post({ type: 'start' })
+
   canvas.value!.addEventListener('mouseenter', onMouseEnter)
   canvas.value!.addEventListener('touchstart', onTouchStart)
   canvas.value!.addEventListener('mousemove', onMouseMove)

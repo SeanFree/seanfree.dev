@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useWebWorker } from '@vueuse/core'
+import { usePreferredReducedMotion, useWebWorker } from '@vueuse/core'
 import Color from 'colorjs.io'
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
 
@@ -10,6 +10,7 @@ import DemoFigure from '@/components/app/DemoFigure.vue'
 
 const canvas = useTemplateRef('canvas')
 const worker = useWebWorker(new PipelineWorker())
+const prefersReducedMotion = usePreferredReducedMotion()
 
 const post = (message: PipelineMessage, options?: StructuredSerializeOptions) =>
   worker.post(message, options)
@@ -40,6 +41,7 @@ onMounted(() => {
       payload: {
         baseHue: getHue(),
         canvas: offscreenCanvas,
+        reducedMotion: prefersReducedMotion.value === 'reduce',
         size: [canvas.value!.clientWidth, canvas.value!.clientHeight],
       },
       type: 'create',
