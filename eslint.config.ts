@@ -86,4 +86,17 @@ export default defineConfigWithVueTs(
       'vuejs-accessibility/form-control-has-label': 'off',
     },
   },
+
+  {
+    files: ['src/**/*.{ts,vue}'],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-unnecessary-type-assertion': 'warn',
+    },
+  },
 )

@@ -15,13 +15,13 @@ const { rampName } = defineProps<{
 }>()
 
 const vars = computed(
-  () => rampVars.filter(({ name }) => name?.includes(rampName))!,
+  () => rampVars.filter(({ name }) => name?.includes(rampName)),
 )
 
 const hueRange = computed(() => {
   const hues = vars.value.map(({ value }) =>
-    Number(toComponents(value)!.at(-1)),
-  ) as Array<number>
+    Number(toComponents(value).at(-1)),
+  )
 
   return `${hues.at(0)}° - ${hues.at(-1)}°`
 })

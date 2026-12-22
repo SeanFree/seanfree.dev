@@ -125,7 +125,7 @@ const state = reactive<Record<string, unknown>>(
 
 const slotState = reactive<Record<string, string>>({
   ...slots,
-} as Record<string, string>)
+})
 
 const boundProps = computed(() =>
   Object.entries(state).reduce(

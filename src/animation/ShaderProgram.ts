@@ -131,7 +131,7 @@ export class ShaderProgram {
 
   initPosition(): void {
     const location = this.gl.getAttribLocation(this.program, 'aPosition')
-    const buffer = this.gl.createBuffer() as WebGLBuffer
+    const buffer = this.gl.createBuffer()
     const vertexSize = 2
     const positions = new Float32Array([1, 1, -1, 1, 1, -1, -1, -1])
 
@@ -189,7 +189,7 @@ export class ShaderProgram {
   setUniform(name: string, value: ShaderProgramUniform['value']): void {
     const { location, type } = this.uniforms[name]!
 
-    this[`uniform${type}`]!(location!, value as never)
+    this[`uniform${type}`](location!, value as never)
 
     this.uniforms[name]!.value = value as never
   }
