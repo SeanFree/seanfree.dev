@@ -1,15 +1,19 @@
-type AttributesIteratorFunc<R = void> = (
-  values: Float32Array,
+export type AttributeValues<K extends readonly string[]> = {
+  -readonly [I in keyof K]: number
+}
+
+type AttributesIteratorFunc<K extends readonly string[], R = void> = (
+  values: AttributeValues<K>,
   index: number,
 ) => R
 
-export class Attributes {
+export class Attributes<const K extends readonly string[]> {
   readonly count: number
-  readonly keys: string[]
+  readonly keys: K
 
   private values: Float32Array
 
-  constructor(count: number, keys: string[]) {
+  constructor(count: number, keys: K) {
     this.count = count
     this.keys = keys
     this.values = new Float32Array(count * this.spread)
@@ -23,7 +27,7 @@ export class Attributes {
     return this.values.length
   }
 
-  set(a: number[], i: number, normalize = false) {
+  set(a: ArrayLike<number>, i: number, normalize = false) {
     if (normalize) i *= this.spread
 
     this.values.set(a, i)
@@ -32,10 +36,13 @@ export class Attributes {
   get(i: number, normalize = false) {
     if (normalize) i *= this.spread
 
-    return this.values.slice(i, i + this.spread)
+    return this.values.subarray(
+      i,
+      i + this.spread,
+    ) as unknown as AttributeValues<K>
   }
 
-  forEach(cb: AttributesIteratorFunc) {
+  forEach(cb: AttributesIteratorFunc<K>) {
     let i = 0
     let j = 0
 
@@ -44,7 +51,7 @@ export class Attributes {
     }
   }
 
-  map(cb: AttributesIteratorFunc<number[]>) {
+  map(cb: AttributesIteratorFunc<K, AttributeValues<K>>) {
     let i = 0
     let j = 0
 
@@ -53,7 +60,7 @@ export class Attributes {
     }
   }
 
-  reverseMap(cb: AttributesIteratorFunc<number[]>) {
+  reverseMap(cb: AttributesIteratorFunc<K, AttributeValues<K>>) {
     let i = this.length - this.spread
     let j = this.count - 1
 

@@ -48,7 +48,19 @@ export type ParticlesMessage =
   | MouseMoveMessage
   | MouseLeaveMessage
 
-const particleKeys = ['x', 'y', 'r', 'vx', 'vy', 'mv', 'h', 's', 'l', 't', 'd']
+const particleKeys = [
+  'x',
+  'y',
+  'r',
+  'vx',
+  'vy',
+  'mv',
+  'h',
+  's',
+  'l',
+  't',
+  'd',
+] as const
 
 const shiftVectors: Record<ShiftDirection, [number, number]> = {
   down: [0, 20],
@@ -60,7 +72,6 @@ const shiftVectors: Record<ShiftDirection, [number, number]> = {
 class Particles extends Canvas2DWorker {
   mouseEntered = false
 
-  private buffer = new OffscreenCanvas(1, 1).getContext('2d')!
   private values = new Attributes(0, particleKeys)
   private noise4D = createNoise4D()
   private tick: number = 0
@@ -118,7 +129,19 @@ class Particles extends Canvas2DWorker {
     this.mouse = [x, y]
   }
 
-  private getParticle() {
+  private getParticle(): [
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+  ] {
     const isPrimary = !!Math.round(rand(2))
 
     const [h, s, l] = isPrimary ? this.primaryColor : this.secondaryColor
@@ -140,11 +163,6 @@ class Particles extends Canvas2DWorker {
       0, // t
       300 + rand(1200), // d
     ]
-  }
-
-  protected onResize(width: number, height: number) {
-    this.buffer.canvas.width = width
-    this.buffer.canvas.height = height
   }
 
   private composite(filters: string[]) {
@@ -176,48 +194,48 @@ class Particles extends Canvas2DWorker {
     this.values.map(([x, y, r, vx, vy, mv, h, s, l, t, d]) => {
       // reset if out of render bounds
       if (
-        x! > width + this.renderPadding ||
-        x! < -this.renderPadding ||
-        y! < -this.renderPadding ||
-        y! > height + this.renderPadding ||
-        t!++ > d!
+        x > width + this.renderPadding ||
+        x < -this.renderPadding ||
+        y < -this.renderPadding ||
+        y > height + this.renderPadding ||
+        t++ > d
       ) {
         return this.getParticle()
       }
 
       // draw the circle
-      this.buffer.strokeStyle = `hsla(${h}, ${s}%, ${l}%, ${fadeInOut(t!, d!) * 0.75})`
+      this.buffer.strokeStyle = `hsla(${h}, ${s}%, ${l}%, ${fadeInOut(t, d) * 0.75})`
       this.buffer.beginPath()
-      this.buffer.arc(x!, y!, r!, 0, 2 * Math.PI)
+      this.buffer.arc(x, y, r, 0, 2 * Math.PI)
       this.buffer.closePath()
       this.buffer.stroke()
 
       // noise value for particle position converted to radians
       // x, y, and tick are scaled down arbitrarily for wider movement paths
       const n =
-        this.noise4D(x! * 0.0005, y! * 0.0005, r! * 0.05, this.tick * 0.00025) *
+        this.noise4D(x * 0.0005, y * 0.0005, r * 0.05, this.tick * 0.00025) *
         Math.PI *
         2
 
       // interpolate the current velocity to the computed velocity
-      vx = lerp(vx!, Math.cos(n) * mv! + r! * gx, 0.025)
-      vy = lerp(vy!, Math.sin(n) * mv! + r! * gy, 0.025)
+      vx = lerp(vx, Math.cos(n) * mv + r * gx, 0.025)
+      vy = lerp(vy, Math.sin(n) * mv + r * gy, 0.025)
 
-      const dp = dist(x!, y!, ...this.repelTarget)
+      const dp = dist(x, y, ...this.repelTarget)
 
       if (this.mouseEntered && dp < this.repelThreshold) {
-        const mvn = (1 - dp / this.repelThreshold) * mv!
-        const theta = angle(x!, y!, ...this.repelTarget)
+        const mvn = (1 - dp / this.repelThreshold) * mv
+        const theta = angle(x, y, ...this.repelTarget)
         // interpolate velocity away from user position
-        vx = lerp(vx!, vx! - Math.cos(theta) * mvn, 0.5)
-        vy = lerp(vy!, vy! - Math.sin(theta) * mvn, 0.5)
+        vx = lerp(vx, vx - Math.cos(theta) * mvn, 0.5)
+        vy = lerp(vy, vy - Math.sin(theta) * mvn, 0.5)
       }
 
       // interpolate the the current position to the updated position + velocity
-      x = lerp(x!, x! + vx, 0.015)
-      y = lerp(y!, y! + vy, 0.015)
+      x = lerp(x, x + vx, 0.015)
+      y = lerp(y, y + vy, 0.015)
 
-      return [x!, y!, r!, vx!, vy!, mv!, h!, s!, l!, t!, d!]
+      return [x, y, r, vx, vy, mv, h, s, l, t, d]
     })
 
     gx = lerp(gx, 0, 0.02)

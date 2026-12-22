@@ -31,12 +31,11 @@ export type ParticleGridMessage =
   | MouseMoveMessage
   | MouseLeaveMessage
 
-const particleKeys = ['x', 'y', 'vx', 'vy', 'bx', 'by']
+const particleKeys = ['x', 'y', 'vx', 'vy', 'bx', 'by'] as const
 
 class ParticleGrid extends Canvas2DWorker {
   mouseEntered = false
 
-  private buffer = new OffscreenCanvas(1, 1).getContext('2d')!
   private imageBuffer = new ImageData(1, 1)
   private particles = new Attributes(0, particleKeys)
   private mouse: [number, number] = [0, 0]
@@ -109,7 +108,7 @@ class ParticleGrid extends Canvas2DWorker {
     vy: number,
     bx: number,
     by: number,
-  ) {
+  ): [number, number, number, number] {
     const rd = Math.max(dist(x, y, ...this.repelTarget), 1)
     const phi = angle(...this.repelTarget, x, y)
     const f = Math.pow(this.repelThreshold, 2) / rd
@@ -143,14 +142,14 @@ class ParticleGrid extends Canvas2DWorker {
     data.fill(0)
 
     this.particles.map(([x, y, vx, vy, bx, by]) => {
-      const px = x! | 0
-      const py = y! | 0
+      const px = x | 0
+      const py = y | 0
 
       if (!this.outOfBounds(px, py)) {
         data.set(this.color, 4 * (px + py * width))
       }
 
-      return [...this.updatePixelCoords(x!, y!, vx!, vy!, bx!, by!), bx!, by!]
+      return [...this.updatePixelCoords(x, y, vx, vy, bx, by), bx, by]
     })
 
     this.buffer.putImageData(this.imageBuffer, 0, 0)
@@ -172,9 +171,6 @@ class ParticleGrid extends Canvas2DWorker {
   }
 
   protected onResize(width: number, height: number) {
-    this.buffer.canvas.width = width
-    this.buffer.canvas.height = height
-
     this.imageBuffer = this.buffer.createImageData(width, height)
     this.particles = this.mapParticles()
     this.repelTarget = [width * 0.5, height * 0.5]
