@@ -61,7 +61,7 @@ const caseFilePhotos = [
           <Icon class="text-danger" name="cat" />
         </template>
       </SectionHeader>
-      <p class="text-contras mb-0 font-mono">CASE_SXF-0001</p>
+      <p class="mb-0 font-mono text-contrast">CASE_SXF-0001</p>
       <p class="flex flex-col gap-2 font-display text-contrast">
         <span class="text-5xl lg:text-6xl xl:text-7xl">BAXTER</span>
         <span class="text-2xl lg:text-3xl xl:text-4xl">A.K.A. "THE VOID"</span>
