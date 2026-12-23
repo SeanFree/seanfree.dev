@@ -30,7 +30,7 @@ const separator = computed(() => {
 </script>
 
 <template>
-  <component :is="as" class="font-mono font-bold whitespace-nowrap">
+  <component :is="as" class="flex items-center gap-2 font-mono font-bold">
     <span class="text-neutral-strong">
       {{ `${separator} ` }}
     </span>
