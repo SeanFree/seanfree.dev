@@ -15,13 +15,21 @@ export const readThemeColor = (
 
   switch (as) {
     case 'hsl':
-      values = [...color.hsl.values()] as [number, number, number]
+      values = color.to('hsl', { inGamut: true }).coords as [
+        number,
+        number,
+        number,
+      ]
       break
     case 'lch':
       values = [...color.lch.values()] as [number, number, number]
       break
     case 'rgb':
-      values = [...color.srgb.values()] as [number, number, number]
+      values = color.to('srgb', { inGamut: true }).coords as [
+        number,
+        number,
+        number,
+      ]
       break
     default:
       break
