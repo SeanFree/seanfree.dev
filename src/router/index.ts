@@ -116,7 +116,7 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  document.title = `// ${to.meta.title}`
+  document.title = `SEAN FREE // ${to.meta.title}`
 })
 
 router.beforeEach((to, from) => {
