@@ -26,10 +26,32 @@ export const randSigned = (max: number) => max - rand(2 * max)
 
 export const randBetween = (min: number, max: number) => rand(max - min) + min
 
-export const readThemeColor = (name: string): [number, number, number] => {
+type ThemeColorAs = 'hsl' | 'lch' | 'rgb'
+
+export const readThemeColor = (
+  name: string,
+  as: ThemeColorAs = 'rgb',
+): [number, number, number] => {
   const value = getComputedStyle(document.documentElement).getPropertyValue(
     name,
   )
+  const color = new Color(value)
 
-  return [...new Color(value).p3] as [number, number, number]
+  let values: [number, number, number] = [0, 0, 0]
+
+  switch (as) {
+    case 'hsl':
+      values = [...color.hsl.values()] as [number, number, number]
+      break
+    case 'lch':
+      values = [...color.lch.values()] as [number, number, number]
+      break
+    case 'rgb':
+      values = [...color.p3.values()] as [number, number, number]
+      break
+    default:
+      break
+  }
+
+  return values
 }
