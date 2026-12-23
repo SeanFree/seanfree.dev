@@ -4,7 +4,6 @@ import Link from '@/components/ui/Link/Link.vue'
 
 import type { ProjectItem } from '../projects'
 
-import Redacted from './Redacted.vue'
 import { statusColor } from './utils'
 
 defineProps<{
@@ -88,7 +87,5 @@ defineProps<{
         </div>
       </article>
     </li>
-
-    <Redacted />
   </ul>
 </template>
