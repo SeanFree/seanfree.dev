@@ -9,8 +9,8 @@ export const cardStyles = tv({
     withHeaderDivider: true,
   },
   slots: {
-    base: '',
-    body: 'p-2',
+    base: 'flex flex-col',
+    body: 'flex-1 p-2',
     footer: 'p-2',
     header: 'p-2',
   },
@@ -76,7 +76,7 @@ export const cardStyles = tv({
       },
       outline: {
         base: [
-          'border-2 border-(--card-accent) bg-neutral-softer',
+          'border-2 border-(--card-accent)',
           '[--card-accent:var(--card-strong)]',
         ],
       },
@@ -86,9 +86,11 @@ export const cardStyles = tv({
       },
     },
     withFooterDivider: {
+      false: { footer: 'pt-0!' },
       true: { footer: 'border-t-2 border-(--card-accent)' },
     },
     withHeaderDivider: {
+      false: { header: 'pb-0!' },
       true: { header: 'border-b-2 border-(--card-accent)' },
     },
   },
