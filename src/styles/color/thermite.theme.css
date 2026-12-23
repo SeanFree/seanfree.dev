@@ -37,9 +37,9 @@
   --color-neutral-softer: var(--color-cinder-900);
   --color-neutral-soft: var(--color-cinder-800);
   --color-neutral: var(--color-cinder-600);
-  --color-neutral-strong: var(--color-cinder-500);
-  --color-neutral-stronger: var(--color-cinder-400);
-  --color-neutral-strongest: var(--color-cinder-100);
+  --color-neutral-strong: var(--color-cinder-400);
+  --color-neutral-stronger: var(--color-cinder-100);
+  --color-neutral-strongest: var(--color-cinder-50);
 
   /* Primary */
   --color-primary-softest: var(--color-thermite-orange-800);
