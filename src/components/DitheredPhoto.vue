@@ -6,7 +6,7 @@ import { useTheme } from '@/composables/useTheme'
 import vert from '@/shaders/main.vert'
 import photoFrag from '@/shaders/photo.frag'
 
-import { readThemeColor } from './utils'
+import { readThemeColor } from '../animation/utils'
 
 const { src } = defineProps<{
   src: string

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import DitheredPhoto from '@/animation/DitheredPhoto.vue'
 import ConsoleLabel from '@/components/app/ConsoleLabel.vue'
+import DitheredPhoto from '@/components/DitheredPhoto.vue'
 import Card from '@/components/ui/Card/Card.vue'
 </script>
 
