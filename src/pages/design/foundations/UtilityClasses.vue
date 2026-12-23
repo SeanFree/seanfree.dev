@@ -22,6 +22,8 @@ const getUtilityValues = (className: string) => {
   const fontFamily = style.getPropertyValue('font-family')
   const fontSize = style.getPropertyValue('font-size')
 
+  document.body.removeChild(el)
+
   return { fontFamily, fontSize }
 }
 
