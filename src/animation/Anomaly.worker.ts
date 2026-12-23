@@ -84,6 +84,7 @@ export class Anomaly extends Canvas2DWorker {
   }
 
   private restart({ clearColor, strokeColor }: AnomalyMessage['payload']) {
+    this.noise2D = createNoise2D()
     this.clearColor = clearColor
     this.strokeColor = strokeColor
 
