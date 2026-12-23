@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { reactive, ref, useTemplateRef, watch } from 'vue'
 
+import Turnstile from '@/components/Turnstile.vue'
 import Button from '@/components/ui/Button/Button.vue'
 import Dialog from '@/components/ui/Dialog/Dialog.vue'
 import Field from '@/components/ui/Field/Field.vue'
 import Form from '@/components/ui/Form/Form.vue'
 import Input from '@/components/ui/Input/Input.vue'
 import Textarea from '@/components/ui/Textarea/Textarea.vue'
-import { useTheme } from '@/composables/useTheme'
 import { loadTurnstile } from '@/turnstile'
 
 const contactEndpoint = '/api/contact'
@@ -17,56 +17,14 @@ const messageMaxLength = 2000
 const initialForm = { company: '', email: '', message: '', name: '' }
 
 const open = ref(false)
-const turnstileEl = useTemplateRef('turnstileEl')
 const form = reactive({ ...initialForm })
 
 const honeypot = ref('')
 const status = ref<'error' | 'idle' | 'sending' | 'sent'>('idle')
 const serverErrors = ref<Record<string, string>>({})
 
-const { isDark } = useTheme()
+const turnstileWidget = useTemplateRef('turnstileWidget')
 const turnstileToken = ref('')
-let turnstileId: string | null | undefined
-
-const resetTurnstile = () => {
-  turnstileToken.value = ''
-  if (turnstileId) turnstile.reset(turnstileId)
-}
-
-watch(turnstileEl, async (el, _, onCleanup) => {
-  if (!el) return
-
-  let mounted = true
-
-  onCleanup(() => {
-    mounted = false
-    if (turnstileId) turnstile.remove(turnstileId)
-    turnstileId = undefined
-    turnstileToken.value = ''
-  })
-
-  try {
-    if (typeof turnstile === 'undefined') await loadTurnstile()
-  } catch {
-    status.value = 'error'
-    return
-  }
-
-  if (!mounted) return
-
-  turnstileId = turnstile.render(el, {
-    callback: (token) => (turnstileToken.value = token),
-    'error-callback': () => {
-      turnstileToken.value = ''
-    },
-    'expired-callback': () => {
-      turnstileToken.value = ''
-    },
-    sitekey: import.meta.env.VITE_TURNSTILE_SITE_KEY,
-    size: 'flexible',
-    theme: isDark.value ? 'dark' : 'light',
-  })
-})
 
 const send = async () => {
   status.value = 'sending'
@@ -97,20 +55,23 @@ const send = async () => {
       return
     }
 
-    resetTurnstile()
+    turnstileWidget.value?.reset()
     status.value = 'error'
   } catch {
-    resetTurnstile()
+    turnstileWidget.value?.reset()
     status.value = 'error'
   }
 }
 
 watch(open, (isOpen) => {
-  if (isOpen || status.value !== 'sent') return
+  if (isOpen) return
 
-  Object.assign(form, initialForm)
-  honeypot.value = ''
-  status.value = 'idle'
+  if (status.value === 'sent') {
+    Object.assign(form, initialForm)
+    honeypot.value = ''
+  }
+
+  if (status.value !== 'sending') status.value = 'idle'
 })
 </script>
 
@@ -187,7 +148,7 @@ watch(open, (isOpen) => {
         />
       </label>
 
-      <div ref="turnstileEl" />
+      <Turnstile ref="turnstileWidget" v-model:token="turnstileToken" />
 
       <p
         v-if="status === 'error'"
