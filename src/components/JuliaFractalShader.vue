@@ -27,6 +27,7 @@ onThemeChange(() => updateColors())
   <ShaderPanel
     :animate="false"
     :frag-source="julia"
+    title="JULIA"
     :uniforms="{
       uColorPrimary: {
         type: '3fv',

@@ -2,7 +2,17 @@
 import { computed } from 'vue'
 
 const { as = 'span', variant = 'prompt' } = defineProps<{
-  as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'label' | 'div' | 'span'
+  as?:
+    | 'h2'
+    | 'h3'
+    | 'h4'
+    | 'h5'
+    | 'h6'
+    | 'p'
+    | 'label'
+    | 'div'
+    | 'span'
+    | 'figcaption'
   variant?: 'comment' | 'prompt' | 'scope'
 }>()
 

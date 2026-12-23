@@ -26,6 +26,7 @@ onThemeChange(() => updateColors())
 <template>
   <ShaderPanel
     :frag-source="simplex"
+    title="SIMPLEX"
     :uniforms="{
       uColorPrimary: {
         type: '3fv',

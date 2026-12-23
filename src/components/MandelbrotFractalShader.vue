@@ -27,6 +27,7 @@ onThemeChange(() => updateColors())
   <ShaderPanel
     :animate="false"
     :frag-source="mandelbrot"
+    title="MANDELBROT"
     :uniforms="{
       uColorPrimary: {
         type: '3fv',

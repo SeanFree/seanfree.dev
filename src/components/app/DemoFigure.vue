@@ -5,8 +5,13 @@ import Icon from '@/components/ui/Icon/Icon.vue'
 
 import ConsoleLabel from './ConsoleLabel.vue'
 
-const { graphPaper = true, title } = defineProps<{
+const {
+  graphPaper = true,
+  icon = true,
+  title,
+} = defineProps<{
   graphPaper?: boolean
+  icon?: boolean
   tag?: string
   title: string
 }>()
@@ -32,9 +37,9 @@ defineSlots<{
       class="flex items-center gap-2 border-t-2 border-t-secondary-strong
         bg-neutral-softer p-2 font-mono"
     >
-      <Icon class="text-primary-strong" name="star" />
+      <Icon v-if="icon" class="text-primary-strong" name="star" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>
-      <div class="flex w-full flex-wrap items-center justify-end">
+      <div v-if="tag" class="flex w-full flex-wrap items-center justify-end">
         <span class="gap-1 font-mono text-sm text-contrast">[{{ tag }}]</span>
       </div>
     </figcaption>

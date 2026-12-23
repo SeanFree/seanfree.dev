@@ -24,6 +24,7 @@ onThemeChange(() => updateColor())
 <template>
   <ShaderPanel
     :frag-source="voronoi"
+    title="VORONOI"
     :uniforms="{
       uColorCell: {
         type: '3fv',
