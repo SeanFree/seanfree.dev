@@ -20,8 +20,8 @@ defineProps<{
     >
       <article class="flex flex-col gap-2">
         <h3
-          class="flex flex-wrap items-center justify-between gap-2 heading-lg
-            font-display text-secondary-strong"
+          class="flex flex-wrap items-center justify-between gap-2 font-display
+            text-lg text-secondary-strong md:text-xl lg:text-2xl"
         >
           <div class="flex items-start gap-2">
             <Icon
@@ -44,10 +44,11 @@ defineProps<{
           </span>
         </h3>
         <p class="text-contrast">{{ project.description }}</p>
-        <div class="flex items-end justify-between">
+        <div class="flex flex-col gap-2 sm:flex-row md:gap-4">
           <ul
             v-if="project.tags.length"
-            class="flex flex-wrap gap-2 font-mono text-contrast"
+            class="flex w-full flex-wrap justify-center gap-2 font-mono
+              text-contrast sm:justify-start"
           >
             <li
               v-for="tag in project.tags"
@@ -58,7 +59,10 @@ defineProps<{
             </li>
           </ul>
 
-          <div class="mt-auto flex gap-2 *:flex-1 md:gap-4 md:*:flex-none">
+          <div
+            class="mt-auto flex w-full justify-center gap-2 *:flex-1
+              sm:justify-end sm:*:flex-none md:gap-4"
+          >
             <Link
               v-if="project.url"
               end-icon="arrowUpRight"
