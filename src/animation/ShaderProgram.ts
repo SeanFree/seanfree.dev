@@ -321,6 +321,7 @@ export class ShaderProgram {
     this.stop()
 
     this.gl.deleteProgram(this.program)
+    this.gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
 
   render() {
