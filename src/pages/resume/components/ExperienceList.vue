@@ -29,7 +29,7 @@ const items: ExperienceItem[] = [
     dateEnd: 'May 2025',
     dateStart: 'Sep 2021',
     notes: [
-      'Lead engineer on a rebuild of the internal design system, partnering with the VP of UX and a staff product',
+      'Lead engineer on a rebuild of the internal design system, partnering with the VP of UX and a staff designer',
       'Built a design token library with TailwindCSS and TypeScript, documented with Storybook',
       'Contributed to Figma design token library and UI kit in partnership with UX',
       'Cut UI package CSS bundle size by 30% with PurgeCSS, then further by migrating to TailwindCSS',
