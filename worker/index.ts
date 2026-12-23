@@ -13,13 +13,17 @@ export default {
       return new Response('Not found', { status: 404 })
     }
 
-    const object = await env.FILES.get(key)
+    const object = await env.FILES.get(key, { onlyIf: request.headers })
 
     if (!object) return new Response('Not found', { status: 404 })
 
     const headers = new Headers()
     object.writeHttpMetadata(headers)
-    headers.set('etag', object.httpEtag)
+    headers.set('Cache-Control', 'public, max-age=3600')
+    headers.set('ETag', object.httpEtag)
+    headers.set('X-Content-Type-Options', 'nosniff')
+
+    if (!('body' in object)) return new Response(null, { headers, status: 304 })
 
     return new Response(object.body, { headers })
   },
