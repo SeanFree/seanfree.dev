@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { usePreferredReducedMotion } from '@vueuse/core'
+import { TooltipProvider } from 'reka-ui'
 import { useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
@@ -23,27 +24,29 @@ watch(
 </script>
 
 <template>
-  <IdentIntro
-    v-if="!hasSeenIntro && prefersReducedMotion !== 'reduce'"
-    @done="setIntroSeen(true)"
-  />
+  <TooltipProvider :delay-duration="100" ignore-non-keyboard-focus>
+    <IdentIntro
+      v-if="!hasSeenIntro && prefersReducedMotion !== 'reduce'"
+      @done="setIntroSeen(true)"
+    />
 
-  <div
-    class="relative z-10 grid h-dvh w-screen grid-cols-1
-      grid-rows-[auto_1fr_auto]"
-  >
-    <AppHeader />
-
-    <main
-      ref="main"
-      class="relative col-start-1 row-start-2 container flex min-h-0 scroll-y
-        flex-col overflow-x-hidden bg-ground px-4"
+    <div
+      class="relative z-10 grid h-dvh w-screen grid-cols-1
+        grid-rows-[auto_1fr_auto]"
     >
-      <RouterView />
-    </main>
+      <AppHeader />
 
-    <PageTransition class="col-start-1 row-start-2" />
+      <main
+        ref="main"
+        class="relative col-start-1 row-start-2 container flex min-h-0 scroll-y
+          flex-col overflow-x-hidden bg-ground px-4"
+      >
+        <RouterView />
+      </main>
 
-    <AppFooter />
-  </div>
+      <PageTransition class="col-start-1 row-start-2" />
+
+      <AppFooter />
+    </div>
+  </TooltipProvider>
 </template>
