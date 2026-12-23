@@ -51,12 +51,7 @@ const caseFilePhotos = [
       </span>
     </div>
     <div class="relative col-span-12 flex flex-col gap-2 md:col-span-8">
-      <SectionHeader
-        as="h2"
-        class="mb-4"
-        text="case_file::VOID"
-        variant="comment"
-      >
+      <SectionHeader as="h2" class="mb-4" text="case_file::VOID">
         <template #end>
           <Icon class="text-danger" name="cat" />
         </template>
