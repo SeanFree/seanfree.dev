@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
+import { readThemeColor } from '@/animation/color'
 import ShaderPanel from '@/components/ShaderPanel.vue'
 import { useTheme } from '@/composables/useTheme'
 import vert from '@/shaders/main.vert'
 import photoFrag from '@/shaders/photo.frag'
-
-import { readThemeColor } from '../animation/utils'
 
 const { src } = defineProps<{
   src: string

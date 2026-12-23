@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import { readThemeColor } from '@/animation/utils.ts'
+import { readThemeColor } from '@/animation/color.ts'
 import { useTheme } from '@/composables/useTheme.ts'
 import julia from '@/shaders/julia.frag'
 import vert from '@/shaders/main.vert'

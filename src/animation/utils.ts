@@ -1,5 +1,3 @@
-import Color from 'colorjs.io'
-
 export const TAU = 2 * Math.PI
 
 export const lerp = (a: number, b: number, t: number) => (1 - t) * a + t * b
@@ -25,33 +23,3 @@ export const rand = (max: number) => Math.random() * max
 export const randSigned = (max: number) => max - rand(2 * max)
 
 export const randBetween = (min: number, max: number) => rand(max - min) + min
-
-type ThemeColorAs = 'hsl' | 'lch' | 'rgb'
-
-export const readThemeColor = (
-  name: string,
-  as: ThemeColorAs = 'rgb',
-): [number, number, number] => {
-  const value = getComputedStyle(document.documentElement).getPropertyValue(
-    name,
-  )
-  const color = new Color(value)
-
-  let values: [number, number, number] = [0, 0, 0]
-
-  switch (as) {
-    case 'hsl':
-      values = [...color.hsl.values()] as [number, number, number]
-      break
-    case 'lch':
-      values = [...color.lch.values()] as [number, number, number]
-      break
-    case 'rgb':
-      values = [...color.p3.values()] as [number, number, number]
-      break
-    default:
-      break
-  }
-
-  return values
-}
