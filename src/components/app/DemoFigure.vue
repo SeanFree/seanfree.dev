@@ -28,7 +28,7 @@ defineSlots<{
     <div
       class="relative flex min-h-0 flex-1 flex-col overflow-hidden"
       :class="{
-        'graph-paper-success': graphPaper,
+        'graph-paper': graphPaper,
       }"
     >
       <slot />
