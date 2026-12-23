@@ -1,11 +1,39 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
+import DitheredPhoto from '@/components/DitheredPhoto.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
 import BookingPhotos from './components/BookingPhotos.vue'
 import ChargesCard from './components/ChargesCard.vue'
 import ProfileCard from './components/ProfileCard.vue'
 import ThreatAssessmentCard from './components/ThreatAssessmentCard.vue'
+
+const caseFilePhotos = [
+  {
+    src: '/images/baxter/baxter-backpack.webp',
+    title: 'Attempting to evade capture',
+  },
+  {
+    src: '/images/baxter/baxter-couch.webp',
+    title: 'Napping after zoomies (belligerent)',
+  },
+  {
+    src: '/images/baxter/baxter-countertop.webp',
+    title: 'Caught on countertop (loaf disguise)',
+  },
+  {
+    src: '/images/baxter/baxter-portrait-1.webp',
+    title: 'Mugshot (shows no remorse)',
+  },
+  {
+    src: '/images/baxter/baxter-portrait-2.webp',
+    title: 'Refusing to answer questions',
+  },
+  {
+    src: '/images/baxter/baxter-portrait-3.webp',
+    title: 'Extortion (demanding chicken)',
+  },
+]
 </script>
 
 <template>
@@ -50,12 +78,30 @@ import ThreatAssessmentCard from './components/ThreatAssessmentCard.vue'
       class="col-span-12 max-w-120 md:col-span-4 md:justify-self-end"
     />
   </section>
-  <section class="grid grid-cols-12 gap-2 pb-4 md:gap-4">
+  <section class="mb-2 grid grid-cols-12 gap-2 md:mb-4 md:gap-4">
     <ProfileCard class="col-span-12 lg:col-span-4" />
     <BookingPhotos class="col-span-12 lg:col-span-8" />
   </section>
-  <section class="grid grid-cols-12 gap-2 pb-4 md:gap-4">
-    <ChargesCard class="col-span-12" />
+  <ChargesCard class="col-span-12 mb-2 md:mb-4" />
+  <section class="grid grid-cols-12 gap-2 md:gap-4">
+    <SectionHeader
+      as="h2"
+      class="col-span-12 mb-4"
+      text="case_file::PHOTOS"
+      variant="comment"
+    >
+      <template #end>
+        <Icon class="text-danger" name="cat" />
+      </template>
+    </SectionHeader>
+    <DitheredPhoto
+      v-for="{ title, src } in caseFilePhotos"
+      :key="src"
+      class="col-span-12 aspect-3/4 md:col-span-6 lg:col-span-4"
+      :src
+      :title
+      variant="outline"
+    />
   </section>
   <div
     class="relative col-span-12 mt-4 mb-8 flex justify-center p-2
