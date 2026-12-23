@@ -30,6 +30,14 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
+      component: () => import('@/pages/NotFound.vue'),
+      meta: {
+        title: '404',
+      },
+      name: 'not-found',
+      path: '/:pathMatch(.*)*',
+    },
+    {
       component: () => import('@/pages/index/IndexPage.vue'),
       meta: {
         title: 'INDEX',
