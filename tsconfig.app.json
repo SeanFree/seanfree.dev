@@ -9,8 +9,5 @@
       "@/*": ["./src/*"],
       "@root/*": ["./*"]
     }
-  },
-  "vueCompilerOptions": {
-    "fallthroughAttributes": true
   }
 }
