@@ -21,7 +21,7 @@ export interface ProjectItem {
 
 export const featuredProject: ProjectItem = {
   description:
-    'An audio-reactive fractal visualizer with customizeable visuals and a 12-band graphic equalizer. Built with Vue, Reka UI, WebAudio API and WebGL/GLSL.',
+    'An audio-reactive fractal visualizer with customizable visuals and a 12-band graphic equalizer. Built with Vue, Reka UI, WebAudio API and WebGL/GLSL.',
   logo: 'fractoid',
   previewImages: [
     {
