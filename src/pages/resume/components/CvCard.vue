@@ -38,7 +38,11 @@ const idItems = [
           class="mb-2 flex flex-col gap-2 font-mono text-sm text-contrast
             md:gap-3 md:text-base"
         >
-          <li v-for="{ label, text } in idItems" :key="label">
+          <li
+            v-for="{ label, text } in idItems"
+            :key="label"
+            class="flex items-center"
+          >
             <span class="text-neutral-strong">{{ label }}</span>
             <ConsoleLabel>{{ text }}</ConsoleLabel>
           </li>
