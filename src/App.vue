@@ -27,9 +27,7 @@ watch(
       class="relative container flex min-h-0 scroll-y flex-col overflow-x-hidden
         bg-ground px-4"
     >
-      <RouterView v-slot="{ Component }">
-        <component :is="Component" :key="route.name" />
-      </RouterView>
+      <RouterView />
     </main>
 
     <AppFooter />

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
-
 import SectionHeader from '@/components/app/SectionHeader.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 import Link from '@/components/ui/Link/Link.vue'
@@ -10,8 +8,6 @@ import PageNav, {
   type PageNavGroup,
   type PageNavItem,
 } from './components/PageNav.vue'
-
-const route = useRoute()
 
 // this is just a placeholder until the design system is published
 const CATALYST_VERSION = 'alpha'
@@ -166,9 +162,7 @@ const sideNavItems: PageNavGroup[] = [
         color="primary"
         :items="sideNavItems"
       />
-      <RouterView v-slot="{ Component }">
-        <component :is="Component" :key="route.name" />
-      </RouterView>
+      <RouterView />
     </section>
   </div>
 </template>
