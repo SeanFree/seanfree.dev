@@ -1,9 +1,6 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
-import { readThemeColor } from '@/animation/color'
 import ShaderPanel from '@/components/ShaderPanel.vue'
-import { useTheme } from '@/composables/useTheme'
+import { useThemeColors } from '@/composables/useThemeColors'
 import vert from '@/shaders/main.vert'
 import photoFrag from '@/shaders/photo.frag'
 
@@ -12,17 +9,7 @@ const { src } = defineProps<{
   title: string
 }>()
 
-const { onThemeChange } = useTheme()
-
-const colorHighlight = ref<[number, number, number]>()
-
-const setColor = () => {
-  colorHighlight.value = readThemeColor('--color-secondary-strong')
-}
-
-setColor()
-
-onThemeChange(() => setColor())
+const colors = useThemeColors()
 </script>
 
 <template>
@@ -36,7 +23,7 @@ onThemeChange(() => setColor())
     :uniforms="{
       uColorHighlight: {
         type: '3fv',
-        value: colorHighlight,
+        value: colors.secondary.base,
       },
     }"
     :vert-source="vert"

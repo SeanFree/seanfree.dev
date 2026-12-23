@@ -1,26 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
-import { readThemeColor } from '@/animation/color.ts'
-import { useTheme } from '@/composables/useTheme.ts'
+import { useThemeColors } from '@/composables/useThemeColors.ts'
 import vert from '@/shaders/main.vert'
 import simplex from '@/shaders/simplex.frag'
 
 import ShaderPanel from './ShaderPanel.vue'
 
-const { onThemeChange } = useTheme()
-
-const colorPrimary = ref<[number, number, number]>()
-const colorSecondary = ref<[number, number, number]>()
-
-const updateColors = () => {
-  colorPrimary.value = readThemeColor('--color-primary-soft')
-  colorSecondary.value = readThemeColor('--color-secondary-soft')
-}
-
-updateColors()
-
-onThemeChange(() => updateColors())
+const colors = useThemeColors()
 </script>
 
 <template>
@@ -30,11 +15,11 @@ onThemeChange(() => updateColors())
     :uniforms="{
       uColorPrimary: {
         type: '3fv',
-        value: colorPrimary!,
+        value: colors.primary.base,
       },
       uColorSecondary: {
         type: '3fv',
-        value: colorSecondary!,
+        value: colors.secondary.base,
       },
     }"
     :vert-source="vert"

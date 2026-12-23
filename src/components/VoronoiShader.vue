@@ -1,24 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-
-import { readThemeColor } from '@/animation/color.ts'
-import { useTheme } from '@/composables/useTheme.ts'
+import { useThemeColors } from '@/composables/useThemeColors.ts'
 import vert from '@/shaders/main.vert'
 import voronoi from '@/shaders/voronoi.frag'
 
 import ShaderPanel from './ShaderPanel.vue'
 
-const { onThemeChange } = useTheme()
-
-const colorLines = ref<[number, number, number]>()
-
-const updateColor = () => {
-  colorLines.value = readThemeColor('--color-secondary-strong')
-}
-
-updateColor()
-
-onThemeChange(() => updateColor())
+const colors = useThemeColors()
 </script>
 
 <template>
@@ -32,7 +19,7 @@ onThemeChange(() => updateColor())
       },
       uColorLines: {
         type: '3fv',
-        value: colorLines,
+        value: colors.secondary.strong,
       },
     }"
     :vert-source="vert"
