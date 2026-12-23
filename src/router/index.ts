@@ -2,6 +2,8 @@ import type { Component } from 'vue'
 
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 
+import { useCaseFileAcknowledge } from '@/composables/useSessionAcknowledge'
+
 const specimens = import.meta.glob<boolean, string, Component>(
   '@/components/ui/*/*.specimen.vue',
 )
@@ -90,6 +92,11 @@ const router = createRouter({
       redirect: { name: 'design-foundations-color' },
     },
     {
+      beforeEnter() {
+        const { hasAcknowledged } = useCaseFileAcknowledge()
+
+        if (!hasAcknowledged.value) return { name: 'projects' }
+      },
       component: () => import('@/pages/case-file/CaseFilePage.vue'),
       meta: {
         title: 'VOID',
