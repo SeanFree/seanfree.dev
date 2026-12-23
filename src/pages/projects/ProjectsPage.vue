@@ -11,6 +11,7 @@ import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'
 
 const demos: AsyncComponentLoader[] = [
+  () => import('./components/AnomalyAnimation.vue'),
   () => import('./components/CubeAnimation.vue'),
   () => import('./components/ParticleGridAnimation.vue'),
   () => import('./components/PipelineAnimation.vue'),
