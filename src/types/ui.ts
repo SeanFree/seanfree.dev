@@ -20,6 +20,3 @@ export type UiRampName =
   | 'electric-blue'
   | 'ion-indigo'
   | 'ultra-violet'
-
-export type Numberish = number | `${number}`
-export type Booleanish = boolean | `${true | false}`

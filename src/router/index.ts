@@ -119,10 +119,4 @@ router.beforeEach((to) => {
   document.title = `SEAN FREE // ${to.meta.title}`
 })
 
-router.beforeEach((to, from) => {
-  if (to.path !== from.path) {
-    document.body.dispatchEvent(new Event('route-change'))
-  }
-})
-
 export default router
