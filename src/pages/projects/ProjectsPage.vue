@@ -54,7 +54,7 @@ const selectedDemo = defineAsyncComponent(
     <section class="flex flex-col gap-2 md:gap-4">
       <SectionHeader as="h2" text="prj::FEATURED">
         <template #end>
-          <Icon class="text-primary-strong" name="star" />
+          <Icon class="text-primary-strong" name="asterisk" />
         </template>
       </SectionHeader>
       <FeaturedProject :project="featuredProject" />

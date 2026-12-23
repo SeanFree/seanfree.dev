@@ -132,7 +132,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 
     <Icon
       class="absolute right-2 bottom-2 z-10 size-4 text-primary-softest"
-      name="star"
+      name="asterisk"
     />
   </article>
 </template>

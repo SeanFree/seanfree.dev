@@ -100,7 +100,7 @@ const shader2 = shaders[shaderIndex2]
         text="dev::SAMPLES"
       >
         <template #end>
-          <Icon class="text-primary-strong" name="star" />
+          <Icon class="text-primary-strong" name="asterisk" />
         </template>
       </SectionHeader>
       <component

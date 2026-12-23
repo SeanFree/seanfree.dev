@@ -41,12 +41,12 @@ import TdPalette from '~icons/tdesign/palette'
 import TdSave from '~icons/tdesign/save'
 import TdSearch from '~icons/tdesign/search'
 import TdShare from '~icons/tdesign/share'
-import TdStar1 from '~icons/tdesign/star-1'
 import TdSunny from '~icons/tdesign/sunny'
 import TdTerminalRectable from '~icons/tdesign/terminal-rectangle'
 import TdUpload from '~icons/tdesign/upload'
 import TdVideoCamera from '~icons/tdesign/video-camera'
 
+import Asterisk from '@/assets/icons/asterisk.svg'
 import ClasstabLogo from '@/assets/icons/classtab-logo.svg'
 import FractoidLogo from '@/assets/icons/fractoid-logo.svg'
 import LinkedinLogo from '@/assets/icons/linkedin-logo.svg'
@@ -57,6 +57,7 @@ import TabberLogo from '@/assets/icons/tabber-logo.svg'
 export const icons = {
   activity: TdActivity,
   arrowUpRight: TdArrowRightUp,
+  asterisk: Asterisk,
   camera: TdCamera,
   caretDown: TdChevronDown,
   caretLeft: TdChevronLeft,
@@ -104,7 +105,6 @@ export const icons = {
   search: TdSearch,
   share: TdShare,
   show: TdBrowse,
-  star: TdStar1,
   tabber: TabberLogo,
   terminalRectangle: TdTerminalRectable,
   upload: TdUpload,
