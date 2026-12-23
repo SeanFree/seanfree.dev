@@ -78,7 +78,7 @@ const sideNavItems: PageNavGroup[] = [
           >
             <h4
               class="basis-full text-center font-mono text-xs text-contrast
-                sm:text-left"
+                sm:basis-auto sm:text-left"
             >
               BUILT WITH:
             </h4>
