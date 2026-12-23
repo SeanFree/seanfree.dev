@@ -5,6 +5,7 @@ import TdArrowRightUp from '~icons/tdesign/arrow-right-up'
 import TdBrowse from '~icons/tdesign/browse'
 import TdBrowseOff from '~icons/tdesign/browse-off'
 import TdCamera from '~icons/tdesign/camera'
+import TdCat from '~icons/tdesign/cat'
 import TdCheck from '~icons/tdesign/check'
 import TdCheckCircle from '~icons/tdesign/check-circle'
 import TdChevronDown from '~icons/tdesign/chevron-down'
@@ -61,6 +62,7 @@ export const icons = {
   caretLeft: TdChevronLeft,
   caretRight: TdChevronRight,
   caretUp: TdChevronUp,
+  cat: TdCat,
   check: TdCheck,
   checkCircle: TdCheckCircle,
   classtab: ClasstabLogo,
