@@ -35,7 +35,7 @@ defineSlots<{
     </div>
     <figcaption
       class="flex items-center gap-2 border-t-2 border-t-secondary-strong
-        bg-neutral-softer p-2 font-mono"
+        bg-ground p-2 font-mono"
     >
       <Icon v-if="icon" class="text-primary-strong" name="asterisk" />
       <ConsoleLabel variant="comment">{{ title }}</ConsoleLabel>

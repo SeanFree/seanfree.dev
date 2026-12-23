@@ -27,7 +27,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
 <template>
   <article
     class="relative flex flex-col gap-2 overflow-hidden border-2
-      border-primary-strong bg-neutral-softer p-2 md:gap-4 md:p-4 lg:flex-row"
+      border-primary-strong bg-ground p-2 md:gap-4 md:p-4 lg:flex-row"
     :class="[
       'after:absolute after:right-0 after:bottom-0 after:size-14',
       'after:bg-linear-to-br after:from-transparent after:from-50%',
