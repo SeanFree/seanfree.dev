@@ -92,7 +92,6 @@ const socialLinks: SocialLink[] = [
             color="primary"
             :href="to"
             rel="noopener noreferrer"
-            size="lg"
             :start-icon="icon"
             target="_blank"
             variant="ghost"
