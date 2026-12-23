@@ -21,7 +21,7 @@ export const readThemeColor = (
       values = [...color.lch.values()] as [number, number, number]
       break
     case 'rgb':
-      values = [...color.p3.values()] as [number, number, number]
+      values = [...color.srgb.values()] as [number, number, number]
       break
     default:
       break
