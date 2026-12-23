@@ -62,8 +62,8 @@ const caseFilePhotos = [
         <span class="text-2xl lg:text-3xl xl:text-4xl">A.K.A. "THE VOID"</span>
       </p>
       <p
-        class="self-start border-4 border-danger p-2 font-display text-4xl
-          whitespace-nowrap text-danger outline-4 outline-offset-2
+        class="mb-0 self-start border-4 border-danger p-4 font-display text-4xl
+          whitespace-nowrap text-danger outline-4 -outline-offset-10
           outline-danger md:text-5xl lg:text-6xl xl:text-7xl"
       >
         AT LARGE
@@ -79,7 +79,7 @@ const caseFilePhotos = [
   </section>
   <ChargesCard class="col-span-12 mb-2 md:mb-4" />
   <section class="grid grid-cols-12 gap-2 md:gap-4">
-    <SectionHeader as="h2" class="col-span-12 mb-4" text="case_file::PHOTOS">
+    <SectionHeader as="h2" class="col-span-12 mb-0!" text="case_file::PHOTOS">
       <template #end>
         <Icon class="text-danger" name="cat" />
       </template>
