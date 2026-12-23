@@ -1,10 +1,18 @@
 <script setup lang="ts">
+import { useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
 
 const route = useRoute()
+const main = useTemplateRef('main')
+
+watch(
+  () => route.path,
+  () => main.value?.scrollTo({ top: 0 }),
+  { flush: 'post' },
+)
 </script>
 
 <template>
@@ -15,6 +23,7 @@ const route = useRoute()
     <AppHeader />
 
     <main
+      ref="main"
       class="relative container min-h-0 scroll-y overflow-x-hidden bg-ground
         px-4"
     >
