@@ -84,12 +84,7 @@ const caseFilePhotos = [
   </section>
   <ChargesCard class="col-span-12 mb-2 md:mb-4" />
   <section class="grid grid-cols-12 gap-2 md:gap-4">
-    <SectionHeader
-      as="h2"
-      class="col-span-12 mb-4"
-      text="case_file::PHOTOS"
-      variant="comment"
-    >
+    <SectionHeader as="h2" class="col-span-12 mb-4" text="case_file::PHOTOS">
       <template #end>
         <Icon class="text-danger" name="cat" />
       </template>
