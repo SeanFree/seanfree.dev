@@ -49,6 +49,7 @@ export interface ShaderProgramParams {
   canvas: HTMLCanvasElement | OffscreenCanvas
   fragSource: string
   height?: number
+  image?: TexImageSource
   uniforms?: ShaderProgramUniforms
   vertSource: string
   width?: number
