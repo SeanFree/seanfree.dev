@@ -3,7 +3,7 @@
 
   /* Neutral */
   --color-neutral-softest: var(--color-cinder-50);
-  --color-neutral-softer: var(--color-cinder-200);
+  --color-neutral-softer: var(--color-cinder-100);
   --color-neutral-soft: var(--color-cinder-300);
   --color-neutral: var(--color-cinder-400);
   --color-neutral-strong: var(--color-cinder-500);
@@ -39,7 +39,7 @@
   --color-neutral: var(--color-cinder-600);
   --color-neutral-strong: var(--color-cinder-500);
   --color-neutral-stronger: var(--color-cinder-400);
-  --color-neutral-strongest: var(--color-cinder-200);
+  --color-neutral-strongest: var(--color-cinder-100);
 
   /* Primary */
   --color-primary-softest: var(--color-thermite-orange-800);

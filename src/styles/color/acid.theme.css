@@ -3,7 +3,7 @@
 
   /* Neutral */
   --color-neutral-softest: var(--color-stone-50);
-  --color-neutral-softer: var(--color-stone-200);
+  --color-neutral-softer: var(--color-stone-100);
   --color-neutral-soft: var(--color-stone-300);
   --color-neutral: var(--color-stone-500);
   --color-neutral-strong: var(--color-stone-700);
@@ -38,7 +38,7 @@
   --color-neutral-soft: var(--color-stone-800);
   --color-neutral: var(--color-stone-600);
   --color-neutral-strong: var(--color-stone-400);
-  --color-neutral-stronger: var(--color-stone-200);
+  --color-neutral-stronger: var(--color-stone-100);
   --color-neutral-strongest: var(--color-stone-50);
 
   /* Primary */
