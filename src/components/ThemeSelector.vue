@@ -70,7 +70,7 @@ const options: SelectOption<ThemeName>[] = [
           LIGHT
         </Button>
         <Button
-          aria-label="Dark mode"
+          aria-label="Auto mode"
           size="sm"
           start-icon="contrast"
           type="button"
