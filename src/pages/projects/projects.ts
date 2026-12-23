@@ -25,15 +25,15 @@ export const featuredProject: ProjectItem = {
   logo: 'fractoid',
   previewImages: [
     {
-      altText: '',
+      altText: 'Playlist controls in the fractoid app',
       url: fractoidPreviewPlaylist,
     },
     {
-      altText: '',
+      altText: 'Shader controls in the fractoid app',
       url: fractoidPreviewControls,
     },
     {
-      altText: '',
+      altText: '12-band equalizer in the fractoid app',
       url: fractoidPreviewEq,
     },
   ],
