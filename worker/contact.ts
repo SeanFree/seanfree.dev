@@ -49,14 +49,27 @@ const validate = ({ company, email, message, name }: ContactPayload) =>
   )
 
 const verifyTurnstile = async (token: string, secret: string, ip: string) => {
-  const response = await fetch(siteverifyUrl, {
-    body: JSON.stringify({ remoteip: ip, response: token, secret }),
-    headers: { 'Content-Type': 'application/json' },
-    method: 'POST',
-  })
-  const result = (await response.json()) as { success?: boolean }
+  try {
+    const response = await fetch(siteverifyUrl, {
+      body: JSON.stringify({ remoteip: ip, response: token, secret }),
+      headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
+    })
+    const result = (await response.json()) as {
+      'error-codes'?: string[]
+      success?: boolean
+    }
 
-  return result.success === true
+    if (!result.success) {
+      console.warn('turnstile rejected', result['error-codes'])
+    }
+
+    return result.success === true
+  } catch (error) {
+    console.error('turnstile verification failed', error)
+
+    return false
+  }
 }
 
 const parsePayload = async (request: Request) => {
