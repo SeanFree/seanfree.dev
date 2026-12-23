@@ -100,7 +100,6 @@ const caseFilePhotos = [
       class="col-span-12 aspect-3/4 md:col-span-6 lg:col-span-4"
       :src
       :title
-      variant="outline"
     />
   </section>
   <div
