@@ -26,5 +26,8 @@ export default defineConfig({
       TURNSTILE_SECRET_KEY: bindings.secret(),
     },
     name: 'seanfree-dev',
+    observability: {
+      enabled: true,
+    },
   },
 })
