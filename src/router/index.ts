@@ -89,6 +89,14 @@ const router = createRouter({
       path: '/design',
       redirect: { name: 'design-foundations-color' },
     },
+    {
+      component: () => import('@/pages/case-file/CaseFilePage.vue'),
+      meta: {
+        title: 'VOID',
+      },
+      name: 'case-file',
+      path: '/case-file',
+    },
   ],
 })
 

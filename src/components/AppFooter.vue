@@ -1,12 +1,22 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+
 import type { IconName } from './ui/Icon/icons.ts'
 
 import pkg from '../../package.json'
 import ConsoleLabel from './app/ConsoleLabel.vue'
 import ThemeSelector from './ThemeSelector.vue'
+import Button from './ui/Button/Button.vue'
 import Link from './ui/Link/Link.vue'
 
 const status = import.meta.env.PROD ? 'LIVE' : 'DEV'
+
+const router = useRouter()
+
+const isCaseFileRoute = computed(
+  () => router.currentRoute.value.name === 'case-file',
+)
 
 type SocialLink = {
   icon: IconName
@@ -37,22 +47,38 @@ const socialLinks: SocialLink[] = [
   <footer class="w-full">
     <div
       class="container grid grid-cols-12 items-center gap-2 border-t-2
-        border-t-primary-strong bg-neutral-softest p-2 md:p-4"
+        bg-neutral-softest p-2 md:p-4"
+      :class="{
+        'border-danger': isCaseFileRoute,
+        'border-primary-strong': !isCaseFileRoute,
+      }"
     >
       <span class="col-span-6 flex items-center gap-4 md:col-span-3">
-        <ConsoleLabel as="p" class="mb-0 text-sm" variant="prompt">
-          v{{ pkg.version }}
-        </ConsoleLabel>
-        <p
-          class="mb-0 flex items-center gap-2"
-          :class="{
-            'text-primary-strong': status === 'LIVE',
-            'text-secondary-strong': status === 'DEV',
-          }"
+        <Button
+          v-if="isCaseFileRoute"
+          color="success"
+          size="sm"
+          start-icon="caretLeft"
+          variant="ghost"
+          @click="router.back()"
         >
-          <span aria-hidden="true" class="size-2 animate-pulse bg-current" />
-          {{ status }}
-        </p>
+          RETURN TO SAFETY
+        </Button>
+        <template v-else>
+          <ConsoleLabel as="p" class="mb-0 text-sm" variant="prompt">
+            v{{ pkg.version }}
+          </ConsoleLabel>
+          <p
+            class="mb-0 flex items-center gap-2"
+            :class="{
+              'text-primary-strong': status === 'LIVE',
+              'text-secondary-strong': status === 'DEV',
+            }"
+          >
+            <span aria-hidden="true" class="size-2 animate-pulse bg-current" />
+            {{ status }}
+          </p>
+        </template>
       </span>
 
       <ul

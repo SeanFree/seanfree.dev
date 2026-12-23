@@ -31,8 +31,11 @@ const navLinks = [
   <header class="w-full">
     <div
       class="container flex flex-col items-center justify-between gap-2
-        border-b-2 border-b-primary-strong bg-neutral-softest p-2 md:flex-row
-        md:gap-4 md:p-4"
+        border-b-2 bg-neutral-softest p-2 md:flex-row md:gap-4 md:p-4"
+      :class="{
+        'border-danger': route.name === 'case-file',
+        'border-primary-strong': route.name !== 'case-file',
+      }"
     >
       <h1 class="flex items-center gap-1 font-mono">
         <Icon
