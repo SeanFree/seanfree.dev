@@ -6,7 +6,13 @@ export default {
 
     if (pathname === '/api/contact') return handleContact(request, env)
 
-    const key = decodeURIComponent(pathname.slice(1))
+    let key: string
+
+    try {
+      key = decodeURIComponent(pathname.slice(1))
+    } catch {
+      return new Response(null, { status: 400 })
+    }
 
     // only serve the public prefixes, never arbitrary bucket keys
     if (!/^(documents|images)\//.test(key)) {
