@@ -29,6 +29,7 @@ const submit = () => {
   if (confirmation.value.toLowerCase() !== 'yes') return
 
   setAcknowledged(true)
+  isOpen.value = false
 
   router.push({ name: 'case-file' })
 }
