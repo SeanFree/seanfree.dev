@@ -7,7 +7,6 @@ export interface ExperienceItem {
   dateStart: string
   notes: string[]
   position: string
-  url: string
 }
 
 defineProps<{
