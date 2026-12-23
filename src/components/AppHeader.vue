@@ -47,7 +47,7 @@ const navLinks = [
         </ConsoleLabel>
       </h1>
       <nav>
-        <ul class="flex items-center gap-2">
+        <ul class="flex items-center gap-1 sm:gap-2">
           <li v-for="{ to, label } in navLinks" :key="to">
             <Link
               :active="route.matched.some(({ path }) => path === to)"
