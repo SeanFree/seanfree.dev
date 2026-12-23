@@ -6,7 +6,7 @@ export const dialogStyles = tv({
     content: [
       'fixed inset-0 z-50 m-auto flex size-fit flex-col',
       'max-h-[calc(100dvh-2rem)]',
-      'max-w-[min(42rem,calc(100%-2rem))] min-w-[min(24rem,calc(100%-2rem))]',
+      'max-w-[min(48rem,calc(100%-2rem))] min-w-[min(24rem,calc(100%-2rem))]',
       'border-2 border-neutral-soft bg-neutral-softer',
       'text-base text-neutral-strongest shadow-lg outline-hidden',
       'motion-safe:animate-fade-scale-in',

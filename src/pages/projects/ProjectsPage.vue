@@ -1,17 +1,14 @@
 <script setup lang="ts">
 import { defineAsyncComponent, type AsyncComponentLoader } from 'vue'
-import { useRouter } from 'vue-router'
 
 import { rand } from '@/animation/utils.ts'
 import SectionHeader from '@/components/app/SectionHeader.vue'
-import Button from '@/components/ui/Button/Button.vue'
 import Icon from '@/components/ui/Icon/Icon.vue'
 
+import CaseFileDialog from './components/CaseFileDialog.vue'
 import FeaturedProject from './components/FeaturedProject.vue'
 import ProjectsList from './components/ProjectsList.vue'
 import { featuredProject, projects } from './projects.ts'
-
-const router = useRouter()
 
 const demos: AsyncComponentLoader[] = [
   () => import('./components/CubeAnimation.vue'),
@@ -27,7 +24,11 @@ const selectedDemo = defineAsyncComponent(
 <template>
   <div class="flex flex-col gap-4 py-4">
     <section class="relative flex flex-col items-start gap-4">
-      <SectionHeader as="h2" class="mb-0!" text="prj::HEADER" />
+      <SectionHeader as="h2" class="mb-0!" text="prj::HEADER">
+        <template #end>
+          <CaseFileDialog />
+        </template>
+      </SectionHeader>
       <div
         class="flex w-full flex-col items-center justify-between gap-2 md:gap-4
           lg:flex-row lg:items-start"
@@ -44,14 +45,6 @@ const selectedDemo = defineAsyncComponent(
           </p>
         </div>
         <component :is="selectedDemo" class="shrink" />
-        <Button
-          aria-label="Open [redacted] case file"
-          class="absolute bottom-6 left-2 opacity-35 hover:opacity-100"
-          color="danger"
-          start-icon="cat"
-          variant="ghost"
-          @click="router.push({ name: 'case-file' })"
-        />
       </div>
       <div
         aria-hidden="true"
