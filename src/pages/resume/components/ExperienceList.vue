@@ -22,7 +22,6 @@ const items: ExperienceItem[] = [
       'Architected an interactive policy engine visualization with VueFlow, collaborating with the engines team',
     ],
     position: 'Senior SWE',
-    url: 'https://rialtic.io',
   },
   {
     companyName: 'JumpCloud',
@@ -41,7 +40,6 @@ const items: ExperienceItem[] = [
       'Mentored junior and mid-level engineers, helped with growth plans and objectives, interviewed full-stack candidates',
     ],
     position: 'SWE III → Senior SWE',
-    url: 'https://jumpcloud.com/',
   },
   {
     companyName: 'Thrive',
@@ -55,7 +53,6 @@ const items: ExperienceItem[] = [
       'Developed an OKR management app for Microsoft Teams, with real-time streaming updates using WebSockets',
     ],
     position: 'Fullstack SWE',
-    url: 'https://thrivenextgen.com/',
   },
   {
     companyName: 'Unum',
@@ -72,7 +69,6 @@ const items: ExperienceItem[] = [
       'Built a Vue employer portal for managing insurance policies, working within HIPAA requirements',
     ],
     position: 'SWE I → SWE II',
-    url: 'https://unum.com/',
   },
   {
     companyName: 'Sparq (formerly RSI)',
@@ -89,7 +85,6 @@ const items: ExperienceItem[] = [
       'Built UI for Enterprise Holdings (AngularJS, Google Maps API), led daily production deployments with Jenkins',
     ],
     position: 'Assoc. Consultant → Consultant',
-    url: 'https://teamsparq.com/',
   },
   {
     companyName: 'OSLA (formerly Alison South Marketing)',
@@ -102,7 +97,6 @@ const items: ExperienceItem[] = [
       'Designed sites and logos for new clients in Adobe Illustrator and InVision',
     ],
     position: 'Web Dev',
-    url: 'https://oslaagency.com/',
   },
 ]
 </script>
