@@ -149,5 +149,4 @@ export class Pipeline extends Canvas2DWorker {
   }
 }
 
-// oxlint-disable-next-line no-new
 new Pipeline()

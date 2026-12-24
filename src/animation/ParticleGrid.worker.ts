@@ -206,5 +206,4 @@ class ParticleGrid extends Canvas2DWorker {
   }
 }
 
-// oxlint-disable-next-line no-new
 new ParticleGrid()

@@ -140,5 +140,4 @@ export class Anomaly extends Canvas2DWorker {
   }
 }
 
-// oxlint-disable-next-line no-new
 new Anomaly()
