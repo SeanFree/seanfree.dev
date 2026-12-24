@@ -93,7 +93,9 @@ const shader2 = shaders[shaderIndex2]
         class="h-2 w-full hazard-tape-secondary-strong md:h-4"
       />
     </section>
-    <section class="grid grid-cols-12 gap-4 lg:grid-rows-[auto_1fr_auto]">
+    <section
+      class="grid grid-cols-12 gap-2 md:gap-4 lg:grid-rows-[auto_1fr_auto]"
+    >
       <SectionHeader
         as="h2"
         class="col-span-12 lg:col-span-9 lg:row-start-1"
@@ -122,7 +124,7 @@ const shader2 = shaders[shaderIndex2]
           lg:row-start-3"
       />
     </section>
-    <section class="flex flex-col gap-4">
+    <section class="flex flex-col gap-2">
       <SectionHeader as="h2" text="dev::FEATURED" />
       <FeaturedProject :project="featuredProject" />
     </section>

@@ -23,7 +23,7 @@ const selectedDemo = defineAsyncComponent(
 </script>
 
 <template>
-  <div class="flex flex-col py-2 lg:gap-4 lg:py-4">
+  <div class="flex flex-col gap-4 py-2 lg:py-4">
     <section class="flex flex-col items-start gap-4">
       <SectionHeader as="h2" class="mb-0!" text="prj::HEADER">
         <template #end>

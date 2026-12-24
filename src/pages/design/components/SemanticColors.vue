@@ -8,7 +8,7 @@ import RoleCard from './RoleCard.vue'
 
 <template>
   <section>
-    <SectionHeader as="h2" class="col-span-full" text="color::ROLES" />
+    <SectionHeader as="h2" class="col-span-full mb-4" text="color::ROLES" />
 
     <div class="grid grid-cols-12 grid-rows-2 gap-2 lg:gap-4">
       <RoleCard

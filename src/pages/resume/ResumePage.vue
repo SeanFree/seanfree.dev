@@ -76,7 +76,10 @@ import SkillsCard from './components/SkillsCard.vue'
             web interesting.
           </p>
         </div>
-        <div class="col-span-12 flex flex-col lg:col-span-9 lg:col-start-2">
+        <div
+          class="col-span-12 flex flex-col gap-2 md:gap-4 lg:col-span-9
+            lg:col-start-2"
+        >
           <SectionHeader as="h2" class="col-span-full" text="cv::EXPERIENCE" />
           <ExperienceList />
         </div>
