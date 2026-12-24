@@ -1,0 +1,25 @@
+{
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "tsconfig.json": "tsconfig.*.json, env.d.ts, typed-router.d.ts",
+    "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
+    "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .oxfmt*, .prettier*, prettier*, .editorconfig, wrangler.*"
+  },
+  "editor.codeActionsOnSave": [
+    "source.fixAll.oxc",
+    "source.fixAll.eslint",
+    "source.fixAll.stylelint"
+  ],
+  "editor.formatOnSave": true,
+  "editor.rulers": [80],
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "vue.editor.reactivityVisualization": false,
+  "tailwindCSS.experimental.configFile": {
+    "src/styles/main.css": "src/**"
+  },
+  "tailwindCSS.classFunctions": ["tv"],
+  "[glsl]": {
+    "editor.defaultFormatter": "dbaeumer.vscode-eslint"
+  },
+  "webgl-glsl-editor.diagnostics": false
+}

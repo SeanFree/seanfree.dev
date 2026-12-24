@@ -1,0 +1,61 @@
+[data-theme='voltage'] {
+  --color-ground: var(--color-slate-50);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-slate-50);
+  --color-neutral-softer: var(--color-slate-100);
+  --color-neutral-soft: var(--color-slate-300);
+  --color-neutral: var(--color-slate-500);
+  --color-neutral-strong: var(--color-slate-700);
+  --color-neutral-stronger: var(--color-slate-900);
+  --color-neutral-strongest: var(--color-slate-950);
+
+  /* Primary */
+  --color-primary-softest: var(--color-voltage-yellow-100);
+  --color-primary-softer: var(--color-voltage-yellow-200);
+  --color-primary-soft: var(--color-voltage-yellow-300);
+  --color-primary: var(--color-voltage-yellow-400);
+  --color-primary-strong: var(--color-voltage-yellow-500);
+  --color-primary-stronger: var(--color-voltage-yellow-600);
+  --color-primary-strongest: var(--color-voltage-yellow-700);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-electric-blue-50);
+  --color-secondary-softer: var(--color-electric-blue-100);
+  --color-secondary-soft: var(--color-electric-blue-200);
+  --color-secondary: var(--color-electric-blue-300);
+  --color-secondary-strong: var(--color-electric-blue-400);
+  --color-secondary-stronger: var(--color-electric-blue-500);
+  --color-secondary-strongest: var(--color-electric-blue-600);
+}
+
+[data-theme='voltage-dark'] {
+  --color-ground: var(--color-slate-950);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-slate-950);
+  --color-neutral-softer: var(--color-slate-900);
+  --color-neutral-soft: var(--color-slate-800);
+  --color-neutral: var(--color-slate-600);
+  --color-neutral-strong: var(--color-slate-400);
+  --color-neutral-stronger: var(--color-slate-100);
+  --color-neutral-strongest: var(--color-slate-50);
+
+  /* Primary */
+  --color-primary-softest: var(--color-voltage-yellow-700);
+  --color-primary-softer: var(--color-voltage-yellow-600);
+  --color-primary-soft: var(--color-voltage-yellow-500);
+  --color-primary: var(--color-voltage-yellow-400);
+  --color-primary-strong: var(--color-voltage-yellow-300);
+  --color-primary-stronger: var(--color-voltage-yellow-200);
+  --color-primary-strongest: var(--color-voltage-yellow-100);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-electric-blue-700);
+  --color-secondary-softer: var(--color-electric-blue-600);
+  --color-secondary-soft: var(--color-electric-blue-500);
+  --color-secondary: var(--color-electric-blue-400);
+  --color-secondary-strong: var(--color-electric-blue-300);
+  --color-secondary-stronger: var(--color-electric-blue-200);
+  --color-secondary-strongest: var(--color-electric-blue-100);
+}

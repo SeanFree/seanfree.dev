@@ -1,0 +1,61 @@
+[data-theme='thermite'] {
+  --color-ground: var(--color-cinder-50);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-cinder-50);
+  --color-neutral-softer: var(--color-cinder-100);
+  --color-neutral-soft: var(--color-cinder-300);
+  --color-neutral: var(--color-cinder-400);
+  --color-neutral-strong: var(--color-cinder-500);
+  --color-neutral-stronger: var(--color-cinder-700);
+  --color-neutral-strongest: var(--color-cinder-900);
+
+  /* Primary */
+  --color-primary-softest: var(--color-thermite-orange-100);
+  --color-primary-softer: var(--color-thermite-orange-200);
+  --color-primary-soft: var(--color-thermite-orange-300);
+  --color-primary: var(--color-thermite-orange-400);
+  --color-primary-strong: var(--color-thermite-orange-500);
+  --color-primary-stronger: var(--color-thermite-orange-600);
+  --color-primary-strongest: var(--color-thermite-orange-700);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-ion-indigo-50);
+  --color-secondary-softer: var(--color-ion-indigo-100);
+  --color-secondary-soft: var(--color-ion-indigo-200);
+  --color-secondary: var(--color-ion-indigo-300);
+  --color-secondary-strong: var(--color-ion-indigo-400);
+  --color-secondary-stronger: var(--color-ion-indigo-500);
+  --color-secondary-strongest: var(--color-ion-indigo-600);
+}
+
+[data-theme='thermite-dark'] {
+  --color-ground: var(--color-cinder-950);
+
+  /* Neutral */
+  --color-neutral-softest: var(--color-cinder-950);
+  --color-neutral-softer: var(--color-cinder-900);
+  --color-neutral-soft: var(--color-cinder-800);
+  --color-neutral: var(--color-cinder-600);
+  --color-neutral-strong: var(--color-cinder-400);
+  --color-neutral-stronger: var(--color-cinder-100);
+  --color-neutral-strongest: var(--color-cinder-50);
+
+  /* Primary */
+  --color-primary-softest: var(--color-thermite-orange-800);
+  --color-primary-softer: var(--color-thermite-orange-700);
+  --color-primary-soft: var(--color-thermite-orange-600);
+  --color-primary: var(--color-thermite-orange-500);
+  --color-primary-strong: var(--color-thermite-orange-400);
+  --color-primary-stronger: var(--color-thermite-orange-300);
+  --color-primary-strongest: var(--color-thermite-orange-200);
+
+  /* Secondary */
+  --color-secondary-softest: var(--color-ion-indigo-700);
+  --color-secondary-softer: var(--color-ion-indigo-600);
+  --color-secondary-soft: var(--color-ion-indigo-500);
+  --color-secondary: var(--color-ion-indigo-400);
+  --color-secondary-strong: var(--color-ion-indigo-300);
+  --color-secondary-stronger: var(--color-ion-indigo-200);
+  --color-secondary-strongest: var(--color-ion-indigo-100);
+}

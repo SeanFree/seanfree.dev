@@ -1,43 +1,37 @@
 @import 'tailwindcss';
-@import './colors.css';
-@import './themes/index.css';
+@import './color/index.css';
 @import './typography.css';
 @import './utilities.css';
+@import './animations.css';
+@import './patterns.css';
 
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
 
+@utility text-contrast {
+  @apply text-black dark:text-white;
+}
+
+/* Because tailwind weirdly doesn't include this */
+@utility list-square {
+  list-style-type: square;
+}
+
 @layer base {
   html,
   body {
-    @apply bg-app text-neutral-strong overflow-hidden font-sans;
-
-    font-size: 16px;
+    @apply overflow-hidden bg-ground font-sans text-neutral-strong;
   }
 
-  body * {
+  body {
     @apply text-sm md:text-base;
   }
 
-  a,
-  button {
-    @apply clickable;
-  }
-
-  a[data-color='primary'] {
-    @apply text-primary hover:text-primary-strong focusable hover:underline;
-  }
-
-  a[data-color='secondary'],
-  a:not([data-color]) {
-    @apply text-secondary hover:text-secondary-strong focusable-secondary hover:underline;
-  }
-
   p {
-    @apply leading-6;
+    @apply mb-2;
   }
 
   *::selection {
-    @apply bg-primary-soft text-neutral-strong;
+    @apply bg-secondary-softer;
   }
 }

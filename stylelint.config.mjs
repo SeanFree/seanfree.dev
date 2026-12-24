@@ -1,9 +1,12 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-tailwindcss'],
+  plugins: ['stylelint-order'],
   rules: {
-    'import-notation': null,
     'custom-property-pattern': null,
+    'hue-degree-notation': null,
+    'import-notation': null,
+    'lightness-notation': null,
     'nesting-selector-no-missing-scoping-root': null,
   },
 }

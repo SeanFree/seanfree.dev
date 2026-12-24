@@ -1,0 +1,8 @@
+<svg class="codepen-logo-badge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 38">
+  <mask id="codepen-cutout">
+    <circle cx="19" cy="19" r="19" fill="white" />
+    <path stroke="black" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"
+      d="M8.11,22.81l11,7.3,11-7.3v-7.4l-11-7.3-11,7.3v7.4ZM30.11,22.81l-11-7.4-11,7.4M8.11,15.41l11,7.3,11-7.3M19.11,8.11v7.3M19.11,22.81v7.3" />
+  </mask>
+  <circle cx="19" cy="19" r="19" fill="currentColor" mask="url(#codepen-cutout)" />
+</svg>
