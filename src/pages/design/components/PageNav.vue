@@ -112,7 +112,7 @@ const groups = computed<PageNavGroup[]>(() =>
               :aria-labelledby="
                 group.label ? `PageNav-${id}-${group.label}` : undefined
               "
-              class="flex flex-col gap-1"
+              class="flex flex-col"
             >
               <li
                 v-for="(item, j) in group.items"
