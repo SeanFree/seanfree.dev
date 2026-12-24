@@ -6,6 +6,7 @@ precision mediump int;
 uniform float uTime;
 uniform vec3 uColorPrimary;
 uniform vec3 uColorSecondary;
+uniform vec2 uSeed;
 
 #include "./psrdnoise.glsl"
 #include "./dither.glsl"
@@ -13,7 +14,7 @@ uniform vec3 uColorSecondary;
 out vec4 fragColor;
 
 void main() {
-  vec2 pos = gl_FragCoord.xy / 2048.0f;
+  vec2 pos = gl_FragCoord.xy / 2048.0f + uSeed;
   float a = uTime * 0.0002f;
   float n = 0.0f;
   vec3 g;

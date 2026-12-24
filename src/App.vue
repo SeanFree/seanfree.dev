@@ -4,6 +4,7 @@ import { TooltipProvider } from 'reka-ui'
 import { useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
+import AppBackground from './components/AppBackground.vue'
 import AppFooter from './components/AppFooter.vue'
 import AppHeader from './components/AppHeader.vue'
 import IdentIntro from './components/IdentIntro.vue'
@@ -24,6 +25,8 @@ watch(
 </script>
 
 <template>
+  <AppBackground />
+
   <TooltipProvider :delay-duration="100" ignore-non-keyboard-focus>
     <IdentIntro
       v-if="!hasSeenIntro && prefersReducedMotion !== 'reduce'"
@@ -31,8 +34,8 @@ watch(
     />
 
     <div
-      class="relative z-10 grid h-dvh w-screen grid-cols-1
-        grid-rows-[auto_1fr_auto]"
+      class="relative z-10 mx-auto grid h-dvh w-full max-w-360 grid-cols-1
+        grid-rows-[auto_1fr_auto] border-neutral-soft min-[91rem]:border-x-2"
     >
       <AppHeader />
 
