@@ -26,7 +26,7 @@ defineProps<{
           <div class="flex items-start gap-2">
             <Icon
               v-if="project.logo"
-              class="size-8 md:size-10"
+              class="size-7 md:size-8"
               :class="{
                 'text-primary-strong': project.logo === 'seanfree',
               }"

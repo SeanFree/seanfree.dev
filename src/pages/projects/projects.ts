@@ -1,3 +1,5 @@
+import type { IconName } from '@/components/ui/Icon/icons'
+
 import fractoidPreviewControls from '/fractoid/fractoid-controls.webp?url'
 import fractoidPreviewEq from '/fractoid/fractoid-eq.webp?url'
 import fractoidPreviewPlaylist from '/fractoid/fractoid-playlist.webp?url'
@@ -9,7 +11,7 @@ export interface GalleryImage {
 
 export interface ProjectItem {
   description: string
-  logo?: 'fractoid' | 'seanfree' | 'classtab' | 'tabber'
+  logo?: IconName
   previewImages?: GalleryImage[]
   sourceUrl?: string
   startYear: number
@@ -57,6 +59,7 @@ export const projects: ProjectItem[] = [
   {
     description:
       'A wearable waypoint finder on a Waveshare ESP32-S3 touch watch, with a compass and GPS that point an on-screen arrow at a saved target. Set waypoints by double-tap or over Bluetooth from a phone',
+    logo: 'waypoint',
     startYear: 2026,
     status: 'PLANNING',
     tags: ['C++', 'ESP32', 'Embedded', 'Bluetooth'],

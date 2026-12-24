@@ -53,6 +53,7 @@ import LinkedinLogo from '@/assets/icons/linkedin-logo.svg'
 import NpmLogo from '@/assets/icons/npm-logo.svg'
 import SeanFreeLogo from '@/assets/icons/seanfree-logo.svg'
 import TabberLogo from '@/assets/icons/tabber-logo.svg'
+import WaypointLogo from '@/assets/icons/waypoint-logo.svg'
 
 export const icons = {
   activity: TdActivity,
@@ -109,6 +110,7 @@ export const icons = {
   terminalRectangle: TdTerminalRectable,
   upload: TdUpload,
   warning: TdErrorTriangle,
+  waypoint: WaypointLogo,
 } as const
 
 export type IconName = keyof typeof icons
