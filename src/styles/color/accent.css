@@ -1,0 +1,4 @@
+@theme inline {
+  --color-focus: var(--color-info-strong);
+  --color-overlay: color-mix(in oklab, var(--color-ground) 80%, transparent);
+}

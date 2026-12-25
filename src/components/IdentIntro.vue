@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
   <div
     ref="container"
     aria-hidden="true"
-    class="fixed inset-0 z-50 overflow-hidden"
+    class="fixed inset-0 z-splash overflow-hidden"
   >
     <div
       v-if="stage !== 'reveal'"
@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
         <p
           class="mb-0 font-wildcard text-7xl md:text-8xl"
           :class="[
-            stage === 'confirmed' ? 'text-primary-strong' : 'text-contrast',
+            stage === 'confirmed' ? 'text-primary' : 'text-contrast',
             { 'barcode-print': stage !== 'logo' },
           ]"
         >
@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <ConsoleLabel as="p" class="mb-0 text-sm md:text-base">
+      <ConsoleLabel as="p" class="mb-0 body-md">
         {{ stage === 'confirmed' ? 'IDENT CONFIRMED' : 'SCANNING IDENT' }}
       </ConsoleLabel>
     </div>

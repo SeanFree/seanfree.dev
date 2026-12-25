@@ -57,14 +57,14 @@ const caseFilePhotos = [
         </template>
       </SectionHeader>
       <p class="mb-0 font-mono text-contrast">CASE_SXF-0001</p>
-      <p class="flex flex-col gap-2 font-display text-contrast">
-        <span class="text-5xl lg:text-6xl xl:text-7xl">BAXTER</span>
-        <span class="text-2xl lg:text-3xl xl:text-4xl">A.K.A. "THE VOID"</span>
+      <p class="flex flex-col gap-2 text-contrast">
+        <span class="display-md">BAXTER</span>
+        <span class="heading-lg">A.K.A. "THE VOID"</span>
       </p>
       <p
-        class="mb-0 self-start border-4 border-danger p-4 font-display text-4xl
+        class="mb-0 self-start border-4 border-danger p-4 display-sm
           whitespace-nowrap text-danger outline-4 -outline-offset-10
-          outline-danger md:text-5xl lg:text-6xl xl:text-7xl"
+          outline-danger"
       >
         AT LARGE
       </p>

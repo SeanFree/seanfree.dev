@@ -39,7 +39,7 @@ if (import.meta.env.DEV && !text && !slots.default) {
     <span
       v-if="divider"
       aria-hidden="true"
-      class="block h-0.5 w-full bg-neutral"
+      class="block h-0.5 w-full bg-neutral-softer"
     />
     <slot name="end">
       <div aria-hidden="true" class="flex items-center">

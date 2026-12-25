@@ -3,9 +3,14 @@
 @import './thermite.theme.css';
 @import './voltage.theme.css';
 @import './status.css';
+@import './accent.css';
+@import './border.css';
+@import './text.css';
 
 @theme reference {
   --color-ground: currentcolor;
+  --color-surface: currentcolor;
+  --color-surface-raised: currentcolor;
   --color-neutral-softest: currentcolor;
   --color-neutral-softer: currentcolor;
   --color-neutral-soft: currentcolor;

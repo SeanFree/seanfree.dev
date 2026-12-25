@@ -9,7 +9,7 @@ import Card from '@/components/ui/Card/Card.vue'
     <template #header>
       <h3 class="flex justify-between gap-2 font-mono">
         <ConsoleLabel as="span" variant="comment">BOOKING PHOTOS</ConsoleLabel>
-        <span class="text-neutral-strong">[2023]</span>
+        <span class="text-muted">[2023]</span>
       </h3>
     </template>
     <div class="flex flex-col gap-2 md:flex-row md:gap-4">

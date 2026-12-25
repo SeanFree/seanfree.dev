@@ -37,6 +37,18 @@ const sideNavItems: PageNavGroup[] = [
         label: 'TYPOGRAPHY',
         to: { name: 'design-foundations-typography' },
       },
+      {
+        label: 'PATTERNS',
+        to: { name: 'design-foundations-patterns' },
+      },
+      {
+        label: 'STATES',
+        to: { name: 'design-foundations-states' },
+      },
+      {
+        label: 'MOTION & LAYERS',
+        to: { name: 'design-foundations-motion-layers' },
+      },
     ],
     label: 'FOUNDATIONS',
   },
@@ -55,15 +67,12 @@ const sideNavItems: PageNavGroup[] = [
         <div
           class="col-span-full mb-2 flex flex-col sm:col-span-6 sm:row-span-2"
         >
-          <h3
-            class="text-center font-display text-5xl text-primary-strong
-              sm:text-left md:text-6xl lg:text-7xl"
-          >
+          <h3 class="text-center display-md text-primary sm:text-left">
             DESIGN
           </h3>
           <div
-            class="mt-2 flex flex-col gap-1 text-center font-sans text-sm
-              text-contrast sm:text-left md:mt-auto md:text-base lg:text-xl"
+            class="mt-2 flex flex-col gap-1 text-center font-sans body-md
+              text-contrast sm:text-left md:mt-auto lg:text-xl"
           >
             <p>Tokens, components and patterns behind seanfree.dev.</p>
             <p>Inspired by Neo-Brutalism and Acid Graphics.</p>
@@ -103,7 +112,7 @@ const sideNavItems: PageNavGroup[] = [
           >
             <span
               class="inline-flex items-center justify-center gap-1 bg-ground p-2
-                font-mono text-xs whitespace-nowrap text-primary-strong md:gap-2
+                font-mono text-xs whitespace-nowrap text-primary md:gap-2
                 md:p-2"
             >
               <Icon name="terminalRectangle" size="lg" />
@@ -158,7 +167,7 @@ const sideNavItems: PageNavGroup[] = [
       <SectionHeader aria-hidden="true" as="h2" class="sr-only" text="DOCS" />
       <PageNav
         as="RouterLink"
-        class="sticky top-0 z-10 self-start bg-ground lg:top-4 lg:block"
+        class="sticky top-0 z-sticky self-start bg-ground lg:top-4 lg:block"
         color="primary"
         :items="sideNavItems"
       />

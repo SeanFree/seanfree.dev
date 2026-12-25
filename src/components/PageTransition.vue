@@ -80,7 +80,8 @@ onBeforeUnmount(() => {
   <div
     ref="container"
     aria-hidden="true"
-    class="pointer-events-none relative z-20 container min-h-0 overflow-hidden"
+    class="pointer-events-none relative z-transition container min-h-0
+      overflow-hidden"
   >
     <canvas
       ref="canvas"
@@ -93,8 +94,8 @@ onBeforeUnmount(() => {
         hazard-tape-danger"
     >
       <span
-        class="flex items-center gap-2 bg-ground px-3 py-2 font-display text-lg
-          text-danger md:gap-4 md:text-5xl"
+        class="flex items-center gap-2 bg-ground px-3 py-2 heading-2xl
+          text-danger md:gap-4"
       >
         <Icon class="size-6 md:size-12" name="warning" />
         CLASSIFIED

@@ -6,7 +6,7 @@
   --state-layer-color: --value(
     --color-*,
     [color],
-    --default(var(--color-neutral-softest))
+    --default(var(--color-ground))
   );
   --state-layer-hover-opacity: 15%;
   --state-layer-active-opacity: 30%;
@@ -19,15 +19,15 @@
 }
 
 @utility focus-ring {
-  @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-info-strong;
+  @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
 @utility peer-focus-ring {
-  @apply peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-info-strong;
+  @apply peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus;
 }
 
 @utility scrollable {
-  scrollbar-color: var(--color-neutral-soft) transparent;
+  scrollbar-color: var(--color-neutral-softest) transparent;
   scrollbar-width: thin;
 }
 

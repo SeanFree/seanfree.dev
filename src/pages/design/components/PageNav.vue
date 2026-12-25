@@ -51,7 +51,7 @@ const groups = computed<PageNavGroup[]>(() =>
 <template>
   <nav>
     <ul
-      class="flex gap-2 border-b-2 border-neutral-soft py-2 lg:flex-col lg:gap-0
+      class="flex gap-2 border-b-2 border-subtle py-2 lg:flex-col lg:gap-0
         lg:border-b-0 lg:py-0"
     >
       <template v-if="isLg">
@@ -97,7 +97,7 @@ const groups = computed<PageNavGroup[]>(() =>
           <Popover :padded="false">
             <template #trigger>
               <Button
-                class="group data-[state=open]:text-primary-strong"
+                class="group data-[state=open]:text-primary"
                 variant="ghost"
               >
                 {{ group.label }}

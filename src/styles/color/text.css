@@ -1,0 +1,16 @@
+@theme inline {
+  --text-color-subtle: var(--color-neutral-soft);
+  --text-color-muted: var(--color-neutral);
+  --text-color-default: var(--color-neutral-stronger);
+  --text-color-accented: var(--color-neutral-strongest);
+  --text-color-primary: var(--color-primary-strong);
+  --text-color-secondary: var(--color-secondary-strong);
+  --text-color-danger: var(--color-danger-strong);
+  --text-color-warning: var(--color-warning-strong);
+  --text-color-success: var(--color-success-strong);
+  --text-color-info: var(--color-info-strong);
+}
+
+@utility text-contrast {
+  @apply text-black dark:text-white;
+}

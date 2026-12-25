@@ -83,7 +83,7 @@ const headings: {
     </ul>
     <table class="w-full whitespace-nowrap">
       <thead>
-        <tr class="border-b border-b-neutral-soft">
+        <tr class="border-b border-b-neutral-softest">
           <th
             v-for="{ key, label } in headings"
             :key
@@ -97,15 +97,14 @@ const headings: {
         <tr
           v-for="row in fontFamilies"
           :key="row.name"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
           <td
             v-for="{ key } in headings"
             :key
             class="min-w-20 px-4 py-3 text-contrast first:pl-2"
             :class="{
-              'font-display text-2xl':
-                key === 'example' && row.shortName === 'display',
+              'heading-md': key === 'example' && row.shortName === 'display',
               'font-sans': key === 'example' && row.shortName === 'sans',
               'font-mono text-sm':
                 key === 'example' && row.shortName === 'mono',
@@ -115,7 +114,7 @@ const headings: {
           >
             <div v-if="key === 'name'" class="flex flex-col gap-1">
               <span class="text-contrast">{{ row.name }}</span>
-              <span class="text-primary-strong uppercase">
+              <span class="text-primary uppercase">
                 {{ row.shortName }}
               </span>
             </div>

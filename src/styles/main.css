@@ -2,15 +2,12 @@
 @import './color/index.css';
 @import './typography.css';
 @import './utilities.css';
+@import './layers.css';
 @import './animations.css';
 @import './patterns.css';
 
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
-
-@utility text-contrast {
-  @apply text-black dark:text-white;
-}
 
 /* Because tailwind weirdly doesn't include this */
 @utility list-square {
@@ -20,11 +17,11 @@
 @layer base {
   html,
   body {
-    @apply overflow-hidden bg-ground font-sans text-neutral-strong;
+    @apply overflow-hidden bg-ground font-sans text-default;
   }
 
   body {
-    @apply text-sm md:text-base;
+    @apply body-md;
   }
 
   p {

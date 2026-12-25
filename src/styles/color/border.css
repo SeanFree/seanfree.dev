@@ -1,0 +1,10 @@
+@theme inline {
+  --border-color-subtle: var(--color-neutral-softest);
+  --border-color-muted: var(--color-neutral-softer);
+  --border-color-default: var(--color-neutral);
+  --border-color-accented: var(--color-neutral-strong);
+  --ring-color-subtle: var(--color-neutral-softest);
+  --ring-color-muted: var(--color-neutral-softer);
+  --ring-color-default: var(--color-neutral);
+  --ring-color-accented: var(--color-neutral-strong);
+}

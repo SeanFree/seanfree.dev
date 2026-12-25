@@ -20,8 +20,8 @@ defineProps<{
     >
       <article class="flex flex-col gap-2">
         <h3
-          class="flex flex-wrap items-center justify-between gap-2 font-display
-            text-lg text-secondary-strong md:text-xl lg:text-2xl"
+          class="flex flex-wrap items-center justify-between gap-2 heading-md
+            text-secondary"
         >
           <div class="flex items-start gap-2">
             <Icon
@@ -53,7 +53,7 @@ defineProps<{
             <li
               v-for="tag in project.tags"
               :key="tag"
-              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-subtle bg-surface px-2 py-1 text-sm"
             >
               {{ tag }}
             </li>

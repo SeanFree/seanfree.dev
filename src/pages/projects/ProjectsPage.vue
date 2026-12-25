@@ -35,12 +35,7 @@ const selectedDemo = defineAsyncComponent(
           lg:flex-row lg:items-start"
       >
         <div class="flex flex-col self-stretch text-center lg:text-left">
-          <h3
-            class="col-span-8 font-display text-3xl text-primary-strong
-              sm:text-5xl md:text-7xl"
-          >
-            PROJECTS
-          </h3>
+          <h3 class="col-span-8 display-md text-primary">PROJECTS</h3>
           <p class="text-base text-contrast sm:text-lg md:text-xl">
             A collection of personal projects and creative coding experiments.
           </p>

@@ -11,27 +11,27 @@ type SkillItem = {
 const skillItems: SkillItem[] = [
   {
     label: 'FRONTEND',
-    labelClass: 'text-primary-strong',
+    labelClass: 'text-primary',
     values: ['Vue', 'React', 'TypeScript', 'Tailwind', 'SCSS'],
   },
   {
     label: 'BACKEND',
-    labelClass: 'text-secondary-strong',
+    labelClass: 'text-secondary',
     values: ['Node.js', 'Golang', 'Java'],
   },
   {
     label: 'DATABASE',
-    labelClass: 'text-info-strong',
+    labelClass: 'text-info',
     values: ['PostgreSQL', 'SQL Server', 'Mongo'],
   },
   {
     label: 'GRAPHICS',
-    labelClass: 'text-success-strong',
+    labelClass: 'text-success',
     values: ['WebGL', 'GLSL', 'Three.js'],
   },
   {
     label: 'DEPLOYMENTS',
-    labelClass: 'text-danger-strong',
+    labelClass: 'text-danger',
     values: [
       'AWS',
       'Cloudflare',
@@ -43,7 +43,7 @@ const skillItems: SkillItem[] = [
   },
   {
     label: 'TESTING',
-    labelClass: 'text-warning-strong',
+    labelClass: 'text-warning',
     values: ['Vitest', 'Jest', 'Mocha', 'Jasmine', 'Playwright', 'Cypress'],
   },
 ]
@@ -60,13 +60,13 @@ const skillItems: SkillItem[] = [
         :key="label"
         class="flex flex-col gap-2"
       >
-        <dt :class="labelClass">{{ label }}</dt>
+        <dt class="font-bold" :class="labelClass">{{ label }}</dt>
         <dd class="flex flex-wrap gap-1 md:gap-2">
           <span
             v-for="value in values"
             :key="value"
-            class="border-2 border-neutral bg-neutral-softer px-2 py-1 text-xs
-              text-contrast md:text-sm"
+            class="border-2 border-subtle bg-surface px-2 py-1 body-sm
+              text-contrast"
           >
             {{ value }}
           </span>

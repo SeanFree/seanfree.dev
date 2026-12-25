@@ -11,7 +11,7 @@ import ContactDialog from './ContactDialog.vue'
     <ConsoleLabel as="h2" class="*:text-ground" variant="comment">
       STATUS
     </ConsoleLabel>
-    <p class="flex flex-col font-display text-4xl text-ground">
+    <p class="flex flex-col heading-xl text-ground">
       <span>OPEN</span>
       <span>TO</span>
       <span>WORK</span>

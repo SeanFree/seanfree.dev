@@ -30,7 +30,7 @@ const peakContrast = computed(() =>
 </script>
 
 <template>
-  <tr class="border-b-2 border-b-neutral-soft font-mono text-sm">
+  <tr class="border-b-2 border-b-neutral-softest font-mono text-sm">
     <td class="min-w-36 py-3 pr-4 pl-2 text-contrast uppercase">
       {{ rampName.replace('-', ' ') }}
     </td>

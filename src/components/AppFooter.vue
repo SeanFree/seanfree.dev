@@ -46,8 +46,8 @@ const socialLinks: SocialLink[] = [
 <template>
   <footer class="w-full">
     <div
-      class="container grid grid-cols-12 items-center gap-2 border-t-2
-        bg-neutral-softest p-2 md:p-4"
+      class="container grid grid-cols-12 items-center gap-2 border-t-2 bg-ground
+        p-2 md:p-4"
       :class="{
         'border-danger': isCaseFileRoute,
         'border-primary-strong': !isCaseFileRoute,
@@ -71,8 +71,8 @@ const socialLinks: SocialLink[] = [
           <p
             class="mb-0 flex items-center gap-2"
             :class="{
-              'text-primary-strong': status === 'LIVE',
-              'text-secondary-strong': status === 'DEV',
+              'text-primary': status === 'LIVE',
+              'text-secondary': status === 'DEV',
             }"
           >
             <span aria-hidden="true" class="size-2 animate-pulse bg-current" />

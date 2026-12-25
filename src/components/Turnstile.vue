@@ -59,11 +59,7 @@ defineExpose({ reset })
 <template>
   <div>
     <div ref="container" />
-    <p
-      v-if="failed"
-      class="mb-0 font-mono text-sm text-danger-strong"
-      role="alert"
-    >
+    <p v-if="failed" class="mb-0 font-mono text-sm text-danger" role="alert">
       Couldn't verify that you're human. Turn off any ad blocker for this page,
       then close and reopen this form. Your message will be kept.
     </p>

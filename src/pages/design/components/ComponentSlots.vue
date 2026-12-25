@@ -22,7 +22,7 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
     <SectionHeader as="h4" :text="`${name}::SLOTS`" />
     <table class="w-full">
       <thead>
-        <tr class="border-b-2 border-b-neutral-soft">
+        <tr class="border-b-2 border-b-neutral-softest">
           <th
             v-for="label in headings"
             :key="label"
@@ -37,19 +37,19 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
         <tr
           v-for="slot in items"
           :key="slot.name"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
-          <td class="px-4 py-3 align-top text-neutral-strongest first:pl-2">
+          <td class="px-4 py-3 align-top text-accented first:pl-2">
             <span class="font-bold whitespace-nowrap">#{{ slot.name }}</span>
             <p
               v-if="slot.description"
-              class="mt-1 font-sans text-xs text-neutral-strong"
+              class="mt-1 font-sans text-xs text-muted"
             >
               {{ slot.description }}
             </p>
           </td>
           <td class="px-4 py-3 align-top">
-            <code class="text-xs wrap-break-word text-info-stronger">
+            <code class="text-xs wrap-break-word text-info">
               {{ slot.type }}
             </code>
           </td>
@@ -63,7 +63,7 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
               size="sm"
               @update:model-value="emit('update', slot.name, $event ?? '')"
             />
-            <span v-else class="text-xs text-neutral-strong">—</span>
+            <span v-else class="text-xs text-muted">—</span>
           </td>
         </tr>
       </tbody>

@@ -16,7 +16,7 @@ const headings = ['EVENT', 'TYPE']
     <SectionHeader as="h4" :text="`${name}::EVENTS`" />
     <table class="w-full">
       <thead>
-        <tr class="border-b-2 border-b-neutral-soft">
+        <tr class="border-b-2 border-b-neutral-softest">
           <th
             v-for="label in headings"
             :key="label"
@@ -31,19 +31,19 @@ const headings = ['EVENT', 'TYPE']
         <tr
           v-for="event in items"
           :key="event.name"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
           <td class="px-4 py-3 align-top text-contrast first:pl-2">
             <span class="font-bold whitespace-nowrap">@{{ event.name }}</span>
             <p
               v-if="event.description"
-              class="mt-1 font-sans text-xs text-neutral-strong"
+              class="mt-1 font-sans text-xs text-muted"
             >
               {{ event.description }}
             </p>
           </td>
           <td class="px-4 py-3 align-top">
-            <code class="text-xs wrap-break-word text-info-stronger">
+            <code class="text-xs wrap-break-word text-info">
               {{ event.type }}
             </code>
           </td>

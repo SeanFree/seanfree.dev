@@ -27,7 +27,7 @@ import Card from '@/components/ui/Card/Card.vue'
         />
       </span>
       <span class="flex justify-between gap-2 text-sm">
-        <span class="text-neutral-stronger">LEVEL 9/10</span>
+        <span class="text-default">LEVEL 9/10</span>
         <span class="text-right text-danger">DANGEROUSLY CUTE</span>
       </span>
     </p>

@@ -38,7 +38,7 @@ const submit = () => {
 <template>
   <Button
     aria-label="Open [redacted] case file"
-    class="p-1! text-primary-strong"
+    class="p-1! text-primary"
     color="danger"
     size="sm"
     start-icon="cat"
@@ -48,10 +48,7 @@ const submit = () => {
 
   <Dialog v-model:open="isOpen">
     <template #title>
-      <h3
-        class="flex items-center gap-2 font-display text-4xl text-danger
-          md:text-5xl lg:text-6xl"
-      >
+      <h3 class="flex items-center gap-2 display-sm text-danger">
         <Icon class="size-10 md:size-13 lg:size-16" name="warning" />
         DANGER
       </h3>

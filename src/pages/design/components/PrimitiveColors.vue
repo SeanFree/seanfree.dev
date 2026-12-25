@@ -11,8 +11,10 @@ import ColorRow from './ColorRow.vue'
 const chromaticRamps: UiRampName[] = [
   'flare-red',
   'thermite-orange',
+  'sodium-amber',
   'voltage-yellow',
   'acid-green',
+  'reagent-green',
   'isotope-green',
   'coolant-cyan',
   'electric-blue',
@@ -32,7 +34,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
     <div aria-label="Color ramps" class="scroll-x focus-ring" role="region">
       <table class="mb-8 w-full whitespace-nowrap">
         <thead>
-          <tr class="border-b-2 border-b-neutral-soft">
+          <tr class="border-b-2 border-b-neutral-softest">
             <th
               v-for="heading in headings"
               :key="heading"
@@ -52,7 +54,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
         <tbody>
           <tr>
             <th
-              class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
+              class="border-b-2 border-b-neutral-softest bg-surface p-2
                 text-left font-mono text-xs text-contrast"
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"
@@ -70,7 +72,7 @@ const headings = computed(() => ['NAME', 'HUE', 'PEAK C'])
         <tbody>
           <tr>
             <th
-              class="border-b-2 border-b-neutral-soft bg-neutral-softer p-2
+              class="border-b-2 border-b-neutral-softest bg-surface p-2
                 text-left font-mono text-xs text-contrast"
               :colspan="headings.length + rampLevels.length"
               scope="rowgroup"

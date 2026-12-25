@@ -153,7 +153,7 @@ watch(open, (isOpen) => {
       <p
         v-if="status === 'error'"
         aria-live="polite"
-        class="font-mono text-sm text-danger-strong"
+        class="font-mono text-sm text-danger"
       >
         Something went wrong sending that. Please try again in a moment.
       </p>

@@ -35,10 +35,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
     ]"
   >
     <div class="flex flex-col gap-2 md:gap-4 lg:order-2 lg:basis-2/3">
-      <h3
-        class="flex items-center gap-2 heading-lg text-primary-strong
-          md:heading-xl lg:heading-2xl"
-      >
+      <h3 class="flex items-center gap-2 heading-2xl text-primary">
         <Icon
           v-if="project.logo"
           class="size-12 md:size-14 lg:size-16"
@@ -75,7 +72,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
             <span
               v-for="tag in project.tags"
               :key="tag"
-              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-subtle bg-surface px-2 py-1 text-sm"
             >
               {{ tag }}
             </span>
@@ -117,7 +114,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       <figure
         v-for="(image, i) in images"
         :key="image.url"
-        class="aspect-video overflow-hidden border-2 border-neutral
+        class="aspect-video overflow-hidden border-2 border-subtle
           lg:aspect-auto"
         :class="figureLayout[i]"
       >
@@ -131,7 +128,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
     </div>
 
     <Icon
-      class="absolute right-2 bottom-2 z-10 size-4 text-primary-softest"
+      class="absolute right-2 bottom-2 z-10 size-4 text-ground"
       name="asterisk"
     />
   </article>
