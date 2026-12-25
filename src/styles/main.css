@@ -8,10 +8,6 @@
 @custom-variant dark
   (&:where([data-theme$=dark], [data-theme$=dark] *));
 
-@utility text-contrast {
-  @apply text-black dark:text-white;
-}
-
 /* Because tailwind weirdly doesn't include this */
 @utility list-square {
   list-style-type: square;
@@ -20,7 +16,7 @@
 @layer base {
   html,
   body {
-    @apply overflow-hidden bg-ground font-sans text-neutral-strong;
+    @apply overflow-hidden bg-ground font-sans text-default;
   }
 
   body {

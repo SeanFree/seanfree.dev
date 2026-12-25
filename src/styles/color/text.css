@@ -1,0 +1,9 @@
+@theme inline {
+  --text-color-muted: var(--color-neutral);
+  --text-color-default: var(--color-neutral-stronger);
+  --text-color-accented: var(--color-neutral-strongest);
+}
+
+@utility text-contrast {
+  @apply text-black dark:text-white;
+}

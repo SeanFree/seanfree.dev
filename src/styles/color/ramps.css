@@ -29,6 +29,19 @@
   --color-thermite-orange-900: oklch(38% 0.14 37);
   --color-thermite-orange-950: oklch(28% 0.108 35);
 
+  /* Sodium Amber */
+  --color-sodium-amber-50: oklch(97.5% 0.024 82);
+  --color-sodium-amber-100: oklch(94.5% 0.052 81);
+  --color-sodium-amber-200: oklch(90% 0.094 80);
+  --color-sodium-amber-300: oklch(85.5% 0.133 78);
+  --color-sodium-amber-400: oklch(81% 0.17 76);
+  --color-sodium-amber-500: oklch(76% 0.161 74);
+  --color-sodium-amber-600: oklch(68% 0.145 72);
+  --color-sodium-amber-700: oklch(58% 0.126 70);
+  --color-sodium-amber-800: oklch(48% 0.106 68);
+  --color-sodium-amber-900: oklch(39% 0.087 66);
+  --color-sodium-amber-950: oklch(29% 0.067 64);
+
   /* Voltage Yellow */
   --color-voltage-yellow-50: oklch(98% 0.062 103);
   --color-voltage-yellow-100: oklch(96% 0.121 103);
@@ -54,6 +67,19 @@
   --color-acid-green-800: oklch(44.42% 0.118 119.6);
   --color-acid-green-900: oklch(39.09% 0.105 120.3);
   --color-acid-green-950: oklch(28.62% 0.077 121);
+
+  /* Reagent Green */
+  --color-reagent-green-50: oklch(97.5% 0.045 136);
+  --color-reagent-green-100: oklch(94.5% 0.11 136);
+  --color-reagent-green-200: oklch(90% 0.19 136);
+  --color-reagent-green-300: oklch(84.5% 0.19 136);
+  --color-reagent-green-400: oklch(78% 0.19 136);
+  --color-reagent-green-500: oklch(70% 0.19 136);
+  --color-reagent-green-600: oklch(62% 0.178 136);
+  --color-reagent-green-700: oklch(54% 0.155 136);
+  --color-reagent-green-800: oklch(46% 0.132 136);
+  --color-reagent-green-900: oklch(38% 0.11 136);
+  --color-reagent-green-950: oklch(28% 0.081 136);
 
   /* Isotope Green */
   --color-isotope-green-50: oklch(97% 0.051 152);
@@ -134,28 +160,28 @@
   --color-slate-950: oklch(18% 0.006 257);
 
   /* Stone (monochrome gray) */
-  --color-stone-50: oklch(97.5% 0.001 60);
-  --color-stone-100: oklch(94.5% 0.003 60);
-  --color-stone-200: oklch(90% 0.006 60);
-  --color-stone-300: oklch(84% 0.008 60);
-  --color-stone-400: oklch(75% 0.01 60);
-  --color-stone-500: oklch(65% 0.01 60);
-  --color-stone-600: oklch(55% 0.009 60);
-  --color-stone-700: oklch(46% 0.008 60);
-  --color-stone-800: oklch(37% 0.007 60);
-  --color-stone-900: oklch(26% 0.005 60);
-  --color-stone-950: oklch(18% 0.003 60);
+  --color-stone-50: oklch(97.5% 0 0);
+  --color-stone-100: oklch(94.5% 0 0);
+  --color-stone-200: oklch(90% 0 0);
+  --color-stone-300: oklch(84% 0 0);
+  --color-stone-400: oklch(75% 0 0);
+  --color-stone-500: oklch(65% 0 0);
+  --color-stone-600: oklch(55% 0 0);
+  --color-stone-700: oklch(46% 0 0);
+  --color-stone-800: oklch(37% 0 0);
+  --color-stone-900: oklch(26% 0 0);
+  --color-stone-950: oklch(18% 0 0);
 
   /* Cinder (warm gray) */
-  --color-cinder-50: oklch(98.5% 0.003 65);
-  --color-cinder-100: oklch(97% 0.005 65);
-  --color-cinder-200: oklch(92.2% 0.008 65);
-  --color-cinder-300: oklch(87% 0.011 65);
-  --color-cinder-400: oklch(70.8% 0.018 65);
-  --color-cinder-500: oklch(55.6% 0.022 65);
-  --color-cinder-600: oklch(43.9% 0.02 65);
-  --color-cinder-700: oklch(37.1% 0.018 65);
-  --color-cinder-800: oklch(26.9% 0.014 65);
-  --color-cinder-900: oklch(20.5% 0.011 65);
-  --color-cinder-950: oklch(14.5% 0.008 65);
+  --color-cinder-50: oklch(97.5% 0.003 65);
+  --color-cinder-100: oklch(94.5% 0.005 65);
+  --color-cinder-200: oklch(90% 0.008 65);
+  --color-cinder-300: oklch(84% 0.011 65);
+  --color-cinder-400: oklch(75% 0.018 65);
+  --color-cinder-500: oklch(65% 0.022 65);
+  --color-cinder-600: oklch(55% 0.02 65);
+  --color-cinder-700: oklch(46% 0.018 65);
+  --color-cinder-800: oklch(37% 0.014 65);
+  --color-cinder-900: oklch(26% 0.011 65);
+  --color-cinder-950: oklch(18% 0.008 65);
 }
