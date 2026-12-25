@@ -38,7 +38,7 @@ const submit = () => {
 <template>
   <Button
     aria-label="Open [redacted] case file"
-    class="p-1! text-primary-text"
+    class="p-1! text-primary"
     color="danger"
     size="sm"
     start-icon="cat"

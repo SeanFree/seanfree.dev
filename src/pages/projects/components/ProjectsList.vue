@@ -21,7 +21,7 @@ defineProps<{
       <article class="flex flex-col gap-2">
         <h3
           class="flex flex-wrap items-center justify-between gap-2 heading-md
-            text-secondary-text"
+            text-secondary"
         >
           <div class="flex items-start gap-2">
             <Icon
