@@ -79,7 +79,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
     <SectionHeader as="h4" :text="`${name}::PROPS`" />
     <table class="w-full">
       <thead>
-        <tr class="border-b-2 border-b-neutral-soft">
+        <tr class="border-b-2 border-b-neutral-softest">
           <th
             v-for="label in headings"
             :key="label"
@@ -94,16 +94,16 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
         <tr
           v-for="row in rows"
           :key="row.name"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
-          <td class="px-4 py-3 align-top text-neutral-strongest first:pl-2">
+          <td class="px-4 py-3 align-top text-accented first:pl-2">
             <span class="font-bold whitespace-nowrap">
               {{ row.name }}
               <span v-if="row.required" class="text-danger-strong">*</span>
             </span>
             <p
               v-if="row.description"
-              class="mt-1 font-sans text-xs text-neutral-strongest"
+              class="mt-1 font-sans text-xs text-accented"
             >
               {{ row.description }}
             </p>
@@ -117,7 +117,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
               {{ row.type }}
             </code>
           </td>
-          <td class="px-4 py-3 align-top text-xs text-neutral-strongest">
+          <td class="px-4 py-3 align-top text-xs text-accented">
             <code class="wrap-break-word">{{ formatDefault(row) }}</code>
           </td>
           <td class="px-4 py-3 align-top">
@@ -160,7 +160,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
                 :type="row.kind"
                 @update:model-value="setFromInput(row, $event)"
               />
-              <span v-else class="text-xs text-neutral-strong">—</span>
+              <span v-else class="text-xs text-muted">—</span>
             </div>
           </td>
         </tr>

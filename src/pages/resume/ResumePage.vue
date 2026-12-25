@@ -50,7 +50,9 @@ import SkillsCard from './components/SkillsCard.vue'
             md:row-start-2 md:p-4 lg:col-span-12"
         >
           <p class="text-center text-3xl md:text-left lg:text-4xl xl:text-4xl">
-            <span class="font-display text-black">OPEN TO WORK</span>
+            <span class="font-display text-white dark:text-black">
+              OPEN TO WORK
+            </span>
           </p>
           <ContactDialog class="w-full" />
         </div>

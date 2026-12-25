@@ -22,7 +22,7 @@ defineProps<{
         <span
           class="flex w-full items-center justify-between font-mono text-sm"
         >
-          <span class="text-primary-stronger">
+          <span class="font-bold text-primary-stronger">
             EXP-{{ String(index).padStart(2, '0') }}
           </span>
           <span class="font-bold">
@@ -31,7 +31,7 @@ defineProps<{
         </span>
         <span>
           <span class="text-contrast">{{ item.position }}</span>
-          @ {{ item.companyName }}
+          <span class="text-muted">&nbsp;@ {{ item.companyName }}</span>
         </span>
       </h4>
     </template>

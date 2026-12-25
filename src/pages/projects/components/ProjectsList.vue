@@ -53,7 +53,7 @@ defineProps<{
             <li
               v-for="tag in project.tags"
               :key="tag"
-              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-subtle bg-surface px-2 py-1 text-sm"
             >
               {{ tag }}
             </li>

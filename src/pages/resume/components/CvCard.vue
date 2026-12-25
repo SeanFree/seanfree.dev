@@ -43,7 +43,7 @@ const idItems = [
             :key="label"
             class="flex items-center"
           >
-            <span class="text-neutral-strong">{{ label }}</span>
+            <span class="text-muted">{{ label }}</span>
             <ConsoleLabel>{{ text }}</ConsoleLabel>
           </li>
         </ul>

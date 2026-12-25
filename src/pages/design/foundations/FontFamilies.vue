@@ -83,7 +83,7 @@ const headings: {
     </ul>
     <table class="w-full whitespace-nowrap">
       <thead>
-        <tr class="border-b border-b-neutral-soft">
+        <tr class="border-b border-b-neutral-softest">
           <th
             v-for="{ key, label } in headings"
             :key
@@ -97,7 +97,7 @@ const headings: {
         <tr
           v-for="row in fontFamilies"
           :key="row.name"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
           <td
             v-for="{ key } in headings"

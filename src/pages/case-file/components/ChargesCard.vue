@@ -65,7 +65,7 @@ const rows: ChargeRow[] = [
     </template>
     <table class="w-full font-mono">
       <thead>
-        <tr class="border-b-2 border-b-neutral-soft">
+        <tr class="border-b-2 border-b-neutral-softest">
           <th
             v-for="{ key, label } in headings"
             :key
@@ -80,12 +80,12 @@ const rows: ChargeRow[] = [
         <tr
           v-for="(row, i) in rows"
           :key="i"
-          class="border-b-2 border-b-neutral-soft font-mono text-sm"
+          class="border-b-2 border-b-neutral-softest font-mono text-sm"
         >
           <td
             v-for="{ key } in headings"
             :key="`${key}-${i}`"
-            class="px-4 py-3 align-top text-neutral-strongest first:pl-2"
+            class="px-4 py-3 align-top text-accented first:pl-2"
             :class="{
               'text-danger!': row[key] === 'UNRESOLVED',
               'text-warning!': row[key] === 'CHARGED',

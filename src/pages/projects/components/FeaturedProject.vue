@@ -75,7 +75,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
             <span
               v-for="tag in project.tags"
               :key="tag"
-              class="border-2 border-neutral bg-neutral-soft px-2 py-1 text-sm"
+              class="border-2 border-subtle bg-surface px-2 py-1 text-sm"
             >
               {{ tag }}
             </span>
@@ -117,7 +117,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
       <figure
         v-for="(image, i) in images"
         :key="image.url"
-        class="aspect-video overflow-hidden border-2 border-neutral
+        class="aspect-video overflow-hidden border-2 border-subtle
           lg:aspect-auto"
         :class="figureLayout[i]"
       >

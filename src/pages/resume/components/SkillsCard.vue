@@ -60,12 +60,12 @@ const skillItems: SkillItem[] = [
         :key="label"
         class="flex flex-col gap-2"
       >
-        <dt :class="labelClass">{{ label }}</dt>
+        <dt class="font-bold" :class="labelClass">{{ label }}</dt>
         <dd class="flex flex-wrap gap-1 md:gap-2">
           <span
             v-for="value in values"
             :key="value"
-            class="border-2 border-neutral bg-neutral-softer px-2 py-1 text-xs
+            class="border-2 border-subtle bg-surface px-2 py-1 text-xs
               text-contrast md:text-sm"
           >
             {{ value }}
