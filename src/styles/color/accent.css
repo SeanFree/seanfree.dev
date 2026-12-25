@@ -1,17 +1,4 @@
 @theme inline {
-  --color-on-primary: var(--color-ground);
-  --color-on-secondary: var(--color-ground);
-  --color-on-neutral: var(--color-ground);
-  --color-on-danger: var(--color-ground);
-  --color-on-warning: var(--color-ground);
-  --color-on-success: var(--color-ground);
-  --color-on-info: var(--color-ground);
-  --color-primary-text: var(--color-primary-strong);
-  --color-secondary-text: var(--color-secondary-strong);
-  --color-danger-text: var(--color-danger-strong);
-  --color-warning-text: var(--color-warning-strong);
-  --color-success-text: var(--color-success-strong);
-  --color-info-text: var(--color-info-strong);
   --color-focus: var(--color-info-strong);
   --color-overlay: color-mix(in oklab, var(--color-ground) 80%, transparent);
 }
