@@ -8,7 +8,7 @@ export const textareaStyles = tv({
     'caret-(--textarea-text) placeholder:text-muted',
     // Reka's FieldControl sets data-invalid inside an invalid Field
     'data-invalid:[--textarea-accent:var(--color-danger-strong)]',
-    'data-invalid:[--textarea-text:var(--color-danger-text)]',
+    'data-invalid:[--textarea-text:var(--text-color-danger)]',
     'state-layer-surface focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
@@ -21,11 +21,11 @@ export const textareaStyles = tv({
     color: {
       danger: [
         '[--textarea-accent:var(--color-danger-strong)]',
-        '[--textarea-text:var(--color-danger-text)]',
+        '[--textarea-text:var(--text-color-danger)]',
       ],
       info: [
         '[--textarea-accent:var(--color-info-strong)]',
-        '[--textarea-text:var(--color-info-text)]',
+        '[--textarea-text:var(--text-color-info)]',
       ],
       neutral: [
         '[--textarea-accent:var(--color-neutral-strong)]',
@@ -33,19 +33,19 @@ export const textareaStyles = tv({
       ],
       primary: [
         '[--textarea-accent:var(--color-primary-strong)]',
-        '[--textarea-text:var(--color-primary-text)]',
+        '[--textarea-text:var(--text-color-primary)]',
       ],
       secondary: [
         '[--textarea-accent:var(--color-secondary-strong)]',
-        '[--textarea-text:var(--color-secondary-text)]',
+        '[--textarea-text:var(--text-color-secondary)]',
       ],
       success: [
         '[--textarea-accent:var(--color-success-strong)]',
-        '[--textarea-text:var(--color-success-text)]',
+        '[--textarea-text:var(--text-color-success)]',
       ],
       warning: [
         '[--textarea-accent:var(--color-warning-strong)]',
-        '[--textarea-text:var(--color-warning-text)]',
+        '[--textarea-text:var(--text-color-warning)]',
       ],
     },
     size: {

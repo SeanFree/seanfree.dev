@@ -37,7 +37,7 @@ export const selectStyles = tv({
       'state-layer-surface',
       // Reka's SelectTrigger sets data-invalid inside an invalid Field
       'data-invalid:[--select-accent:var(--color-danger-strong)]',
-      'data-invalid:[--select-text:var(--color-danger-text)]',
+      'data-invalid:[--select-text:var(--text-color-danger)]',
       'cursor-pointer font-mono data-placeholder:text-muted',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -52,11 +52,11 @@ export const selectStyles = tv({
     color: {
       danger: [
         '[--select-accent:var(--color-danger-strong)]',
-        '[--select-text:var(--color-danger-text)]',
+        '[--select-text:var(--text-color-danger)]',
       ],
       info: [
         '[--select-accent:var(--color-info-strong)]',
-        '[--select-text:var(--color-info-text)]',
+        '[--select-text:var(--text-color-info)]',
       ],
       neutral: [
         '[--select-accent:var(--color-neutral-strong)]',
@@ -64,19 +64,19 @@ export const selectStyles = tv({
       ],
       primary: [
         '[--select-accent:var(--color-primary-strong)]',
-        '[--select-text:var(--color-primary-text)]',
+        '[--select-text:var(--text-color-primary)]',
       ],
       secondary: [
         '[--select-accent:var(--color-secondary-strong)]',
-        '[--select-text:var(--color-secondary-text)]',
+        '[--select-text:var(--text-color-secondary)]',
       ],
       success: [
         '[--select-accent:var(--color-success-strong)]',
-        '[--select-text:var(--color-success-text)]',
+        '[--select-text:var(--text-color-success)]',
       ],
       warning: [
         '[--select-accent:var(--color-warning-strong)]',
-        '[--select-text:var(--color-warning-text)]',
+        '[--select-text:var(--text-color-warning)]',
       ],
     },
     size: {

@@ -16,7 +16,7 @@ export const inputStyles = tv({
       'min-w-32 font-mono',
       'caret-(--input-text) placeholder:text-muted',
       'data-invalid:[--input-accent:var(--color-danger-strong)]',
-      'data-invalid:[--input-text:var(--color-danger-text)]',
+      'data-invalid:[--input-text:var(--text-color-danger)]',
       'state-layer-surface focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
@@ -30,11 +30,11 @@ export const inputStyles = tv({
     color: {
       danger: [
         '[--input-accent:var(--color-danger-strong)]',
-        '[--input-text:var(--color-danger-text)]',
+        '[--input-text:var(--text-color-danger)]',
       ],
       info: [
         '[--input-accent:var(--color-info-strong)]',
-        '[--input-text:var(--color-info-text)]',
+        '[--input-text:var(--text-color-info)]',
       ],
       neutral: [
         '[--input-accent:var(--color-neutral-strong)]',
@@ -42,19 +42,19 @@ export const inputStyles = tv({
       ],
       primary: [
         '[--input-accent:var(--color-primary-strong)]',
-        '[--input-text:var(--color-primary-text)]',
+        '[--input-text:var(--text-color-primary)]',
       ],
       secondary: [
         '[--input-accent:var(--color-secondary-strong)]',
-        '[--input-text:var(--color-secondary-text)]',
+        '[--input-text:var(--text-color-secondary)]',
       ],
       success: [
         '[--input-accent:var(--color-success-strong)]',
-        '[--input-text:var(--color-success-text)]',
+        '[--input-text:var(--text-color-success)]',
       ],
       warning: [
         '[--input-accent:var(--color-warning-strong)]',
-        '[--input-text:var(--color-warning-text)]',
+        '[--input-text:var(--text-color-warning)]',
       ],
     },
     size: {

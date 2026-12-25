@@ -71,8 +71,8 @@ const socialLinks: SocialLink[] = [
           <p
             class="mb-0 flex items-center gap-2"
             :class="{
-              'text-primary-text': status === 'LIVE',
-              'text-secondary-text': status === 'DEV',
+              'text-primary': status === 'LIVE',
+              'text-secondary': status === 'DEV',
             }"
           >
             <span aria-hidden="true" class="size-2 animate-pulse bg-current" />

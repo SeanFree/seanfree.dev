@@ -65,43 +65,43 @@ export const linkStyles = tv({
     color: {
       danger: [
         '[--link-strong:var(--color-danger-strong)]',
-        '[--link-on:var(--color-on-danger)]',
-        '[--link-text:var(--color-danger-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-danger)]',
       ],
       info: [
         '[--link-strong:var(--color-info-strong)]',
-        '[--link-on:var(--color-on-info)]',
-        '[--link-text:var(--color-info-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-info)]',
       ],
       inverted: [
-        '[--link-strong:var(--color-on-primary)]',
+        '[--link-strong:var(--color-ground)]',
         '[--link-on:var(--color-primary-strong)]',
-        '[--link-text:var(--color-on-primary)]',
+        '[--link-text:var(--color-ground)]',
       ],
       neutral: [
         '[--link-strong:var(--color-neutral-strongest)]',
-        '[--link-on:var(--color-on-neutral)]',
+        '[--link-on:var(--color-ground)]',
         '[--link-text:var(--color-neutral-strongest)]',
       ],
       primary: [
         '[--link-strong:var(--color-primary-strong)]',
-        '[--link-on:var(--color-on-primary)]',
-        '[--link-text:var(--color-primary-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-primary)]',
       ],
       secondary: [
         '[--link-strong:var(--color-secondary-strong)]',
-        '[--link-on:var(--color-on-secondary)]',
-        '[--link-text:var(--color-secondary-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-secondary)]',
       ],
       success: [
         '[--link-strong:var(--color-success-strong)]',
-        '[--link-on:var(--color-on-success)]',
-        '[--link-text:var(--color-success-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-success)]',
       ],
       warning: [
         '[--link-strong:var(--color-warning-strong)]',
-        '[--link-on:var(--color-on-warning)]',
-        '[--link-text:var(--color-warning-text)]',
+        '[--link-on:var(--color-ground)]',
+        '[--link-text:var(--text-color-warning)]',
       ],
     },
     endIcon: {

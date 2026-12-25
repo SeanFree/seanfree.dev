@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
         <p
           class="mb-0 font-wildcard text-7xl md:text-8xl"
           :class="[
-            stage === 'confirmed' ? 'text-primary-text' : 'text-contrast',
+            stage === 'confirmed' ? 'text-primary' : 'text-contrast',
             { 'barcode-print': stage !== 'logo' },
           ]"
         >

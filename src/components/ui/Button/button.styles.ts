@@ -18,43 +18,43 @@ export const buttonStyles = tv({
     color: {
       danger: [
         '[--button-accent:var(--color-danger-strong)]',
-        '[--button-on:var(--color-on-danger)]',
-        '[--button-text:var(--color-danger-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-danger)]',
       ],
       info: [
         '[--button-accent:var(--color-info-strong)]',
-        '[--button-on:var(--color-on-info)]',
-        '[--button-text:var(--color-info-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-info)]',
       ],
       inverted: [
-        '[--button-accent:var(--color-on-primary)]',
+        '[--button-accent:var(--color-ground)]',
         '[--button-on:var(--color-primary-strong)]',
-        '[--button-text:var(--color-on-primary)]',
+        '[--button-text:var(--color-ground)]',
       ],
       neutral: [
         '[--button-accent:var(--color-neutral-strongest)]',
-        '[--button-on:var(--color-on-neutral)]',
+        '[--button-on:var(--color-ground)]',
         '[--button-text:var(--color-neutral-strongest)]',
       ],
       primary: [
         '[--button-accent:var(--color-primary-strong)]',
-        '[--button-on:var(--color-on-primary)]',
-        '[--button-text:var(--color-primary-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-primary)]',
       ],
       secondary: [
         '[--button-accent:var(--color-secondary-strong)]',
-        '[--button-on:var(--color-on-secondary)]',
-        '[--button-text:var(--color-secondary-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-secondary)]',
       ],
       success: [
         '[--button-accent:var(--color-success-strong)]',
-        '[--button-on:var(--color-on-success)]',
-        '[--button-text:var(--color-success-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-success)]',
       ],
       warning: [
         '[--button-accent:var(--color-warning-strong)]',
-        '[--button-on:var(--color-on-warning)]',
-        '[--button-text:var(--color-warning-text)]',
+        '[--button-on:var(--color-ground)]',
+        '[--button-text:var(--text-color-warning)]',
       ],
     },
     endIcon: {

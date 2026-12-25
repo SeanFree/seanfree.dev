@@ -7,7 +7,7 @@ export const collapsibleStyles = tv({
       'motion-safe:data-[state=closed]:animate-collapsible-close-base',
     ],
     icon: [
-      'text-primary-text transition-transform motion-reduce:transition-none',
+      'text-primary transition-transform motion-reduce:transition-none',
       'group-data-[state=open]:rotate-180',
     ],
     trigger: [
