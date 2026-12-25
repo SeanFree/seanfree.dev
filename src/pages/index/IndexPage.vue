@@ -50,9 +50,7 @@ const shader2 = shaders[shaderIndex2]
     <section class="flex flex-col items-start">
       <SectionHeader as="h2" class="col-span-full" text="dev::IDENT" />
       <div class="mb-2 grid w-full grid-cols-12 justify-between">
-        <h3
-          class="col-span-6 mb-2 flex flex-col text-primary-text md:row-span-2"
-        >
+        <h3 class="col-span-6 mb-2 flex flex-col text-primary md:row-span-2">
           <span class="display-lg">SEAN</span>
           <span class="display-lg">ALEX</span>
           <span class="display-lg">FREE</span>
