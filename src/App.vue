@@ -35,7 +35,7 @@ watch(
 
     <div
       class="relative z-10 mx-auto grid h-dvh w-full max-w-360 grid-cols-1
-        grid-rows-[auto_1fr_auto] border-neutral-soft min-[91rem]:border-x-2"
+        grid-rows-[auto_1fr_auto] border-subtle min-[91rem]:border-x-2"
     >
       <AppHeader />
 
