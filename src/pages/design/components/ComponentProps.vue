@@ -99,7 +99,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
           <td class="px-4 py-3 align-top text-accented first:pl-2">
             <span class="font-bold whitespace-nowrap">
               {{ row.name }}
-              <span v-if="row.required" class="text-danger-strong">*</span>
+              <span v-if="row.required" class="text-danger-text">*</span>
             </span>
             <p
               v-if="row.description"
@@ -111,7 +111,7 @@ const headings = ['PROP', 'TYPE', 'DEFAULT', 'CONTROL']
           <td class="px-4 py-3 align-top">
             <code
               class="line-clamp-3 max-w-72 text-xs wrap-break-word
-                text-info-stronger"
+                text-info-text"
               :title="row.type"
             >
               {{ row.type }}

@@ -113,9 +113,7 @@ const items: ExperienceItem[] = [
       <template #header>
         <ConsoleLabel variant="comment">cv::EDUCATION</ConsoleLabel>
       </template>
-      <p class="heading-sm text-2xl text-contrast">
-        ASSOCIATE OF APPLIED SCIENCE
-      </p>
+      <p class="heading-md text-contrast">ASSOCIATE OF APPLIED SCIENCE</p>
       <p>
         <span class="text-contrast">AIKEN TECHNICAL COLLEGE</span>
         // 2014 - 2016

@@ -35,8 +35,8 @@ const idItems = [
       />
       <div class="flex flex-col gap-2">
         <ul
-          class="mb-2 flex flex-col gap-2 font-mono text-sm text-contrast
-            md:gap-3 md:text-base"
+          class="mb-2 flex flex-col gap-2 font-mono body-md text-contrast
+            md:gap-3"
         >
           <li
             v-for="{ label, text } in idItems"

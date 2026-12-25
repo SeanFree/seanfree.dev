@@ -35,10 +35,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
     ]"
   >
     <div class="flex flex-col gap-2 md:gap-4 lg:order-2 lg:basis-2/3">
-      <h3
-        class="flex items-center gap-2 heading-lg text-primary-strong
-          md:heading-xl lg:heading-2xl"
-      >
+      <h3 class="flex items-center gap-2 heading-2xl text-primary-text">
         <Icon
           v-if="project.logo"
           class="size-12 md:size-14 lg:size-16"
@@ -131,7 +128,7 @@ const images = computed(() => (project.previewImages ?? []).slice(0, 3))
     </div>
 
     <Icon
-      class="absolute right-2 bottom-2 z-10 size-4 text-primary-softest"
+      class="absolute right-2 bottom-2 z-10 size-4 text-on-primary"
       name="asterisk"
     />
   </article>

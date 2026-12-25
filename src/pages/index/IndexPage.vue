@@ -51,12 +51,11 @@ const shader2 = shaders[shaderIndex2]
       <SectionHeader as="h2" class="col-span-full" text="dev::IDENT" />
       <div class="mb-2 grid w-full grid-cols-12 justify-between">
         <h3
-          class="col-span-6 mb-2 flex flex-col font-display text-primary-strong
-            md:row-span-2"
+          class="col-span-6 mb-2 flex flex-col text-primary-text md:row-span-2"
         >
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">SEAN</span>
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">ALEX</span>
-          <span class="text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl">FREE</span>
+          <span class="display-lg">SEAN</span>
+          <span class="display-lg">ALEX</span>
+          <span class="display-lg">FREE</span>
           <span
             class="font-mono text-xs whitespace-nowrap text-contrast
               md:text-[1.35rem] lg:text-2xl"
@@ -80,9 +79,9 @@ const shader2 = shaders[shaderIndex2]
         </div>
 
         <p
-          class="col-span-full text-center font-sans text-sm text-contrast
+          class="col-span-full text-center font-sans body-md text-contrast
             md:col-span-6 md:max-w-110 md:self-end md:justify-self-end
-            md:text-right md:text-base lg:text-lg"
+            md:text-right lg:text-lg"
         >
           Front-end focused fullstack engineer with 10 years of experience
           building web applications.

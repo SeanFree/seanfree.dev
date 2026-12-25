@@ -68,7 +68,7 @@ const baseLightness = computed(() => getLightness(swatches.value.base!.oklch)!)
       }"
     >
       <h4
-        class="font-display text-2xl uppercase"
+        class="heading-md uppercase"
         :class="baseLightness < 0.65 ? 'text-white' : 'text-black'"
       >
         {{ roleName }}

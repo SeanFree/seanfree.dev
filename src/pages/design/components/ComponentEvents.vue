@@ -43,7 +43,7 @@ const headings = ['EVENT', 'TYPE']
             </p>
           </td>
           <td class="px-4 py-3 align-top">
-            <code class="text-xs wrap-break-word text-info-stronger">
+            <code class="text-xs wrap-break-word text-info-text">
               {{ event.type }}
             </code>
           </td>

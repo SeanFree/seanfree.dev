@@ -49,7 +49,7 @@ const headings = ['SLOT', 'TYPE', 'CONTROL']
             </p>
           </td>
           <td class="px-4 py-3 align-top">
-            <code class="text-xs wrap-break-word text-info-stronger">
+            <code class="text-xs wrap-break-word text-info-text">
               {{ slot.type }}
             </code>
           </td>

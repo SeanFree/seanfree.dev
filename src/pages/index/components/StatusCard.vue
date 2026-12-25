@@ -8,10 +8,10 @@ import ContactDialog from './ContactDialog.vue'
   <div
     class="flex flex-col gap-2 bg-primary-strong p-2 md:justify-between md:p-4"
   >
-    <ConsoleLabel as="h2" class="*:text-ground" variant="comment">
+    <ConsoleLabel as="h2" class="*:text-on-primary" variant="comment">
       STATUS
     </ConsoleLabel>
-    <p class="flex flex-col font-display text-4xl text-ground">
+    <p class="flex flex-col heading-xl text-on-primary">
       <span>OPEN</span>
       <span>TO</span>
       <span>WORK</span>

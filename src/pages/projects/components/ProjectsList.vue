@@ -20,8 +20,8 @@ defineProps<{
     >
       <article class="flex flex-col gap-2">
         <h3
-          class="flex flex-wrap items-center justify-between gap-2 font-display
-            text-lg text-secondary-strong md:text-xl lg:text-2xl"
+          class="flex flex-wrap items-center justify-between gap-2 heading-md
+            text-secondary-text"
         >
           <div class="flex items-start gap-2">
             <Icon

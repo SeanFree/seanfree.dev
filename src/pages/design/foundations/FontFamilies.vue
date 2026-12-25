@@ -104,8 +104,7 @@ const headings: {
             :key
             class="min-w-20 px-4 py-3 text-contrast first:pl-2"
             :class="{
-              'font-display text-2xl':
-                key === 'example' && row.shortName === 'display',
+              'heading-md': key === 'example' && row.shortName === 'display',
               'font-sans': key === 'example' && row.shortName === 'sans',
               'font-mono text-sm':
                 key === 'example' && row.shortName === 'mono',
@@ -115,7 +114,7 @@ const headings: {
           >
             <div v-if="key === 'name'" class="flex flex-col gap-1">
               <span class="text-contrast">{{ row.name }}</span>
-              <span class="text-primary-strong uppercase">
+              <span class="text-primary-text uppercase">
                 {{ row.shortName }}
               </span>
             </div>

@@ -2,6 +2,10 @@
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
 const utilityClasses = [
+  'display-xl',
+  'display-lg',
+  'display-md',
+  'display-sm',
   'heading-2xl',
   'heading-xl',
   'heading-lg',
@@ -9,6 +13,9 @@ const utilityClasses = [
   'heading-sm',
   'heading-xs',
   'heading-2xs',
+  'body-lg',
+  'body-md',
+  'body-sm',
 ]
 
 const getUtilityValues = (className: string) => {

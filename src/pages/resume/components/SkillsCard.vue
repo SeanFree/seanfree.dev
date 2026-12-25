@@ -11,27 +11,27 @@ type SkillItem = {
 const skillItems: SkillItem[] = [
   {
     label: 'FRONTEND',
-    labelClass: 'text-primary-strong',
+    labelClass: 'text-primary-text',
     values: ['Vue', 'React', 'TypeScript', 'Tailwind', 'SCSS'],
   },
   {
     label: 'BACKEND',
-    labelClass: 'text-secondary-strong',
+    labelClass: 'text-secondary-text',
     values: ['Node.js', 'Golang', 'Java'],
   },
   {
     label: 'DATABASE',
-    labelClass: 'text-info-strong',
+    labelClass: 'text-info-text',
     values: ['PostgreSQL', 'SQL Server', 'Mongo'],
   },
   {
     label: 'GRAPHICS',
-    labelClass: 'text-success-strong',
+    labelClass: 'text-success-text',
     values: ['WebGL', 'GLSL', 'Three.js'],
   },
   {
     label: 'DEPLOYMENTS',
-    labelClass: 'text-danger-strong',
+    labelClass: 'text-danger-text',
     values: [
       'AWS',
       'Cloudflare',
@@ -43,7 +43,7 @@ const skillItems: SkillItem[] = [
   },
   {
     label: 'TESTING',
-    labelClass: 'text-warning-strong',
+    labelClass: 'text-warning-text',
     values: ['Vitest', 'Jest', 'Mocha', 'Jasmine', 'Playwright', 'Cypress'],
   },
 ]
@@ -65,8 +65,8 @@ const skillItems: SkillItem[] = [
           <span
             v-for="value in values"
             :key="value"
-            class="border-2 border-subtle bg-surface px-2 py-1 text-xs
-              text-contrast md:text-sm"
+            class="border-2 border-subtle bg-surface px-2 py-1 body-sm
+              text-contrast"
           >
             {{ value }}
           </span>

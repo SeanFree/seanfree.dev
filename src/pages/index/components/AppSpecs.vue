@@ -49,7 +49,7 @@ const specs = computed(() => [
   {
     description: `${themeName.value}${isDark.value ? ' (DARK)' : ''}`,
     label: 'THEME',
-    style: 'text-primary-stronger! uppercase',
+    style: 'text-primary-text! uppercase',
   },
 ])
 </script>
@@ -65,7 +65,7 @@ const specs = computed(() => [
     >
       <span
         class="inline-flex items-center justify-center gap-2 bg-ground p-2
-          text-center font-mono text-primary-strong"
+          text-center font-mono text-primary-text"
       >
         <Icon name="terminalRectangle" size="lg" />
         WORK IN PROGRESS

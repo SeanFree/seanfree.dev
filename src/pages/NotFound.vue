@@ -13,7 +13,7 @@ const route = useRoute()
     class="flex h-full flex-col items-center justify-center gap-2 py-2 md:gap-4
       md:py-4"
   >
-    <h2 class="p-2 heading-2xl font-display hazard-tape-warning md:p-4">
+    <h2 class="p-2 display-sm hazard-tape-warning md:p-4">
       <span class="flex items-center gap-2 bg-ground p-2 text-contrast md:p-4">
         <Icon class="size-12" name="warning" />
         404
