@@ -16,10 +16,7 @@ import SkillsCard from './components/SkillsCard.vue'
         class="flex w-full flex-col justify-between gap-2 pb-2 md:flex-row
           md:gap-4 md:pb-4"
       >
-        <h3
-          class="mb-2 flex flex-col items-center text-primary-text
-            md:items-start"
-        >
+        <h3 class="mb-2 flex flex-col items-center text-primary md:items-start">
           <span class="display-xl">SEAN</span>
           <span class="display-xl">ALEX</span>
           <span class="display-xl">FREE</span>
@@ -49,7 +46,10 @@ import SkillsCard from './components/SkillsCard.vue'
           class="col-span-12 bg-primary-strong p-2 md:col-span-4 md:col-start-1
             md:row-start-2 md:p-4 lg:col-span-12"
         >
-          <p class="text-center heading-xl text-on-primary md:text-left">
+          <p
+            class="text-center heading-xl text-white md:text-left
+              dark:text-black"
+          >
             OPEN TO WORK
           </p>
           <ContactDialog class="w-full" />

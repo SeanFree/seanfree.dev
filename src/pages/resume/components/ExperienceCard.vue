@@ -22,7 +22,7 @@ defineProps<{
         <span
           class="flex w-full items-center justify-between font-mono text-sm"
         >
-          <span class="font-bold text-primary-text">
+          <span class="font-bold text-primary">
             EXP-{{ String(index).padStart(2, '0') }}
           </span>
           <span class="font-bold">

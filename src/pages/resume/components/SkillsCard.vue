@@ -11,27 +11,27 @@ type SkillItem = {
 const skillItems: SkillItem[] = [
   {
     label: 'FRONTEND',
-    labelClass: 'text-primary-text',
+    labelClass: 'text-primary',
     values: ['Vue', 'React', 'TypeScript', 'Tailwind', 'SCSS'],
   },
   {
     label: 'BACKEND',
-    labelClass: 'text-secondary-text',
+    labelClass: 'text-secondary',
     values: ['Node.js', 'Golang', 'Java'],
   },
   {
     label: 'DATABASE',
-    labelClass: 'text-info-text',
+    labelClass: 'text-info',
     values: ['PostgreSQL', 'SQL Server', 'Mongo'],
   },
   {
     label: 'GRAPHICS',
-    labelClass: 'text-success-text',
+    labelClass: 'text-success',
     values: ['WebGL', 'GLSL', 'Three.js'],
   },
   {
     label: 'DEPLOYMENTS',
-    labelClass: 'text-danger-text',
+    labelClass: 'text-danger',
     values: [
       'AWS',
       'Cloudflare',
@@ -43,7 +43,7 @@ const skillItems: SkillItem[] = [
   },
   {
     label: 'TESTING',
-    labelClass: 'text-warning-text',
+    labelClass: 'text-warning',
     values: ['Vitest', 'Jest', 'Mocha', 'Jasmine', 'Playwright', 'Cypress'],
   },
 ]
