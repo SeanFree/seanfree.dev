@@ -2,6 +2,7 @@
 @import './color/index.css';
 @import './typography.css';
 @import './utilities.css';
+@import './layers.css';
 @import './animations.css';
 @import './patterns.css';
 
@@ -20,7 +21,7 @@
   }
 
   body {
-    @apply text-sm md:text-base;
+    @apply body-md;
   }
 
   p {

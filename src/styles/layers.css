@@ -1,0 +1,8 @@
+@theme {
+  --z-index-sticky: 10;
+  --z-index-transition: 20;
+  --z-index-overlay: 40;
+  --z-index-popover: 50;
+  --z-index-toast: 60;
+  --z-index-splash: 70;
+}

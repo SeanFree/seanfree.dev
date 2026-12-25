@@ -19,11 +19,11 @@
 }
 
 @utility focus-ring {
-  @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-info-strong;
+  @apply focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
 
 @utility peer-focus-ring {
-  @apply peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-info-strong;
+  @apply peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus;
 }
 
 @utility scrollable {

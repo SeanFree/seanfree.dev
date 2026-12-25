@@ -16,8 +16,24 @@
   }
 }
 
+@utility display-xl {
+  @apply font-display text-[4rem]/15 lg:text-8xl;
+}
+
+@utility display-lg {
+  @apply font-display text-4xl/9.75 md:text-[4rem]/15 lg:text-7xl;
+}
+
+@utility display-md {
+  @apply font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl;
+}
+
+@utility display-sm {
+  @apply font-display text-3xl md:text-5xl lg:text-6xl;
+}
+
 @utility heading-2xl {
-  @apply font-display text-4xl md:text-5xl;
+  @apply font-display text-2xl md:text-4xl lg:text-5xl;
 }
 
 @utility heading-xl {
@@ -42,4 +58,16 @@
 
 @utility heading-2xs {
   @apply font-display text-sm md:text-base;
+}
+
+@utility body-lg {
+  @apply text-base md:text-lg;
+}
+
+@utility body-md {
+  @apply text-sm md:text-base;
+}
+
+@utility body-sm {
+  @apply text-xs md:text-sm;
 }

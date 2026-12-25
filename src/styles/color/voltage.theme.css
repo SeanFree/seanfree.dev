@@ -13,13 +13,13 @@
   --color-neutral-strongest: var(--color-slate-900);
 
   /* Primary */
-  --color-primary-softest: var(--color-voltage-yellow-100);
-  --color-primary-softer: var(--color-voltage-yellow-200);
-  --color-primary-soft: var(--color-voltage-yellow-300);
-  --color-primary: var(--color-voltage-yellow-400);
-  --color-primary-strong: var(--color-voltage-yellow-500);
-  --color-primary-stronger: var(--color-voltage-yellow-600);
-  --color-primary-strongest: var(--color-voltage-yellow-700);
+  --color-primary-softest: var(--color-voltage-yellow-200);
+  --color-primary-softer: var(--color-voltage-yellow-300);
+  --color-primary-soft: var(--color-voltage-yellow-400);
+  --color-primary: var(--color-voltage-yellow-500);
+  --color-primary-strong: var(--color-voltage-yellow-600);
+  --color-primary-stronger: var(--color-voltage-yellow-700);
+  --color-primary-strongest: var(--color-voltage-yellow-800);
 
   /* Secondary */
   --color-secondary-softest: var(--color-electric-blue-200);
