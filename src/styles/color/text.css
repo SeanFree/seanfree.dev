@@ -1,4 +1,5 @@
 @theme inline {
+  --text-color-subtle: var(--color-neutral-soft);
   --text-color-muted: var(--color-neutral);
   --text-color-default: var(--color-neutral-stronger);
   --text-color-accented: var(--color-neutral-strongest);
