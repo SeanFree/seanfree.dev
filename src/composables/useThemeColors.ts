@@ -11,6 +11,7 @@ const readScale = (name: UiColorRole) => ({
   base: readThemeColor(`--color-${name}`),
   soft: readThemeColor(`--color-${name}-soft`),
   softer: readThemeColor(`--color-${name}-softer`),
+  softest: readThemeColor(`--color-${name}-softest`),
   strong: readThemeColor(`--color-${name}-strong`),
   stronger: readThemeColor(`--color-${name}-stronger`),
 })
