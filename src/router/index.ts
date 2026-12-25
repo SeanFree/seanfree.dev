@@ -82,6 +82,32 @@ const router = createRouter({
               name: 'design-foundations-typography',
               path: 'typography',
             },
+            {
+              component: () =>
+                import('@/pages/design/foundations/Patterns.vue'),
+              meta: {
+                title: 'DESIGN::PATTERNS',
+              },
+              name: 'design-foundations-patterns',
+              path: 'patterns',
+            },
+            {
+              component: () => import('@/pages/design/foundations/States.vue'),
+              meta: {
+                title: 'DESIGN::STATES',
+              },
+              name: 'design-foundations-states',
+              path: 'states',
+            },
+            {
+              component: () =>
+                import('@/pages/design/foundations/MotionLayers.vue'),
+              meta: {
+                title: 'DESIGN::MOTION & LAYERS',
+              },
+              name: 'design-foundations-motion-layers',
+              path: 'motion-layers',
+            },
           ],
           path: 'foundations',
           redirect: { name: 'design-foundations-color' },

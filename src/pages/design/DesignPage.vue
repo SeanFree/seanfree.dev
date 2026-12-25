@@ -37,6 +37,18 @@ const sideNavItems: PageNavGroup[] = [
         label: 'TYPOGRAPHY',
         to: { name: 'design-foundations-typography' },
       },
+      {
+        label: 'PATTERNS',
+        to: { name: 'design-foundations-patterns' },
+      },
+      {
+        label: 'STATES',
+        to: { name: 'design-foundations-states' },
+      },
+      {
+        label: 'MOTION & LAYERS',
+        to: { name: 'design-foundations-motion-layers' },
+      },
     ],
     label: 'FOUNDATIONS',
   },
@@ -55,7 +67,7 @@ const sideNavItems: PageNavGroup[] = [
         <div
           class="col-span-full mb-2 flex flex-col sm:col-span-6 sm:row-span-2"
         >
-          <h3 class="text-center display-md text-primary-text sm:text-left">
+          <h3 class="text-center display-md text-primary sm:text-left">
             DESIGN
           </h3>
           <div
@@ -100,7 +112,7 @@ const sideNavItems: PageNavGroup[] = [
           >
             <span
               class="inline-flex items-center justify-center gap-1 bg-ground p-2
-                font-mono text-xs whitespace-nowrap text-primary-text md:gap-2
+                font-mono text-xs whitespace-nowrap text-primary md:gap-2
                 md:p-2"
             >
               <Icon name="terminalRectangle" size="lg" />

@@ -1,50 +1,64 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/app/SectionHeader.vue'
 
-const utilityClasses = [
-  'display-xl',
-  'display-lg',
-  'display-md',
-  'display-sm',
-  'heading-2xl',
-  'heading-xl',
-  'heading-lg',
-  'heading-md',
-  'heading-sm',
-  'heading-xs',
-  'heading-2xs',
-  'body-lg',
-  'body-md',
-  'body-sm',
-]
+import { getFontSizes } from '../utils'
 
-const getUtilityValues = (className: string) => {
+const getFontFamily = (className: string) => {
   const el = document.createElement('div')
   el.className = className
   el.style.position = 'absolute'
   el.style.visibility = 'hidden'
   document.body.append(el)
 
-  const style = getComputedStyle(el)
-  const fontFamily = style.getPropertyValue('font-family')
-  const fontSize = style.getPropertyValue('font-size')
+  const fontFamily = getComputedStyle(el).getPropertyValue('font-family')
 
   document.body.removeChild(el)
 
-  return { fontFamily, fontSize }
+  return fontFamily
 }
 
 interface UtilityItem {
   className: string
+  desktop: string
   example: string
   fontFamily: string
-  fontSize: string
+  mobile: string
 }
 
-const utilities: UtilityItem[] = utilityClasses.map((className) => ({
+const toUtilityItem = (className: string, example: string): UtilityItem => ({
   className,
-  ...getUtilityValues(className),
-  example: className.replace('-', ' '),
+  ...getFontSizes(className),
+  example,
+  fontFamily: getFontFamily(className),
+})
+
+const groups = [
+  {
+    classNames: ['display-xl', 'display-lg', 'display-md', 'display-sm'],
+    example: 'SXF',
+    label: 'DISPLAY',
+  },
+  {
+    classNames: [
+      'heading-2xl',
+      'heading-xl',
+      'heading-lg',
+      'heading-md',
+      'heading-sm',
+      'heading-xs',
+      'heading-2xs',
+    ],
+    example: 'Acid',
+    label: 'HEADING',
+  },
+  {
+    classNames: ['body-lg', 'body-md', 'body-sm'],
+    example: 'The quick brown fox',
+    label: 'BODY',
+  },
+].map(({ classNames, example, label }) => ({
+  label,
+  utilities: classNames.map((className) => toUtilityItem(className, example)),
 }))
 
 const headings: {
@@ -60,8 +74,12 @@ const headings: {
     label: 'FONT FAMILY',
   },
   {
-    key: 'fontSize',
-    label: 'FONT SIZE',
+    key: 'mobile',
+    label: 'MOBILE',
+  },
+  {
+    key: 'desktop',
+    label: 'DESKTOP',
   },
   {
     key: 'example',
@@ -71,7 +89,7 @@ const headings: {
 </script>
 
 <template>
-  <div aria-label="Font families" class="scroll-x focus-ring" role="region">
+  <div aria-label="Text utilities" class="scroll-x focus-ring" role="region">
     <SectionHeader as="h4" text="ds::UTILITIES" />
     <p class="text-lg text-contrast">
       Custom utility classes for consistent text styles.
@@ -88,7 +106,17 @@ const headings: {
           </th>
         </tr>
       </thead>
-      <tbody>
+      <tbody v-for="{ label, utilities } in groups" :key="label">
+        <tr>
+          <th
+            class="border-b-2 border-b-neutral-softest bg-surface p-2 text-left
+              font-mono text-xs text-contrast"
+            :colspan="headings.length"
+            scope="rowgroup"
+          >
+            // {{ label }}
+          </th>
+        </tr>
         <tr
           v-for="row in utilities"
           :key="row.className"

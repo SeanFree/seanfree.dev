@@ -114,7 +114,7 @@ const headings: {
           >
             <div v-if="key === 'name'" class="flex flex-col gap-1">
               <span class="text-contrast">{{ row.name }}</span>
-              <span class="text-primary-text uppercase">
+              <span class="text-primary uppercase">
                 {{ row.shortName }}
               </span>
             </div>

@@ -97,7 +97,7 @@ const groups = computed<PageNavGroup[]>(() =>
           <Popover :padded="false">
             <template #trigger>
               <Button
-                class="group data-[state=open]:text-primary-text"
+                class="group data-[state=open]:text-primary"
                 variant="ghost"
               >
                 {{ group.label }}
