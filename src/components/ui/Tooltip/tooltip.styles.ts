@@ -2,11 +2,11 @@ import { tv } from 'tailwind-variants'
 
 export const tooltipStyles = tv({
   slots: {
-    arrow: 'h-2 w-4 fill-neutral-soft stroke-neutral-soft',
+    arrow: 'h-2 w-4 fill-neutral-softest stroke-neutral-softest',
     content: [
       'relative z-50 max-w-64 px-3 py-1.5',
-      'border-2 border-neutral-soft bg-neutral-softer',
-      'font-mono text-sm text-neutral-strongest select-none',
+      'border-2 border-subtle bg-surface',
+      'font-mono text-sm select-none',
       'data-[side=top]:[--slide-y:0.25rem]',
       'data-[side=right]:[--slide-x:-0.25rem]',
       'data-[side=bottom]:[--slide-y:-0.25rem]',

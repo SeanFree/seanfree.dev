@@ -5,12 +5,11 @@ export const popoverStyles = tv({
     padded: true,
   },
   slots: {
-    arrow: 'h-2 w-4 fill-neutral-soft stroke-neutral-soft',
+    arrow: 'h-2 w-4 fill-neutral-softest stroke-neutral-softest',
     close: 'absolute top-2 right-2',
     content: [
-      'relative z-50',
-      'text-base text-neutral-strongest',
-      'border-2 border-neutral-soft bg-neutral-softer',
+      'relative z-50 text-base',
+      'border-2 border-subtle bg-surface',
       'data-[side=top]:[--slide-y:0.25rem]',
       'data-[side=right]:[--slide-x:-0.25rem]',
       'data-[side=bottom]:[--slide-y:-0.25rem]',

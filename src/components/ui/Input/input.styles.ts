@@ -13,10 +13,10 @@ export const inputStyles = tv({
   },
   slots: {
     base: [
-      'min-w-32 font-mono text-neutral-strongest',
-      'caret-(--input-accent) placeholder:text-neutral-strong',
+      'min-w-32 font-mono',
+      'caret-(--input-accent) placeholder:text-muted',
       'data-invalid:[--input-accent:var(--color-danger-strong)]',
-      'state-layer-neutral-soft focus-ring',
+      'state-layer-surface focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
     clear: 'absolute inset-y-0 right-2 my-auto h-fit p-1!',
@@ -41,11 +41,11 @@ export const inputStyles = tv({
       sm: { base: 'py-1.5 ps-3 pe-3 text-xs md:text-sm' },
     },
     variant: {
-      filled: { base: 'bg-neutral-soft' },
+      filled: { base: 'bg-surface-raised' },
       ghost: { base: 'bg-transparent' },
       outline: {
         base: [
-          'inset-ring-2 inset-ring-neutral-soft',
+          'inset-ring-2 inset-ring-neutral-softest',
           'focus:inset-ring-(--input-accent)',
         ],
       },

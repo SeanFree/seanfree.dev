@@ -89,7 +89,7 @@ const toggleServerError = () => {
 
       <pre
         v-if="submitted"
-        class="bg-neutral-soft p-3 font-mono text-xs text-neutral-strongest"
+        class="bg-surface-raised p-3 font-mono text-xs text-accented"
         >{{ JSON.stringify(submitted, null, 2) }}</pre
       >
     </ComponentSpecimen>

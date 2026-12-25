@@ -27,12 +27,12 @@ export const cardStyles = tv({
         '[--card-strong:var(--color-info-strong)]',
       ],
       neutral: [
-        '[--card-ground:var(--color-neutral-softer)]',
-        '[--card-soft:var(--color-neutral-soft)]',
-        '[--card-strong:var(--color-neutral)]',
+        '[--card-ground:var(--color-surface)]',
+        '[--card-soft:var(--color-neutral-softest)]',
+        '[--card-strong:var(--color-neutral-softer)]',
       ],
       primary: [
-        '[--card-ground:var(--color-primary-softer)]',
+        '[--card-ground:var(--color-primary-softest)]',
         '[--card-soft:var(--color-primary-soft)]',
         '[--card-strong:var(--color-primary-strong)]',
       ],
@@ -66,11 +66,11 @@ export const cardStyles = tv({
     },
     variant: {
       ghost: {
-        base: ['bg-transparent'],
+        base: 'bg-transparent [--card-accent:var(--border-color-muted)]',
       },
       marker: {
         base: [
-          'border-l-4 border-(--card-accent) bg-neutral-softer',
+          'border-l-4 border-(--card-accent) bg-surface',
           '[--card-accent:var(--card-strong)]',
         ],
       },
@@ -81,8 +81,7 @@ export const cardStyles = tv({
         ],
       },
       solid: {
-        base: `bg-(--card-ground) text-neutral-stronger
-        [--card-accent:var(--card-soft)]`,
+        base: 'bg-(--card-ground) [--card-accent:var(--card-soft)]',
       },
     },
     withFooterDivider: {

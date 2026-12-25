@@ -99,16 +99,16 @@ export const linkStyles = tv({
         'hover:decoration-2',
       ],
       marker: [
-        'bg-neutral-softest hover:bg-neutral-softer',
-        'data-[active="true"]:bg-neutral-softer',
-        'aria-[current="page"]:bg-neutral-softer',
+        'bg-ground hover:bg-surface',
+        'data-[active="true"]:bg-surface',
+        'aria-[current="page"]:bg-surface',
         'border-l-2 border-l-(--link-strong)/45',
         'data-[active="true"]:border-l-(--link-strong)',
         'aria-[current="page"]:border-l-(--link-strong)',
       ],
       outline: [
         'text-(--link-strong) inset-ring-2 inset-ring-(--link-strong)',
-        'hover:bg-(--link-strong)/25',
+        'hover:bg-(--link-strong)/15',
       ],
       // matches Button's solid
       solid: 'state-layer-ground bg-(--link-strong) text-ground',

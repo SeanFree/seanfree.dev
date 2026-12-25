@@ -7,12 +7,12 @@ export const fieldStyles = tv({
     size: 'md',
   },
   slots: {
-    description: 'text-neutral-strong',
+    description: 'text-muted',
     // an invalid field with no message renders an empty error
     error: 'font-mono text-danger-strong empty:hidden',
-    help: 'text-neutral-strong',
-    hint: 'font-mono text-neutral-strong',
-    label: 'font-mono font-bold text-neutral-strongest',
+    help: 'text-muted',
+    hint: 'font-mono text-muted',
+    label: 'font-mono font-bold text-accented',
     labelWrapper: 'flex items-baseline justify-between gap-2',
     required: 'text-danger-strong',
     root: 'flex flex-col gap-1.5',

@@ -12,9 +12,9 @@ export const collapsibleStyles = tv({
     ],
     trigger: [
       'group flex w-full items-center justify-between gap-2 p-2',
-      'text-left font-mono font-semibold text-neutral-strongest',
-      'state-layer-neutral-soft cursor-pointer focus-visible:focus-ring',
-      'border-b-2 border-b-neutral-soft hover:bg-neutral-softer',
+      'text-left font-mono font-semibold text-accented',
+      'state-layer-surface-raised cursor-pointer focus-visible:focus-ring',
+      'border-b-2 border-b-neutral-softest hover:bg-surface',
     ],
   },
 })

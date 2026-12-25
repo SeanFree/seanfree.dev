@@ -4,11 +4,11 @@ import { tv } from 'tailwind-variants'
 
 export const textareaStyles = tv({
   base: [
-    'block min-w-32 resize-y font-mono text-neutral-strongest',
-    'caret-(--textarea-accent) placeholder:text-neutral-strong',
+    'block min-w-32 resize-y font-mono',
+    'caret-(--textarea-accent) placeholder:text-muted',
     // Reka's FieldControl sets data-invalid inside an invalid Field
     'data-invalid:[--textarea-accent:var(--color-danger-strong)]',
-    'state-layer-neutral-soft focus-ring',
+    'state-layer-surface focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
   defaultVariants: {
@@ -32,10 +32,10 @@ export const textareaStyles = tv({
       sm: 'py-1.5 ps-3 pe-3 text-xs md:text-sm',
     },
     variant: {
-      filled: 'bg-neutral-soft',
+      filled: 'bg-surface-raised',
       ghost: 'bg-transparent',
       outline: [
-        'inset-ring-2 inset-ring-neutral-soft',
+        'inset-ring-2 inset-ring-neutral-softest',
         'focus:inset-ring-(--textarea-accent)',
       ],
     },

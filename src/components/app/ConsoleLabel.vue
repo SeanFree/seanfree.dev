@@ -31,7 +31,7 @@ const separator = computed(() => {
 
 <template>
   <component :is="as" class="flex items-center gap-2 font-mono font-bold">
-    <span class="text-neutral-strong">
+    <span class="font-bold text-subtle">
       {{ `${separator} ` }}
     </span>
     <span class="text-contrast">

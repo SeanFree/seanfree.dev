@@ -19,8 +19,8 @@ let program: ShaderProgram | undefined
 
 onThemeChange(() => {
   program?.setUniform('uColorBase', colors.value.ground)
-  program?.setUniform('uColorIndex', colors.value.primary.softer)
-  program?.setUniform('uColorLine', colors.value.neutral.soft)
+  program?.setUniform('uColorIndex', colors.value.primary.softest)
+  program?.setUniform('uColorLine', colors.value.neutral.softest)
 
   program?.render()
 })
@@ -40,11 +40,11 @@ onMounted(() => {
       },
       uColorIndex: {
         type: '3fv',
-        value: colors.value.primary.softer,
+        value: colors.value.primary.softest,
       },
       uColorLine: {
         type: '3fv',
-        value: colors.value.neutral.soft,
+        value: colors.value.neutral.softest,
       },
       uSeed: {
         type: '2fv',

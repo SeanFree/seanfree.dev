@@ -10,13 +10,13 @@ export const selectStyles = tv({
     variant: 'filled',
   },
   slots: {
-    base: 'text-neutral-strongest focus-ring',
+    base: 'focus-ring',
     clear: 'absolute inset-y-0 right-8 my-auto h-fit p-1!',
     content: [
       `max-h-(--reka-select-content-available-height)
       min-w-(--reka-select-trigger-width)`,
       'z-50 overflow-hidden shadow-lg',
-      'bg-neutral-soft',
+      'bg-surface-raised',
     ],
     icon: [
       'text-(--select-accent)',
@@ -34,10 +34,10 @@ export const selectStyles = tv({
     root: 'relative inline-flex',
     trigger: [
       'group inline-flex min-w-32 items-center justify-between',
-      'state-layer-neutral-soft',
+      'state-layer-surface',
       // Reka's SelectTrigger sets data-invalid inside an invalid Field
       'data-invalid:[--select-accent:var(--color-danger-strong)]',
-      'cursor-pointer font-mono data-placeholder:text-neutral-strong',
+      'cursor-pointer font-mono data-placeholder:text-muted',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
@@ -72,11 +72,11 @@ export const selectStyles = tv({
       },
     },
     variant: {
-      filled: { trigger: 'bg-neutral-soft' },
+      filled: { trigger: 'bg-surface-raised' },
       ghost: { trigger: 'bg-transparent' },
       outline: {
         trigger: [
-          'inset-ring-2 inset-ring-neutral-soft',
+          'inset-ring-2 inset-ring-neutral-softest',
           'data-[state=open]:inset-ring-(--select-accent)',
         ],
       },
