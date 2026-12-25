@@ -8,14 +8,14 @@ export const popoverStyles = tv({
     arrow: 'h-2 w-4 fill-neutral-softest stroke-neutral-softest',
     close: 'absolute top-2 right-2',
     content: [
-      'relative z-50 text-base',
+      'relative z-popover text-base',
       'border-2 border-subtle bg-surface',
       'data-[side=top]:[--slide-y:0.25rem]',
       'data-[side=right]:[--slide-x:-0.25rem]',
       'data-[side=bottom]:[--slide-y:-0.25rem]',
       'data-[side=left]:[--slide-x:0.25rem]',
-      'motion-safe:animate-fade-slide-in-50',
-      'motion-safe:data-[state=closed]:animate-fade-slide-out-50',
+      'motion-safe:animate-fade-slide-in-fast',
+      'motion-safe:data-[state=closed]:animate-fade-slide-out-fast',
     ],
   },
   variants: {

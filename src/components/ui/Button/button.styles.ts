@@ -16,14 +16,46 @@ export const buttonStyles = tv({
   },
   variants: {
     color: {
-      danger: '[--button-accent:var(--color-danger-strong)]',
-      info: '[--button-accent:var(--color-info-strong)]',
-      inverted: '[--button-accent:var(--color-ground)]',
-      neutral: '[--button-accent:var(--color-neutral-strongest)]',
-      primary: '[--button-accent:var(--color-primary-strong)]',
-      secondary: '[--button-accent:var(--color-secondary-strong)]',
-      success: '[--button-accent:var(--color-success-strong)]',
-      warning: '[--button-accent:var(--color-warning-strong)]',
+      danger: [
+        '[--button-accent:var(--color-danger-strong)]',
+        '[--button-on:var(--color-on-danger)]',
+        '[--button-text:var(--color-danger-text)]',
+      ],
+      info: [
+        '[--button-accent:var(--color-info-strong)]',
+        '[--button-on:var(--color-on-info)]',
+        '[--button-text:var(--color-info-text)]',
+      ],
+      inverted: [
+        '[--button-accent:var(--color-on-primary)]',
+        '[--button-on:var(--color-primary-strong)]',
+        '[--button-text:var(--color-on-primary)]',
+      ],
+      neutral: [
+        '[--button-accent:var(--color-neutral-strongest)]',
+        '[--button-on:var(--color-on-neutral)]',
+        '[--button-text:var(--color-neutral-strongest)]',
+      ],
+      primary: [
+        '[--button-accent:var(--color-primary-strong)]',
+        '[--button-on:var(--color-on-primary)]',
+        '[--button-text:var(--color-primary-text)]',
+      ],
+      secondary: [
+        '[--button-accent:var(--color-secondary-strong)]',
+        '[--button-on:var(--color-on-secondary)]',
+        '[--button-text:var(--color-secondary-text)]',
+      ],
+      success: [
+        '[--button-accent:var(--color-success-strong)]',
+        '[--button-on:var(--color-on-success)]',
+        '[--button-text:var(--color-success-text)]',
+      ],
+      warning: [
+        '[--button-accent:var(--color-warning-strong)]',
+        '[--button-on:var(--color-on-warning)]',
+        '[--button-text:var(--color-warning-text)]',
+      ],
     },
     endIcon: {
       true: 'pe-(--button-py)',
@@ -34,15 +66,15 @@ export const buttonStyles = tv({
     size: {
       lg: [
         '[--button-px:--spacing(4)] [--button-py:--spacing(2.5)]',
-        'gap-3 text-base md:text-lg',
+        'gap-3 body-lg',
       ],
       md: [
         '[--button-px:--spacing(3.5)] [--button-py:--spacing(2)]',
-        'gap-2 text-sm md:text-base',
+        'gap-2 body-md',
       ],
       sm: [
         '[--button-px:--spacing(3)] [--button-py:--spacing(1.5)]',
-        'gap-1 text-xs md:text-sm',
+        'gap-1 body-sm',
       ],
     },
     startIcon: {
@@ -50,19 +82,20 @@ export const buttonStyles = tv({
     },
     variant: {
       ghost: [
-        'state-layer-(color:--button-accent) hover:text-(--button-accent)',
+        'state-layer-(color:--button-accent) hover:text-(--button-text)',
         `data-[active="true"]:bg-(--button-accent)
-        data-[active="true"]:text-ground`,
+        data-[active="true"]:text-(--button-on)`,
       ],
       link: [
-        'text-(--button-accent) underline-offset-2',
+        'text-(--button-text) underline-offset-2',
         'hover:underline active:no-underline',
       ],
       outline: [
-        'text-(--button-accent) inset-ring-2 inset-ring-(--button-accent)',
+        'text-(--button-text) inset-ring-2 inset-ring-(--button-accent)',
         'state-layer-(color:--button-accent)',
       ],
-      solid: 'state-layer-ground bg-(--button-accent) text-ground',
+      solid: `state-layer-(color:--button-on) bg-(--button-accent)
+      text-(--button-on)`,
     },
   },
 })

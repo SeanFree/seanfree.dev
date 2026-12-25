@@ -3,11 +3,11 @@ import { tv } from 'tailwind-variants'
 export const collapsibleStyles = tv({
   slots: {
     content: [
-      'motion-safe:animate-collapsible-open',
-      'motion-safe:data-[state=closed]:animate-collapsible-close',
+      'motion-safe:animate-collapsible-open-base',
+      'motion-safe:data-[state=closed]:animate-collapsible-close-base',
     ],
     icon: [
-      'text-primary-strong transition-transform motion-reduce:transition-none',
+      'text-primary-text transition-transform motion-reduce:transition-none',
       'group-data-[state=open]:rotate-180',
     ],
     trigger: [

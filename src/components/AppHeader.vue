@@ -42,7 +42,7 @@ const navLinks = [
           class="mr-2 size-8 fill-primary-strong md:size-10"
           name="seanfree"
         />
-        <ConsoleLabel as="span" class="text-xs md:text-sm" variant="comment">
+        <ConsoleLabel as="span" class="body-sm" variant="comment">
           {{ route.meta.title }}
         </ConsoleLabel>
       </h1>

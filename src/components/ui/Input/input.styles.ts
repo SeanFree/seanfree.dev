@@ -14,8 +14,9 @@ export const inputStyles = tv({
   slots: {
     base: [
       'min-w-32 font-mono',
-      'caret-(--input-accent) placeholder:text-muted',
+      'caret-(--input-text) placeholder:text-muted',
       'data-invalid:[--input-accent:var(--color-danger-strong)]',
+      'data-invalid:[--input-text:var(--color-danger-text)]',
       'state-layer-surface focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
@@ -27,18 +28,39 @@ export const inputStyles = tv({
       true: {},
     },
     color: {
-      danger: '[--input-accent:var(--color-danger-strong)]',
-      info: '[--input-accent:var(--color-info-strong)]',
-      neutral: '[--input-accent:var(--color-neutral-strong)]',
-      primary: '[--input-accent:var(--color-primary-strong)]',
-      secondary: '[--input-accent:var(--color-secondary-strong)]',
-      success: '[--input-accent:var(--color-success-strong)]',
-      warning: '[--input-accent:var(--color-warning-strong)]',
+      danger: [
+        '[--input-accent:var(--color-danger-strong)]',
+        '[--input-text:var(--color-danger-text)]',
+      ],
+      info: [
+        '[--input-accent:var(--color-info-strong)]',
+        '[--input-text:var(--color-info-text)]',
+      ],
+      neutral: [
+        '[--input-accent:var(--color-neutral-strong)]',
+        '[--input-text:var(--color-neutral-strong)]',
+      ],
+      primary: [
+        '[--input-accent:var(--color-primary-strong)]',
+        '[--input-text:var(--color-primary-text)]',
+      ],
+      secondary: [
+        '[--input-accent:var(--color-secondary-strong)]',
+        '[--input-text:var(--color-secondary-text)]',
+      ],
+      success: [
+        '[--input-accent:var(--color-success-strong)]',
+        '[--input-text:var(--color-success-text)]',
+      ],
+      warning: [
+        '[--input-accent:var(--color-warning-strong)]',
+        '[--input-text:var(--color-warning-text)]',
+      ],
     },
     size: {
-      lg: { base: 'py-2.5 ps-4 pe-4 text-base md:text-lg' },
-      md: { base: 'py-2 ps-3.5 pe-3.5 text-sm md:text-base' },
-      sm: { base: 'py-1.5 ps-3 pe-3 text-xs md:text-sm' },
+      lg: { base: 'py-2.5 ps-4 pe-4 body-lg' },
+      md: { base: 'py-2 ps-3.5 pe-3.5 body-md' },
+      sm: { base: 'py-1.5 ps-3 pe-3 body-sm' },
     },
     variant: {
       filled: { base: 'bg-surface-raised' },

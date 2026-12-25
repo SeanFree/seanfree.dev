@@ -15,11 +15,11 @@ export const selectStyles = tv({
     content: [
       `max-h-(--reka-select-content-available-height)
       min-w-(--reka-select-trigger-width)`,
-      'z-50 overflow-hidden shadow-lg',
+      'z-popover overflow-hidden shadow-lg',
       'bg-surface-raised',
     ],
     icon: [
-      'text-(--select-accent)',
+      'text-(--select-text)',
       `transition-transform group-data-[state=open]:rotate-180
       motion-reduce:transition-none`,
     ],
@@ -29,7 +29,7 @@ export const selectStyles = tv({
       select-none`,
       'data-disabled:pointer-events-none data-disabled:opacity-50',
     ],
-    itemIndicator: 'absolute right-2 text-(--select-accent)',
+    itemIndicator: 'absolute right-2 text-(--select-text)',
     itemText: 'truncate',
     root: 'relative inline-flex',
     trigger: [
@@ -37,6 +37,7 @@ export const selectStyles = tv({
       'state-layer-surface',
       // Reka's SelectTrigger sets data-invalid inside an invalid Field
       'data-invalid:[--select-accent:var(--color-danger-strong)]',
+      'data-invalid:[--select-text:var(--color-danger-text)]',
       'cursor-pointer font-mono data-placeholder:text-muted',
       'focus-ring data-[state=open]:focus-ring',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -49,25 +50,46 @@ export const selectStyles = tv({
       true: { trigger: 'gap-10' },
     },
     color: {
-      danger: '[--select-accent:var(--color-danger-strong)]',
-      info: '[--select-accent:var(--color-info-strong)]',
-      neutral: '[--select-accent:var(--color-neutral-strong)]',
-      primary: '[--select-accent:var(--color-primary-strong)]',
-      secondary: '[--select-accent:var(--color-secondary-strong)]',
-      success: '[--select-accent:var(--color-success-strong)]',
-      warning: '[--select-accent:var(--color-warning-strong)]',
+      danger: [
+        '[--select-accent:var(--color-danger-strong)]',
+        '[--select-text:var(--color-danger-text)]',
+      ],
+      info: [
+        '[--select-accent:var(--color-info-strong)]',
+        '[--select-text:var(--color-info-text)]',
+      ],
+      neutral: [
+        '[--select-accent:var(--color-neutral-strong)]',
+        '[--select-text:var(--color-neutral-strong)]',
+      ],
+      primary: [
+        '[--select-accent:var(--color-primary-strong)]',
+        '[--select-text:var(--color-primary-text)]',
+      ],
+      secondary: [
+        '[--select-accent:var(--color-secondary-strong)]',
+        '[--select-text:var(--color-secondary-text)]',
+      ],
+      success: [
+        '[--select-accent:var(--color-success-strong)]',
+        '[--select-text:var(--color-success-text)]',
+      ],
+      warning: [
+        '[--select-accent:var(--color-warning-strong)]',
+        '[--select-text:var(--color-warning-text)]',
+      ],
     },
     size: {
       lg: {
-        base: 'text-base md:text-lg',
+        base: 'body-lg',
         trigger: 'gap-3 py-2.5 ps-4 pe-2.5',
       },
       md: {
-        base: 'text-sm md:text-base',
+        base: 'body-md',
         trigger: 'gap-2 py-2 ps-3.5 pe-2',
       },
       sm: {
-        base: 'text-xs md:text-sm',
+        base: 'body-sm',
         trigger: 'gap-1 py-1.5 ps-3 pe-1.5',
       },
     },

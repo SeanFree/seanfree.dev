@@ -61,7 +61,7 @@ defineExpose({ reset })
     <div ref="container" />
     <p
       v-if="failed"
-      class="mb-0 font-mono text-sm text-danger-strong"
+      class="mb-0 font-mono text-sm text-danger-text"
       role="alert"
     >
       Couldn't verify that you're human. Turn off any ad blocker for this page,

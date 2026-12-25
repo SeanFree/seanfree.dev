@@ -5,9 +5,10 @@ import { tv } from 'tailwind-variants'
 export const textareaStyles = tv({
   base: [
     'block min-w-32 resize-y font-mono',
-    'caret-(--textarea-accent) placeholder:text-muted',
+    'caret-(--textarea-text) placeholder:text-muted',
     // Reka's FieldControl sets data-invalid inside an invalid Field
     'data-invalid:[--textarea-accent:var(--color-danger-strong)]',
+    'data-invalid:[--textarea-text:var(--color-danger-text)]',
     'state-layer-surface focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
@@ -18,18 +19,39 @@ export const textareaStyles = tv({
   },
   variants: {
     color: {
-      danger: '[--textarea-accent:var(--color-danger-strong)]',
-      info: '[--textarea-accent:var(--color-info-strong)]',
-      neutral: '[--textarea-accent:var(--color-neutral-strong)]',
-      primary: '[--textarea-accent:var(--color-primary-strong)]',
-      secondary: '[--textarea-accent:var(--color-secondary-strong)]',
-      success: '[--textarea-accent:var(--color-success-strong)]',
-      warning: '[--textarea-accent:var(--color-warning-strong)]',
+      danger: [
+        '[--textarea-accent:var(--color-danger-strong)]',
+        '[--textarea-text:var(--color-danger-text)]',
+      ],
+      info: [
+        '[--textarea-accent:var(--color-info-strong)]',
+        '[--textarea-text:var(--color-info-text)]',
+      ],
+      neutral: [
+        '[--textarea-accent:var(--color-neutral-strong)]',
+        '[--textarea-text:var(--color-neutral-strong)]',
+      ],
+      primary: [
+        '[--textarea-accent:var(--color-primary-strong)]',
+        '[--textarea-text:var(--color-primary-text)]',
+      ],
+      secondary: [
+        '[--textarea-accent:var(--color-secondary-strong)]',
+        '[--textarea-text:var(--color-secondary-text)]',
+      ],
+      success: [
+        '[--textarea-accent:var(--color-success-strong)]',
+        '[--textarea-text:var(--color-success-text)]',
+      ],
+      warning: [
+        '[--textarea-accent:var(--color-warning-strong)]',
+        '[--textarea-text:var(--color-warning-text)]',
+      ],
     },
     size: {
-      lg: 'py-2.5 ps-4 pe-4 text-base md:text-lg',
-      md: 'py-2 ps-3.5 pe-3.5 text-sm md:text-base',
-      sm: 'py-1.5 ps-3 pe-3 text-xs md:text-sm',
+      lg: 'py-2.5 ps-4 pe-4 body-lg',
+      md: 'py-2 ps-3.5 pe-3.5 body-md',
+      sm: 'py-1.5 ps-3 pe-3 body-sm',
     },
     variant: {
       filled: 'bg-surface-raised',
