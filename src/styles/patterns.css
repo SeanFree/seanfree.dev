@@ -20,7 +20,7 @@
   --checker-size: 8px;
 
   background-image: repeating-conic-gradient(
-    var(--color-neutral-softer) 0 25%,
+    var(--color-surface) 0 25%,
     transparent 0 50%
   );
   background-size: calc(var(--checker-size) * 2) calc(var(--checker-size) * 2);
@@ -42,7 +42,7 @@
 
   background-image: repeating-linear-gradient(
     to bottom,
-    var(--color-neutral-softer) 0 1px,
+    var(--color-surface) 0 1px,
     transparent 1px var(--scanline-gap)
   );
 }
@@ -62,8 +62,8 @@
   --grid-size: 16px;
 
   background-image:
-    linear-gradient(to right, var(--color-neutral-softer) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-neutral-softer) 1px, transparent 1px);
+    linear-gradient(to right, var(--color-surface) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-surface) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
 }
 
@@ -83,10 +83,18 @@
   --grid-major-size: calc(var(--grid-size) * var(--grid-major));
 
   background-image:
-    linear-gradient(to right, var(--color-neutral-soft) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-neutral-soft) 1px, transparent 1px),
-    linear-gradient(to right, var(--color-neutral-softer) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-neutral-softer) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--color-neutral-softest) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      var(--color-neutral-softest) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to right, var(--color-surface) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-surface) 1px, transparent 1px);
   background-size:
     var(--grid-major-size) var(--grid-major-size),
     var(--grid-major-size) var(--grid-major-size),
@@ -132,8 +140,12 @@
   --dot-major: 4;
 
   background-image:
-    radial-gradient(circle, var(--color-neutral-soft) 2px, transparent 2.5px),
-    radial-gradient(circle, var(--color-neutral-softer) 1px, transparent 1.5px);
+    radial-gradient(
+      circle,
+      var(--color-neutral-softest) 2px,
+      transparent 2.5px
+    ),
+    radial-gradient(circle, var(--color-surface) 1px, transparent 1.5px);
   background-size:
     calc(var(--dot-size) * var(--dot-major))
       calc(var(--dot-size) * var(--dot-major)),
