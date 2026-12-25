@@ -56,17 +56,17 @@
   --color-voltage-yellow-950: oklch(31% 0.072 84);
 
   /* Acid Green */
-  --color-acid-green-50: oklch(97.51% 0.099 114);
-  --color-acid-green-100: oklch(93.57% 0.238 114.7);
-  --color-acid-green-200: oklch(88.88% 0.228 115.4);
-  --color-acid-green-300: oklch(80.6% 0.208 116.1);
-  --color-acid-green-400: oklch(70.31% 0.182 116.8);
-  --color-acid-green-500: oklch(63.52% 0.166 117.5);
-  --color-acid-green-600: oklch(57.7% 0.152 118.2);
-  --color-acid-green-700: oklch(50.86% 0.134 118.9);
-  --color-acid-green-800: oklch(44.42% 0.118 119.6);
-  --color-acid-green-900: oklch(39.09% 0.105 120.3);
-  --color-acid-green-950: oklch(28.62% 0.077 121);
+  --color-acid-green-50: oklch(98% 0.065 118);
+  --color-acid-green-100: oklch(96.5% 0.123 118.2);
+  --color-acid-green-200: oklch(95% 0.19 118.5);
+  --color-acid-green-300: oklch(92.5% 0.245 119);
+  --color-acid-green-400: oklch(87% 0.231 119.5);
+  --color-acid-green-500: oklch(80% 0.214 120);
+  --color-acid-green-600: oklch(71% 0.19 120.5);
+  --color-acid-green-700: oklch(61% 0.165 121);
+  --color-acid-green-800: oklch(51% 0.139 121.5);
+  --color-acid-green-900: oklch(40.5% 0.111 122);
+  --color-acid-green-950: oklch(30% 0.084 122.5);
 
   /* Reagent Green */
   --color-reagent-green-50: oklch(97.5% 0.045 136);
