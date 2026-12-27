@@ -7,6 +7,7 @@ export default defineConfig({
       runWorkerFirst: ['/api/*', '/documents/*', '/images/*'],
     },
     compatibilityDate: '2026-12-20',
+    domains: ['seanfree.dev'],
     entrypoint: './worker/index.ts',
     env: {
       CONTACT_RATE_LIMIT: bindings.rateLimit({
