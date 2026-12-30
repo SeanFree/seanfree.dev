@@ -43,7 +43,7 @@ const caseFilePhotos = [
     >
       <span
         class="flex items-center gap-2 bg-ground p-2 font-mono text-sm
-          text-danger"
+          text-danger-soft"
       >
         <Icon name="warning" size="sm" />
         CLASSIFIED // AUTHORIZED PERSONNEL ONLY
@@ -53,7 +53,7 @@ const caseFilePhotos = [
     <div class="relative col-span-12 flex flex-col gap-2 md:col-span-8">
       <SectionHeader as="h2" class="mb-4" text="case_file::VOID">
         <template #end>
-          <Icon class="text-danger" name="cat" />
+          <Icon class="text-danger-soft" name="cat" />
         </template>
       </SectionHeader>
       <p class="mb-0 font-mono text-contrast">CASE_SXF-0001</p>
@@ -63,7 +63,7 @@ const caseFilePhotos = [
       </p>
       <p
         class="mb-0 self-start border-4 border-danger p-4 display-sm
-          whitespace-nowrap text-danger outline-4 -outline-offset-10
+          whitespace-nowrap text-danger-soft outline-4 -outline-offset-10
           outline-danger"
       >
         AT LARGE
@@ -81,7 +81,7 @@ const caseFilePhotos = [
   <section class="grid grid-cols-12 gap-2 md:gap-4">
     <SectionHeader as="h2" class="col-span-12 mb-0!" text="case_file::PHOTOS">
       <template #end>
-        <Icon class="text-danger" name="cat" />
+        <Icon class="text-danger-soft" name="cat" />
       </template>
     </SectionHeader>
     <DitheredPhoto
@@ -97,8 +97,8 @@ const caseFilePhotos = [
       hazard-tape-danger"
   >
     <span
-      class="flex items-center gap-2 bg-ground p-2 font-mono text-sm
-        text-danger"
+      class="soft flex items-center gap-2 bg-ground p-2 font-mono text-sm
+        text-danger-soft"
     >
       <Icon name="warning" size="sm" />
       END OF FILE // DO NOT DISTRIBUTE

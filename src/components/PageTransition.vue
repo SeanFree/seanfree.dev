@@ -95,7 +95,7 @@ onBeforeUnmount(() => {
     >
       <span
         class="flex items-center gap-2 bg-ground px-3 py-2 heading-2xl
-          text-danger md:gap-4"
+          text-danger-soft md:gap-4"
       >
         <Icon class="size-6 md:size-12" name="warning" />
         CLASSIFIED
